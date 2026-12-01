@@ -1,0 +1,356 @@
+
+<header class="cabecalho">
+
+  <div class="container cabecalho-conteudo">
+
+    <a routerLink="/" class="logo">
+      <img
+        src="assets/logo-cct.webp"
+        alt="Cuidar, Conviver e Transformar"
+      >
+    </a>
+
+    <button
+      class="menu-mobile"
+      (click)="abrirMenu()"
+      aria-label="Abrir menu"
+    >
+      ☰
+    </button>
+
+    <nav [class.aberto]="menuAberto">
+
+      <a routerLink="/" (click)="fecharMenu()">Início</a>
+
+      <a href="#sobre" (click)="fecharMenu()">Sobre Nós</a>
+
+      <a href="#servicos" (click)="fecharMenu()">Serviços</a>
+
+      <a href="#projetos" (click)="fecharMenu()">Projetos</a>
+
+      <a href="#recursos" (click)="fecharMenu()">Recursos</a>
+
+      <a href="#contato" (click)="fecharMenu()">Contato</a>
+
+    </nav>
+
+    <a routerLink="/admin/login" class="btn-area">
+      <span>♟</span>
+      Área Escolar
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- BANNER PRINCIPAL -->
+
+<section class="banner">
+
+  <div class="container banner-conteudo">
+
+    <div class="banner-texto">
+
+      <h1>
+        Cuidar, Conviver e
+        <span>Transformar</span>
+      </h1>
+
+      <h2>
+        <span></span>
+        Psicologia na Escola
+        <span></span>
+      </h2>
+
+      <p>
+        Promovendo o bem-estar, fortalecendo vínculos
+        e construindo juntos uma educação mais saudável.
+      </p>
+
+      <div class="banner-botoes">
+
+        <a href="#sobre" class="btn-principal">
+          ♡ Saiba Mais
+        </a>
+
+        <a routerLink="/agendamento" class="btn-secundario">
+          ▦ Agende um Atendimento
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="banner-imagem">
+
+      <img
+        src="assets/escola.jpg"
+        alt="Ambiente escolar acolhedor"
+      >
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SERVIÇOS -->
+
+<section class="servicos" id="servicos">
+
+  <div class="container servicos-grid">
+
+    <article class="servico-card">
+
+      <div class="servico-icone roxo">
+        ♧
+      </div>
+
+      <div>
+        <h3>Bem-Estar Emocional</h3>
+
+        <p>
+          Apoio para lidar com emoções
+          e desafios do dia a dia.
+        </p>
+      </div>
+
+    </article>
+
+
+    <article class="servico-card">
+
+      <div class="servico-icone rosa">
+        ♡
+      </div>
+
+      <div>
+        <h3>Convivência Saudável</h3>
+
+        <p>
+          Construção de relações
+          respeitosas e empáticas.
+        </p>
+      </div>
+
+    </article>
+
+
+    <article class="servico-card">
+
+      <div class="servico-icone verde">
+        ✎
+      </div>
+
+      <div>
+        <h3>Suporte Escolar</h3>
+
+        <p>
+          Orientação para o
+          desenvolvimento integral.
+        </p>
+      </div>
+
+    </article>
+
+
+    <article class="servico-card">
+
+      <div class="servico-icone amarelo">
+        ♧
+      </div>
+
+      <div>
+        <h3>Projeto Psico Social</h3>
+
+        <p>
+          Ações que fortalecem
+          a comunidade escolar.
+        </p>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- SOBRE O PROJETO -->
+
+<section class="sobre" id="sobre">
+
+  <div class="container sobre-conteudo">
+
+    <div class="sobre-imagem">
+
+      <img
+        src="assets/sala-escolar.jpg"
+        alt="Sala de aula acolhedora"
+      >
+
+    </div>
+
+    <div class="sobre-texto">
+
+      <h2>Sobre o Nosso Projeto</h2>
+
+      <div class="linha-decorativa"></div>
+
+      <p>
+        O projeto “Cuidar, Conviver e Transformar” nasce
+        do compromisso com uma educação humanizada,
+        que valoriza as pessoas, respeita as diferenças
+        e incentiva o desenvolvimento emocional,
+        social e acadêmico de todos.
+      </p>
+
+      <a href="#projetos" class="btn-principal">
+        Conheça Nosso Trabalho
+        <span>›</span>
+      </a>
+
+    </div>
+
+    <div class="mensagem">
+
+      <span class="coracao">♡</span>
+
+      <h3>
+        Juntos, podemos construir
+        uma escola ainda mais acolhedora!
+      </h3>
+
+      <div class="linha-decorativa"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROJETOS -->
+
+<section class="projetos" id="projetos">
+
+  <div class="container">
+
+    <div class="titulo-secao">
+
+      <h2>Nossos Projetos</h2>
+
+      <p>
+        Iniciativas que promovem acolhimento,
+        respeito e desenvolvimento na escola.
+      </p>
+
+    </div>
+
+    <div class="projetos-grid">
+
+      <article class="projeto-card">
+
+        <h3>Rodas de Conversa</h3>
+
+        <p>
+          Espaços de diálogo, escuta e troca
+          de experiências entre estudantes.
+        </p>
+
+      </article>
+
+      <article class="projeto-card">
+
+        <h3>Educação Emocional</h3>
+
+        <p>
+          Atividades para reconhecer emoções
+          e desenvolver habilidades socioemocionais.
+        </p>
+
+      </article>
+
+      <article class="projeto-card">
+
+        <h3>Convivência e Respeito</h3>
+
+        <p>
+          Ações para fortalecer vínculos,
+          empatia e respeito às diferenças.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTATO -->
+
+<section class="contato" id="contato">
+
+  <div class="container contato-conteudo">
+
+    <h2>Vamos construir uma escola melhor?</h2>
+
+    <p>
+      Entre em contato e conheça nossas ações
+      de psicologia na escola.
+    </p>
+
+    <a routerLink="/contato" class="btn-principal">
+      Fale Conosco
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- RODAPÉ -->
+
+<footer class="rodape">
+
+  <div class="container rodape-conteudo">
+
+    <div class="rodape-logo">
+
+      <img
+        src="assets/logo-cct.webp"
+        alt="Logo do projeto"
+      >
+
+      <p>
+        Cuidar, Conviver e Transformar
+      </p>
+
+      <span>Psicologia na Escola</span>
+
+    </div>
+
+    <div class="rodape-redes">
+
+      <a href="#" aria-label="Instagram">◎</a>
+
+      <a href="#" aria-label="Facebook">f</a>
+
+      <a href="#" aria-label="E-mail">✉</a>
+
+    </div>
+
+    <div class="rodape-frase">
+
+      ESCOLA QUE ACOLHE,<br>
+      EDUCA E TRANSFORMA
+
+    </div>
+
+  </div>
+
+</footer>

@@ -1,0 +1,277 @@
+
+<div class="pagina-cadastro">
+
+  <div class="cadastro-container">
+
+    <a routerLink="/" class="voltar">
+      ← Voltar para o início
+    </a>
+
+    <div class="cadastro-card">
+
+      <div class="cadastro-topo">
+
+        <div class="icone-cadastro">♡</div>
+
+        <h1>Cadastro de Aluno</h1>
+
+        <p>
+          Vamos começar essa jornada de cuidado juntos.
+        </p>
+
+      </div>
+
+      <form (ngSubmit)="cadastrar()" #form="ngForm">
+
+        <!-- DADOS DO ALUNO -->
+
+        <h2>Dados do aluno</h2>
+
+        <div class="campo">
+          <label>Nome completo *</label>
+          <input
+            type="text"
+            name="nome"
+            [(ngModel)]="aluno.nome"
+            required
+            placeholder="Digite o nome completo"
+          >
+        </div>
+
+        <div class="campo">
+          <label>Nome social</label>
+          <input
+            type="text"
+            name="nome_social"
+            [(ngModel)]="aluno.nome_social"
+            placeholder="Nome social, se houver"
+          >
+        </div>
+
+        <div class="campos-duplos">
+
+          <div class="campo">
+            <label>Data de nascimento *</label>
+            <input
+              type="date"
+              name="data_nascimento"
+              [(ngModel)]="aluno.data_nascimento"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label>Matrícula *</label>
+            <input
+              type="text"
+              name="matricula"
+              [(ngModel)]="aluno.matricula"
+              required
+              placeholder="Matrícula escolar"
+            >
+          </div>
+
+        </div>
+
+        <div class="campos-duplos">
+
+          <div class="campo">
+            <label>Série / Curso *</label>
+            <input
+              type="text"
+              name="serie_curso"
+              [(ngModel)]="aluno.serie_curso"
+              required
+              placeholder="Ex.: 8º ano"
+            >
+          </div>
+
+          <div class="campo">
+            <label>Turno *</label>
+            <select
+              name="turno"
+              [(ngModel)]="aluno.turno"
+              required
+            >
+              <option value="">Selecione</option>
+              <option value="Matutino">Matutino</option>
+              <option value="Vespertino">Vespertino</option>
+              <option value="Noturno">Noturno</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="campo">
+          <label>Telefone do aluno *</label>
+          <input
+            type="tel"
+            name="telefone_aluno"
+            [(ngModel)]="aluno.telefone"
+            required
+            placeholder="(00) 00000-0000"
+          >
+        </div>
+
+
+        <!-- RESPONSÁVEL -->
+
+        <h2>Dados do responsável</h2>
+
+        <div class="campo">
+          <label>Nome completo *</label>
+          <input
+            type="text"
+            name="nome_responsavel"
+            [(ngModel)]="responsavel.nome_responsavel"
+            required
+            placeholder="Nome do responsável"
+          >
+        </div>
+
+        <div class="campo">
+          <label>CPF *</label>
+          <input
+            type="text"
+            name="cpf_responsavel"
+            [(ngModel)]="responsavel.cpf"
+            required
+            placeholder="000.000.000-00"
+          >
+        </div>
+
+        <div class="campo">
+          <label>E-mail do responsável *</label>
+          <input
+            type="email"
+            name="email_responsavel"
+            [(ngModel)]="responsavel.email"
+            required
+            placeholder="email@exemplo.com"
+          >
+        </div>
+
+        <div class="campo">
+          <label>Telefone do responsável *</label>
+          <input
+            type="tel"
+            name="telefone_responsavel"
+            [(ngModel)]="responsavel.telefone"
+            required
+            placeholder="(00) 00000-0000"
+          >
+        </div>
+
+
+        <!-- CONTATO DE EMERGÊNCIA -->
+
+        <h2>Contato de emergência</h2>
+
+        <div class="campo">
+          <label>Nome do contato *</label>
+          <input
+            type="text"
+            name="nome_emergencia"
+            [(ngModel)]="emergencia.nome_emergencia"
+            required
+          >
+        </div>
+
+        <div class="campos-duplos">
+
+          <div class="campo">
+            <label>Parentesco *</label>
+            <input
+              type="text"
+              name="parentesco_emergencia"
+              [(ngModel)]="emergencia.parentesco_emergencia"
+              required
+              placeholder="Ex.: Avó"
+            >
+          </div>
+
+          <div class="campo">
+            <label>Telefone *</label>
+            <input
+              type="tel"
+              name="telefone_emergencia"
+              [(ngModel)]="emergencia.telefone_emergencia"
+              required
+              placeholder="(00) 00000-0000"
+            >
+          </div>
+
+        </div>
+
+
+        <!-- ACESSO AO SISTEMA -->
+
+        <h2>Dados de acesso</h2>
+
+        <div class="campo">
+          <label>E-mail para login *</label>
+          <input
+            type="email"
+            name="email_login"
+            [(ngModel)]="usuario.email"
+            required
+            placeholder="Digite seu e-mail"
+          >
+        </div>
+
+        <div class="campo">
+          <label>Senha *</label>
+          <input
+            type="password"
+            name="senha"
+            [(ngModel)]="usuario.senha_usuario"
+            required
+            minlength="8"
+            placeholder="Mínimo de 8 caracteres"
+          >
+        </div>
+
+        <div class="aceite">
+
+          <input
+            type="checkbox"
+            name="aceito_lgpd"
+            [(ngModel)]="usuario.aceito_lgpd"
+            required
+          >
+
+          <label>
+            Li e aceito o termo de privacidade e
+            tratamento dos meus dados.
+          </label>
+
+        </div>
+
+        <div
+          class="mensagem"
+          [class.sucesso]="sucesso"
+          *ngIf="mensagem"
+        >
+          {{ mensagem }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn-cadastrar"
+          [disabled]="form.invalid"
+        >
+          Criar minha conta
+        </button>
+
+        <p class="login-link">
+          Já possui cadastro?
+          <a routerLink="/login">Entrar</a>
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

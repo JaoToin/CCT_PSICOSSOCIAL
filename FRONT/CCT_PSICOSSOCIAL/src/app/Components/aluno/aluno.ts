@@ -8,10 +8,10 @@ import { RouterLink } from '@angular/router';
   selector: 'app-aluno',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
-  templateUrl: './cadastro.html',
-  styleUrl: './cadastro.css'
+  templateUrl: './aluno.html',
+  styleUrl: './aluno.css'
 })
-export class Cadastro {
+export class Aluno {
 
   mensagem = '';
   sucesso = false;

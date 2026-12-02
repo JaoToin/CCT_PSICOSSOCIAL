@@ -1,9 +1,8 @@
-
 <header class="cabecalho">
 
   <div class="container cabecalho-conteudo">
 
-    <a routerLink="/" class="logo">
+    <a routerLink="/home" class="logo">
       <img
         src="assets/logo-cct.webp"
         alt="Cuidar, Conviver e Transformar"
@@ -20,7 +19,7 @@
 
     <nav [class.aberto]="menuAberto">
 
-      <a routerLink="/" (click)="fecharMenu()">Início</a>
+      <a routerLink="/home" (click)="fecharMenu()">Início</a>
 
       <a href="#sobre" (click)="fecharMenu()">Sobre Nós</a>
 
@@ -28,13 +27,13 @@
 
       <a href="#projetos" (click)="fecharMenu()">Projetos</a>
 
-      <a href="#recursos" (click)="fecharMenu()">Recursos</a>
+      <a routerLink="/aluno" (click)="fecharMenu()">Portal do Aluno</a>
 
       <a href="#contato" (click)="fecharMenu()">Contato</a>
 
     </nav>
 
-    <a routerLink="/admin/login" class="btn-area">
+    <a routerLink="/psicologa" class="btn-area">
       <span>♟</span>
       Área Escolar
     </a>
@@ -74,7 +73,7 @@
           ♡ Saiba Mais
         </a>
 
-        <a routerLink="/agendamento" class="btn-secundario">
+        <a routerLink="/agendar-consulta" class="btn-secundario">
           ▦ Agende um Atendimento
         </a>
 
@@ -85,7 +84,7 @@
     <div class="banner-imagem">
 
       <img
-        src="assets/escola.jpg"
+        src="/img/img_home.png"
         alt="Ambiente escolar acolhedor"
       >
 
@@ -304,8 +303,8 @@
       de psicologia na escola.
     </p>
 
-    <a routerLink="/contato" class="btn-principal">
-      Fale Conosco
+    <a routerLink="/aluno" class="btn-principal">
+      Acessar Portal do Aluno
     </a>
 
   </div>

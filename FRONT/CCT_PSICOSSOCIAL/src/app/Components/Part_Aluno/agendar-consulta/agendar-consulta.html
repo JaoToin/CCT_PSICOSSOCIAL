@@ -1,1 +1,176 @@
-<p>agendar-consulta works!</p>
+<!-- CABEÇALHO -->
+<header class="cabecalho">
+
+  <div class="container cabecalho-conteudo">
+
+    <a routerLink="/home" class="logo">
+      <img
+        src="assets/logo-cct.webp"
+        alt="Cuidar, Conviver e Transformar"
+      >
+    </a>
+
+    <button
+      class="menu-mobile"
+      (click)="abrirMenu()"
+      aria-label="Abrir menu"
+    >
+      ☰
+    </button>
+
+    <nav [class.aberto]="menuAberto">
+
+      <a routerLink="/home" (click)="fecharMenu()">Início</a>
+
+      <a routerLink="/aluno" (click)="fecharMenu()">Portal do Aluno</a>
+
+      <a routerLink="/agendar-consulta" class="ativo" (click)="fecharMenu()">Agendar Consulta</a>
+
+      <a routerLink="/meus-agendamentos" (click)="fecharMenu()">Meus Agendamentos</a>
+
+    </nav>
+
+    <a routerLink="/psicologa" class="btn-area">
+      <span>♟</span>
+      Área Escolar
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- HERO / TÍTULO DA PÁGINA -->
+<section class="agendamento-hero">
+
+  <div class="container hero-conteudo">
+
+    <span class="badge-sigilo">🔒 Atendimento Sigiloso • LGPD &amp; ECA</span>
+
+    <h1>Agende seu <span>Atendimento Psicossocial</span></h1>
+
+    <p>
+      Escolha o tipo de acolhimento, o dia e o horário disponível.
+      Suas informações são protegidas pelo sigilo profissional.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- CONTEÚDO PRINCIPAL (FORMULÁRIO + RESUMO) -->
+<section class="agendamento-secao">
+
+  <div class="container agendamento-grid">
+
+    <!-- FORMULÁRIO DE AGENDAMENTO -->
+    <form class="form-card" (ngSubmit)="confirmarAgendamento()">
+
+      <!-- PASSO 1: DADOS DO ESTUDANTE -->
+      <div class="form-bloco">
+        <h2><span>1</span> Seus Dados</h2>
+
+        <div class="campos-duplos">
+          <div class="campo">
+            <label for="nome">Nome Completo *</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              [(ngModel)]="agendamento.nome"
+              placeholder="Digite seu nome completo"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="matricula">Matrícula SENAI *</label>
+            <input
+              type="text"
+              id="matricula"
+              name="matricula"
+              [(ngModel)]="agendamento.matricula"
+              placeholder="Ex: 20261045"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="campos-duplos">
+          <div class="campo">
+            <label for="curso">Curso / Turma *</label>
+            <input
+              type="text"
+              id="curso"
+              name="curso"
+              [(ngModel)]="agendamento.curso"
+              placeholder="Ex: Técnico em Desenvolvimento de Sistemas"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="telefone">WhatsApp / Telefone *</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              [(ngModel)]="agendamento.telefone"
+              placeholder="(32) 99999-9999"
+              required
+            >
+          </div>
+        </div>
+      </div>
+
+
+      <!-- PASSO 2: ESPECIALIDADE E MODALIDADE -->
+      <div class="form-bloco">
+        <h2><span>2</span> Tipo de Atendimento</h2>
+
+        <div class="opcoes-cards">
+
+          <label
+            class="opcao-item"
+            [class.selecionado]="agendamento.area === 'Psicologia'"
+          >
+            <input
+              type="radio"
+              name="area"
+              value="Psicologia"
+              [(ngModel)]="agendamento.area"
+            >
+            <div class="opcao-icone roxo">♡</div>
+            <div>
+              <strong>Psicologia Escolar</strong>
+              <span>Escuta acolhedora, ansiedade, emoções e bem-estar.</span>
+            </div>
+          </label>
+
+          <label
+            class="opcao-item"
+            [class.selecionado]="agendamento.area === 'Servico Social'"
+          >
+            <input
+              type="radio"
+              name="area"
+              value="Servico Social"
+              [(ngModel)]="agendamento.area"
+            >
+            <div class="opcao-icone rosa">♧</div>
+            <div>
+              <strong>Serviço Social</strong>
+              <span>Apoio sociofamiliar, permanência escolar e direitos.</span>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+
+      <!-- PASSO 3: DATA E HORÁRIO -->
+      <div class="form-bloco">
+        <h2><span>3</span> Data e Horário</h2>
+
+        <div class="campos-duplos">

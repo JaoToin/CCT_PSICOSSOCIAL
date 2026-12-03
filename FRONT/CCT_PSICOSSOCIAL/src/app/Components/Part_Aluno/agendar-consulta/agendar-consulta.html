@@ -5,7 +5,7 @@
 
     <a routerLink="/home" class="logo">
       <img
-        src="assets/logo-cct.webp"
+        src="/img/logo-cct.webp"
         alt="Cuidar, Conviver e Transformar"
       >
     </a>
@@ -19,8 +19,6 @@
     </button>
 
     <nav [class.aberto]="menuAberto">
-
-      <a routerLink="/home" (click)="fecharMenu()">Início</a>
 
       <a routerLink="/aluno" (click)="fecharMenu()">Portal do Aluno</a>
 
@@ -125,7 +123,7 @@
       </div>
 
 
-      <!-- PASSO 2: ESPECIALIDADE E MODALIDADE -->
+      <!-- PASSO 2: ESPECIALIDADE -->
       <div class="form-bloco">
         <h2><span>2</span> Tipo de Atendimento</h2>
 
@@ -169,8 +167,197 @@
       </div>
 
 
-      <!-- PASSO 3: DATA E HORÁRIO -->
+      <!-- PASSO 3: AGENDA DISPONÍVEL (AgendaModule) -->
       <div class="form-bloco">
-        <h2><span>3</span> Data e Horário</h2>
+        <h2><span>3</span> Data e Horário Disponível</h2>
+
+        <label class="label-horarios">Selecione uma opção na agenda *</label>
+        <div class="horarios-grid">
+          <button
+            type="button"
+            class="btn-horario"
+            *ngFor="let item of agendasDisponiveis"
+            [class.ativo]="agendaSelecionada?.IdAgenda === item.IdAgenda"
+            (click)="selecionarAgenda(item)"
+          >
+            <div>{{ item.Dia }}</div>
+            <strong>{{ item.Hora }}</strong>
+          </button>
+        </div>
+      </div>
+
+
+      <!-- PASSO 4: CHECK-IN EMOCIONAL, URGÊNCIA E LGPD (ConsultaModule) -->
+      <div class="form-bloco">
+        <h2><span>4</span> Check-in Emocional &amp; Sigilo</h2>
 
         <div class="campos-duplos">
+          <div class="campo">
+            <label for="checkin">Como você está se sentindo hoje?</label>
+            <select id="checkin" name="checkin" [(ngModel)]="consulta.CheckinEmocional">
+              <option value="">Selecione uma opção (opcional)</option>
+              <option value="Ansioso / Sobrecarregado">Ansioso / Sobrecarregado</option>
+              <option value="Triste / Desmotivado">Triste / Desmotivado</option>
+              <option value="Conflitos / Convivência">Conflitos Escolares ou Familiares</option>
+              <option value="Orientação Geral">Orientação Escolar / Serviço Social</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="urgencia">Nível de Urgência</label>
+            <select id="urgencia" name="urgencia" [(ngModel)]="consulta.NivelUrgencia">
+              <option [ngValue]="1">1 - Rotina / Escuta Acolhedora</option>
+              <option [ngValue]="2">2 - Moderado (Esta semana)</option>
+              <option [ngValue]="3">3 - Prioritário (Atendimento urgente)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="autoDescricao">Autodescrição (Opcional)</label>
+          <textarea
+            id="autoDescricao"
+            name="autoDescricao"
+            rows="3"
+            [(ngModel)]="consulta.AutoDescricao"
+            placeholder="Campo opcional. Você pode conversar apenas pessoalmente se preferir."
+          ></textarea>
+        </div>
+
+        <label class="checkbox-lgpd">
+          <input
+            type="checkbox"
+            name="aceiteLgpd"
+            [(ngModel)]="aceiteLgpd"
+            required
+          >
+          <span>
+            Estou ciente de que meus dados serão tratados com sigilo ético
+            exclusivo da equipe psicossocial, conforme a <strong>LGPD</strong> e o <strong>ECA</strong>.
+          </span>
+        </label>
+      </div>
+
+
+      <!-- BOTÕES DE AÇÃO -->
+      <div class="form-acoes">
+        <a routerLink="/aluno" class="btn-secundario">
+          ‹ Voltar ao Portal
+        </a>
+
+        <button type="submit" class="btn-principal">
+          ✓ Confirmar Agendamento
+        </button>
+      </div>
+
+      <!-- ALERTA DE CONFIRMAÇÃO -->
+      <div class="alerta-sucesso" *ngIf="enviado">
+        <strong>✓ Solicitação registrada ({{ consulta.Status }})!</strong>
+        <p>
+          Seu horário para <b>{{ agendamento.area || 'Atendimento Psicossocial' }}</b> no dia
+          <b>{{ agendaSelecionada?.Dia }}</b> às <b>{{ agendaSelecionada?.Hora }}</b>
+          ({{ agendaSelecionada?.LocalUnidade }}) foi reservado.
+        </p>
+        <a routerLink="/meus-agendamentos" class="link-ver">
+          Ver meus agendamentos ›
+        </a>
+      </div>
+
+    </form>
+
+
+    <!-- COLUNA LATERAL: RESUMO E ORIENTAÇÕES -->
+    <aside class="sidebar-info">
+
+      <div class="resumo-card">
+        <h3>Resumo do Pedido</h3>
+        <div class="linha-decorativa"></div>
+
+        <ul class="resumo-lista">
+          <li>
+            <span>Área:</span>
+            <strong>{{ agendamento.area || 'Não selecionada' }}</strong>
+          </li>
+          <li>
+            <span>Data:</span>
+            <strong>{{ agendaSelecionada?.Dia || 'Escolha ao lado' }}</strong>
+          </li>
+          <li>
+            <span>Horário:</span>
+            <strong>{{ agendaSelecionada?.Hora || '--:--' }}</strong>
+          </li>
+          <li>
+            <span>Local:</span>
+            <strong>{{ agendaSelecionada?.LocalUnidade || 'Sala Psicossocial • SENAI' }}</strong>
+          </li>
+          <li>
+            <span>Urgência:</span>
+            <strong>Nível {{ consulta.NivelUrgencia }}</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="aviso-card">
+        <span class="aviso-icone">♡</span>
+        <h4>Espaço Seguro</h4>
+        <p>
+          O atendimento é gratuito, confidencial e pensado para apoiar
+          seu bem-estar emocional e sua trajetória escolar.
+        </p>
+      </div>
+
+      <div class="urgencia-card">
+        <h4>Precisa de ajuda imediata?</h4>
+        <p>
+          Em caso de crise aguda fora do horário escolar, ligue gratuitamente para o
+          <strong>CVV – 188</strong> (24 horas) ou procure a coordenação da unidade.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+
+  <div class="container rodape-conteudo">
+
+    <div class="rodape-logo">
+
+      <img
+        src="/img/logo-cct.webp"
+        alt="Logo do projeto"
+      >
+
+      <p>
+        Cuidar, Conviver e Transformar
+      </p>
+
+      <span>Psicologia na Escola</span>
+
+    </div>
+
+    <div class="rodape-redes">
+
+      <a href="#" aria-label="Instagram">◎</a>
+
+      <a href="#" aria-label="Facebook">f</a>
+
+      <a href="#" aria-label="E-mail">✉</a>
+
+    </div>
+
+    <div class="rodape-frase">
+
+      ESCOLA QUE ACOLHE,<br>
+      EDUCA E TRANSFORMA
+
+    </div>
+
+  </div>
+
+</footer>

@@ -2,7 +2,7 @@ import { AlunoModule } from "./aluno"
 import { AgendaModule } from "./agenda"
 import { Timestamp } from "../../../node_modules/rxjs/dist/types/index"
 
-export class Consulta{
+export class ConsultaModule{
   IdAgendamento: number = 0
   IdAluno: AlunoModule
   IdAgenda:AgendaModule

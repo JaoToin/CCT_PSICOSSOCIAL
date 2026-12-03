@@ -1,4 +1,4 @@
-export class Agenda{
+export class AgendaModule{
   IdAgenda: number = 0
   IdPsicologo: number = 0
   Dia: string = ''

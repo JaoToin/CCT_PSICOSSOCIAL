@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-psicologa',
-  styleUrl: './psicologa.css',
+  standalone: true,
+  imports: [],
   templateUrl: './psicologa.html',
+  styleUrl: './psicologa.css',
 })
-export class Psicologa {}
+export class Psicologa {
+
+}

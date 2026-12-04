@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-disponibilidade',
-  styleUrl: './disponibilidade.css',
+  standalone: true,
+  imports: [],
   templateUrl: './disponibilidade.html',
+  styleUrl: './disponibilidade.css',
 })
-export class Disponibilidade {}
+export class Disponibilidade {
+
+}

@@ -10,7 +10,6 @@ import { MeusAgendamentos } from './Components/Part_Aluno/meus-agendamentos/meus
 
 // Part_Psicologa
 import { Psicologa } from './Components/Part_Psicologa/psicologa/psicologa';
-import { Agenda } from './Components/Part_Psicologa/agenda/agenda';
 import { Disponibilidade } from './Components/Part_Psicologa/disponibilidade/disponibilidade';
 import { Prontuario } from './Components/Part_Psicologa/prontuario/prontuario';
 import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/encaminhamentos';
@@ -44,10 +43,6 @@ export const routes: Routes = [
   {
     path: 'psicologa',
     component: Psicologa
-  },
-  {
-    path: 'psicologa/agenda',
-    component: Agenda
   },
   {
     path: 'psicologa/disponibilidade',

@@ -1,1 +1,305 @@
-<p>disponibilidade works!</p>
+<!-- CABEÇALHO DA ÁREA ESCOLAR / PSICÓLOGA -->
+<header class="cabecalho">
+
+  <div class="container cabecalho-conteudo">
+
+    <a href="#" class="logo">
+      <img
+        src="/img/logo-cct.webp"
+        alt="Cuidar, Conviver e Transformar"
+      >
+    </a>
+
+    <button
+      type="button"
+      class="menu-mobile"
+      aria-label="Abrir menu"
+    >
+      ☰
+    </button>
+
+    <nav>
+
+      <a href="#painel">Painel Geral</a>
+
+      <a href="#agenda">Agenda</a>
+
+      <a href="#disponibilidade" class="ativo">Disponibilidade</a>
+
+      <a href="#prontuario">Prontuário</a>
+
+      <a href="#encaminhamentos">Encaminhamentos</a>
+
+    </nav>
+
+    <a href="#" class="btn-area">
+      <span>↩</span>
+      Sair do Painel
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- HERO DA PÁGINA -->
+<section class="disp-hero" id="disponibilidade">
+
+  <div class="container hero-flex">
+
+    <div>
+      <span class="badge-sigilo">📅 Gestão de Horários • Agenda Psicossocial</span>
+      <h1>Configurar <span>Disponibilidade</span></h1>
+      <p>
+        Defina os dias da semana, turnos, locais de atendimento e bloqueios de agenda
+        para que os estudantes possam agendar consultas automaticamente.
+      </p>
+    </div>
+
+    <div class="hero-acoes">
+      <a href="#horarios-cadastrados" class="btn-principal">
+        ▦ Ver Grade Ativa
+      </a>
+      <a href="#novo-bloco" class="btn-secundario">
+        + Novo Horário
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTEÚDO PRINCIPAL -->
+<section class="disp-conteudo">
+
+  <div class="container disp-grid">
+
+    <!-- COLUNA ESQUERDA: GRADE SEMANAL PADRÃO -->
+    <div class="bloco-card">
+
+      <h2>Horários Fixos por Dia da Semana</h2>
+      <div class="linha-decorativa"></div>
+
+      <div class="dias-lista">
+
+        <!-- SEGUNDA-FEIRA -->
+        <article class="dia-item">
+          <div class="dia-cabecalho">
+            <div>
+              <h3>Segunda-feira</h3>
+              <span>SENAI • Sala Psicossocial 01</span>
+            </div>
+            <span class="badge-ativo">Ativo</span>
+          </div>
+
+          <div class="slots-grid">
+            <span class="slot-chip livre">08:00 - 08:50</span>
+            <span class="slot-chip livre">09:00 - 09:50</span>
+            <span class="slot-chip livre">10:00 - 10:50</span>
+            <span class="slot-chip livre">14:00 - 14:50</span>
+          </div>
+        </article>
+
+        <!-- TERÇA-FEIRA -->
+        <article class="dia-item">
+          <div class="dia-cabecalho">
+            <div>
+              <h3>Terça-feira</h3>
+              <span>SENAI • Sala Psicossocial 01</span>
+            </div>
+            <span class="badge-ativo">Ativo</span>
+          </div>
+
+          <div class="slots-grid">
+            <span class="slot-chip livre">13:30 - 14:20</span>
+            <span class="slot-chip livre">14:30 - 15:20</span>
+            <span class="slot-chip livre">15:30 - 16:20</span>
+            <span class="slot-chip livre">16:30 - 17:20</span>
+          </div>
+        </article>
+
+        <!-- QUARTA-FEIRA -->
+        <article class="dia-item">
+          <div class="dia-cabecalho">
+            <div>
+              <h3>Quarta-feira</h3>
+              <span>Atendimento Interdisciplinar &amp; Rodas de Conversa</span>
+            </div>
+            <span class="badge-ativo">Ativo</span>
+          </div>
+
+          <div class="slots-grid">
+            <span class="slot-chip livre">08:30 - 09:20</span>
+            <span class="slot-chip livre">09:30 - 10:20</span>
+            <span class="slot-chip bloqueado">Tarde Reservada (Grupos)</span>
+          </div>
+        </article>
+
+        <!-- QUINTA-FEIRA -->
+        <article class="dia-item">
+          <div class="dia-cabecalho">
+            <div>
+              <h3>Quinta-feira</h3>
+              <span>SENAI • Sala Psicossocial 01</span>
+            </div>
+            <span class="badge-ativo">Ativo</span>
+          </div>
+
+          <div class="slots-grid">
+            <span class="slot-chip livre">08:00 - 08:50</span>
+            <span class="slot-chip livre">09:00 - 09:50</span>
+            <span class="slot-chip livre">14:00 - 14:50</span>
+            <span class="slot-chip livre">15:00 - 15:50</span>
+          </div>
+        </article>
+
+        <!-- SEXTA-FEIRA -->
+        <article class="dia-item">
+          <div class="dia-cabecalho">
+            <div>
+              <h3>Sexta-feira</h3>
+              <span>Plantão de Acolhimento &amp; Encaminhamentos</span>
+            </div>
+            <span class="badge-ativo">Ativo</span>
+          </div>
+
+          <div class="slots-grid">
+            <span class="slot-chip livre">08:00 - 08:50</span>
+            <span class="slot-chip livre">09:00 - 09:50</span>
+            <span class="slot-chip livre">10:00 - 10:50</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+
+
+    <!-- COLUNA DIREITA: CADASTRAR NOVO HORÁRIO / BLOQUEIO -->
+    <aside class="coluna-lateral" id="novo-bloco">
+
+      <div class="bloco-card">
+        <h2>Adicionar Disponibilidade</h2>
+        <div class="linha-decorativa"></div>
+
+        <form class="form-disp">
+
+          <div class="campo">
+            <label for="dia-semana">Dia da Semana ou Data *</label>
+            <input
+              type="date"
+              id="dia-semana"
+              name="dia"
+              required
+            >
+          </div>
+
+          <div class="campos-duplos">
+            <div class="campo">
+              <label for="hora-inicio">Início *</label>
+              <input
+                type="time"
+                id="hora-inicio"
+                name="horaInicio"
+                value="08:00"
+                required
+              >
+            </div>
+
+            <div class="campo">
+              <label for="hora-fim">Término *</label>
+              <input
+                type="time"
+                id="hora-fim"
+                name="horaFim"
+                value="08:50"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="unidade">Local / Sala *</label>
+            <input
+              type="text"
+              id="unidade"
+              name="local"
+              value="SENAI - Sala Psicossocial 01"
+              required
+            >
+          </div>
+
+          <div class="campo">
+            <label for="status-agenda">Status do Horário *</label>
+            <select id="status-agenda" name="status">
+              <option value="Disponível">Disponível para Agendamento</option>
+              <option value="Bloqueado">Bloqueado / Atividade Interna</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-principal btn-full">
+            ✓ Salvar na Agenda
+          </button>
+
+        </form>
+      </div>
+
+
+      <!-- CARD DE RESUMO -->
+      <div class="aviso-card">
+        <span class="aviso-icone">♡</span>
+        <h4>Duração Padrão</h4>
+        <p>
+          Cada sessão individual é configurada com <strong>50 minutos</strong> de escuta
+          e <strong>10 minutos</strong> de intervalo para registro seguro no prontuário.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+
+  <div class="container rodape-conteudo">
+
+    <div class="rodape-logo">
+
+      <img
+        src="/img/logo-cct.webp"
+        alt="Logo do projeto"
+      >
+
+      <p>
+        Cuidar, Conviver e Transformar
+      </p>
+
+      <span>Psicologia na Escola</span>
+
+    </div>
+
+    <div class="rodape-redes">
+
+      <a href="#" aria-label="Instagram">◎</a>
+
+      <a href="#" aria-label="Facebook">f</a>
+
+      <a href="#" aria-label="E-mail">✉</a>
+
+    </div>
+
+    <div class="rodape-frase">
+
+      ESCOLA QUE ACOLHE,<br>
+      EDUCA E TRANSFORMA
+
+    </div>
+
+  </div>
+
+</footer>

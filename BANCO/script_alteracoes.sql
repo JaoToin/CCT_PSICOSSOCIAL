@@ -6,10 +6,3 @@ MODIFY COLUMN hora varchar(10);
 
 ALTER TABLE declaracao
 RENAME COLUMN idagendamento TO idconsulta;
-
-
-ALTER TABLE prontuario
-RENAME COLUMN idagendamento TO idconsulta;
-
-
-

@@ -1,0 +1,185 @@
+<div class="pagina-psicologo">
+  <!-- =========================================
+       CABEÇALHO INSTITUCIONAL
+  ========================================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="logo">
+        <img src="assets/logo-cct.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
+      </div>
+
+      <button type="button" class="menu-mobile" (click)="menuAberto = !menuAberto">
+        ☰
+      </button>
+
+      <nav [class.aberto]="menuAberto">
+        <a routerLink="/psicologo/home" routerLinkActive="ativo">Início</a>
+        <a routerLink="/psicologo/agenda" routerLinkActive="ativo">Minha Agenda</a>
+        <a routerLink="/psicologo/prontuarios" routerLinkActive="ativo">Prontuários</a>
+        <a routerLink="/psicologo/encaminhamentos" routerLinkActive="ativo">Encaminhamentos</a>
+      </nav>
+
+      <div class="area-usuario">
+        <span class="badge-perfil">Psicólogo(a) • CRP</span>
+        <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       BANNER DE BOAS-VINDAS CLÍNICA
+  ========================================= -->
+  <section class="banner">
+    <div class="container banner-conteudo">
+      <div class="banner-texto">
+        <div class="selo-sigilo">Sigilo Profissional • Dados Criptografados (AES-256)</div>
+        <h1>
+          Olá, <span>{{ nomePsicologo || 'Profissional' }}</span>
+        </h1>
+        <h2><span></span>Painel de Acolhimento Psicossocial</h2>
+        <p>
+          Gerencie seus atendimentos agendados, registre evoluções clínicas com segurança e acompanhe os encaminhamentos dos estudantes da instituição.
+        </p>
+
+        <div class="banner-botoes">
+          <a routerLink="/psicologo/agenda" class="btn-principal">
+            Ver Agenda de Hoje
+          </a>
+          <a routerLink="/psicologo/prontuarios" class="btn-secundario">
+            Acessar Prontuários
+          </a>
+        </div>
+      </div>
+
+      <!-- Resumo Rápido do Dia -->
+      <div class="painel-resumo-dia">
+        <h3>Resumo do Atendimento</h3>
+        <div class="metricas-grid">
+          <div class="metrica-card">
+            <span class="metrica-numero">{{ totalHoje }}</span>
+            <span class="metrica-label">Consultas Hoje</span>
+          </div>
+          <div class="metrica-card">
+            <span class="metrica-numero">{{ pendentesConfirmacao }}</span>
+            <span class="metrica-label">Aguardando</span>
+          </div>
+          <div class="metrica-card">
+            <span class="metrica-numero">{{ concluidasSemana }}</span>
+            <span class="metrica-label">Concluídas (Semana)</span>
+          </div>
+          <div class="metrica-card">
+            <span class="metrica-numero">{{ encaminhamentosAtivos }}</span>
+            <span class="metrica-label">Encaminhamentos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       CARDS DE ACESSO RÁPIDO (MÓDULOS CLÍNICOS)
+  ========================================= -->
+  <section class="servicos">
+    <div class="container">
+      <div class="servicos-grid">
+        <a routerLink="/psicologo/agenda" class="servico-card">
+          <div class="servico-icone roxo">📅</div>
+          <div>
+            <h3>Agenda & Horários</h3>
+            <p>Visualize solicitações de acolhimento, confirme horários e atualize status.</p>
+          </div>
+        </a>
+
+        <a routerLink="/psicologo/prontuarios" class="servico-card">
+          <div class="servico-icone rosa">📋</div>
+          <div>
+            <h3>Prontuários Clínicos</h3>
+            <p>Registre evolução, hipótese diagnóstica e plano de ação com sigilo total.</p>
+          </div>
+        </a>
+
+        <a routerLink="/psicologo/encaminhamentos" class="servico-card">
+          <div class="servico-icone verde">🤝</div>
+          <div>
+            <h3>Rede de Apoio</h3>
+            <p>Emita e acompanhe encaminhamentos externos para saúde e assistência.</p>
+          </div>
+        </a>
+
+        <a routerLink="/psicologo/disponibilidade" class="servico-card">
+          <div class="servico-icone amarelo">⏰</div>
+          <div>
+            <h3>Disponibilidade</h3>
+            <p>Configure seus dias e turnos livres para abertura de vagas aos alunos.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       PRÓXIMOS ATENDIMENTOS DO DIA
+  ========================================= -->
+  <section class="atendimentos-secao">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div>
+          <h2>Atendimentos Programados</h2>
+          <div class="linha-decorativa"></div>
+        </div>
+        <a routerLink="/psicologo/agenda" class="btn-secundario">Ver agenda completa</a>
+      </div>
+
+      <div *ngIf="consultasDoDia.length === 0" class="estado-vazio">
+        <p>Nenhum atendimento agendado para este período no momento.</p>
+      </div>
+
+      <div *ngIf="consultasDoDia.length > 0" class="lista-consultas">
+        <div *ngFor="let consulta of consultasDoDia" class="consulta-item">
+          <div class="consulta-horario">
+            <strong>{{ consulta.hora }}</strong>
+            <span>{{ consulta.data }}</span>
+          </div>
+
+          <div class="consulta-info">
+            <h4>{{ consulta.nomeAluno }}</h4>
+            <p class="consulta-meta">
+              Matrícula: {{ consulta.matricula }} • {{ consulta.serieCurso }} ({{ consulta.turno }})
+            </p>
+            <p *ngIf="consulta.autoDescricao" class="auto-descricao">
+              <strong>Relato prévio:</strong> "{{ consulta.autoDescricao }}"
+            </p>
+          </div>
+
+          <div class="consulta-acoes">
+            <span class="status-pill" [ngClass]="consulta.status.toLowerCase()">
+              {{ consulta.status }}
+            </span>
+
+            <a
+              [routerLink]="['/psicologo/prontuarios', consulta.idConsulta]"
+              class="btn-principal btn-pequeno">
+              Abrir Prontuário
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       RODAPÉ INSTITUCIONAL
+  ========================================= -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <div class="rodape-logo">
+        <p>Cuidar, Conviver e Transformar - CCT</p>
+        <span>Área Restrita ao Corpo Técnico de Psicologia • Conformidade LGPD & CFP</span>
+      </div>
+
+      <div class="rodape-frase">
+        ESCUTA • ACOLHIMENTO • SIGILO • TRANSFORMAÇÃO
+      </div>
+    </div>
+  </footer>
+</div>

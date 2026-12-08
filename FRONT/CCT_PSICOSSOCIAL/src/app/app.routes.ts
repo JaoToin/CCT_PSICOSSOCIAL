@@ -16,11 +16,12 @@ import { Psicologa } from './Components/Part_Psicologa/psicologa/psicologa';
 import { Disponibilidade } from './Components/Part_Psicologa/disponibilidade/disponibilidade';
 import { Prontuario } from './Components/Part_Psicologa/prontuario/prontuario';
 import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/encaminhamentos';
+import { HomePsicologo } from './Components/Part_Psicologa/home-psicologo/home-psicologo';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/CadastroLogin',
+    redirectTo: '/homePsicologo',
     pathMatch: 'full'
   },
   {
@@ -58,6 +59,10 @@ export const routes: Routes = [
   {
     path: 'psicologa/encaminhamentos',
     component: Encaminhamentos
+  },
+  {
+    path: 'homePsicologo',
+    component: HomePsicologo
   },
 
   // Rota curinga (caso digitem URL errada, volta pra home)

@@ -1,0 +1,615 @@
+/* =========================================
+   CORES E CONFIGURAÇÕES GERAIS (PADRÃO CCT)
+========================================= */
+
+:host {
+  display: block;
+
+  --roxo: #4b176f;
+  --roxo-escuro: #591e83;
+  --roxo-claro: #7b45a5;
+  --lilas: #f3eaf7;
+  --lilas-suave: #faf6fc;
+  --rosa: #f65b9b;
+  --verde: #a8df52;
+  --amarelo: #ffd44f;
+  --texto: #30233b;
+  --branco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.pagina-psicologo {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: var(--branco);
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho {
+  width: 100%;
+  background: var(--branco);
+  position: relative;
+  z-index: 100;
+  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);
+}
+
+.cabecalho-conteudo {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo img {
+  width: 250px;
+  max-height: 75px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cabecalho nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabecalho nav a {
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: var(--roxo);
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cabecalho nav a:hover {
+  background: var(--lilas);
+  color: var(--roxo-claro);
+}
+
+.cabecalho nav a.ativo {
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+.area-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-perfil {
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-sair {
+  border: 1.5px solid var(--roxo);
+  background: transparent;
+  color: var(--roxo);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-sair:hover {
+  background: var(--rosa);
+  border-color: var(--rosa);
+  color: var(--branco);
+}
+
+.menu-mobile {
+  display: none;
+  border: none;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 26px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* =========================================
+   BANNER CLÍNICO + RESUMO DO DIA
+========================================= */
+
+.banner {
+  background: linear-gradient(110deg, #fbf7fc 0%, #f4eaf8 52%, #ffffff 100%);
+  padding: 45px 0;
+}
+
+.banner-conteudo {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.selo-sigilo {
+  display: inline-block;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+
+.banner-texto h1 {
+  color: var(--roxo);
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 14px;
+}
+
+.banner-texto h1 span {
+  color: var(--roxo-claro);
+}
+
+.banner-texto h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--roxo);
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.banner-texto h2 span {
+  width: 45px;
+  height: 3px;
+  background: var(--rosa);
+}
+
+.banner-texto p {
+  max-width: 580px;
+  color: var(--texto);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+.banner-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Painel de Métricas à Direita */
+.painel-resumo-dia {
+  background: var(--branco);
+  border-radius: 30px;
+  padding: 28px;
+  border: 1px solid #eee4f3;
+  box-shadow: 0 12px 30px rgba(75, 23, 111, 0.08);
+}
+
+.painel-resumo-dia h3 {
+  color: var(--roxo);
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.metricas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.metrica-card {
+  background: var(--lilas-suave);
+  border: 1px solid #eee4f3;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metrica-numero {
+  color: var(--roxo);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.metrica-label {
+  color: #5c4b6b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Botões Padrão */
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  color: var(--branco);
+  padding: 14px 26px;
+  border-radius: 35px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.15);
+}
+
+.btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.25);
+}
+
+.btn-pequeno {
+  padding: 10px 20px;
+  font-size: 13.5px;
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--roxo);
+  color: var(--roxo);
+  padding: 13px 24px;
+  border-radius: 35px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.btn-secundario:hover {
+  background: var(--lilas);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   CARDS DE MÓDULOS CLÍNICOS
+========================================= */
+
+.servicos {
+  padding: 40px 0;
+  background: var(--branco);
+}
+
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.servico-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #faf6fc, #f5edf8);
+  border: 1px solid #eee4f3;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.servico-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(75, 23, 111, 0.08);
+}
+
+.servico-icone {
+  width: 68px;
+  min-width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.servico-icone.roxo {
+  background: #c7a5e5;
+}
+
+.servico-icone.rosa {
+  background: #ffb2ce;
+}
+
+.servico-icone.verde {
+  background: #b9ed75;
+}
+
+.servico-icone.amarelo {
+  background: #ffdb64;
+}
+
+.servico-card h3 {
+  color: var(--roxo);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.servico-card p {
+  color: var(--texto);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ATENDIMENTOS PROGRAMADOS
+========================================= */
+
+.atendimentos-secao {
+  padding: 50px 0 70px;
+  background: var(--lilas-suave);
+}
+
+.cabecalho-secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.cabecalho-secao h2 {
+  font-size: 28px;
+  color: var(--roxo);
+  margin-bottom: 10px;
+}
+
+.linha-decorativa {
+  width: 70px;
+  height: 4px;
+  background: var(--rosa);
+  border-radius: 10px;
+}
+
+.estado-vazio {
+  background: var(--branco);
+  border: 1px dashed #d8c2e5;
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  color: #5c4b6b;
+  font-size: 16px;
+}
+
+.lista-consultas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.consulta-item {
+  background: var(--branco);
+  border: 1px solid #eee4f3;
+  border-radius: 24px;
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 6px 20px rgba(75, 23, 111, 0.04);
+}
+
+.consulta-horario {
+  background: var(--lilas);
+  color: var(--roxo);
+  padding: 12px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.consulta-horario strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.consulta-horario span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.consulta-info h4 {
+  color: var(--roxo);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.consulta-meta {
+  font-size: 13.5px;
+  color: #5c4b6b;
+  margin-bottom: 8px;
+}
+
+.auto-descricao {
+  background: var(--lilas-suave);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--texto);
+  border-left: 3px solid var(--rosa);
+}
+
+.consulta-acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--lilas);
+  color: var(--roxo);
+}
+
+.status-pill.agendada,
+.status-pill.confirmada {
+  background: #e6f9cc;
+  color: #2f5c06;
+}
+
+.status-pill.pendente {
+  background: #fff2c6;
+  color: #7a5800;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  padding: 32px 0;
+}
+
+.rodape-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.rodape-logo p {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.rodape-logo span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.rodape-frase {
+  font-size: 12.5px;
+  letter-spacing: 2.5px;
+  text-align: right;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  padding-left: 30px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+  .banner-conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .servicos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cabecalho-conteudo {
+    flex-wrap: wrap;
+    min-height: 85px;
+    padding: 14px 0;
+  }
+
+  .logo img {
+    width: 195px;
+  }
+
+  .menu-mobile {
+    display: block;
+    margin-left: auto;
+  }
+
+  .cabecalho nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 0;
+  }
+
+  .cabecalho nav.aberto {
+    display: flex;
+  }
+
+  .cabecalho nav a {
+    text-align: center;
+  }
+
+  .area-usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho-secao {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .consulta-item {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .consulta-acoes {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rodape-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .rodape-frase {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 20px 0 0;
+    text-align: center;
+  }
+}

@@ -28,7 +28,7 @@ export class CadastroLogin {
   senhaUsuario = '';
   perfil = 'Aluno'; // 'Aluno' ou 'Psicologo'
   ativo = true;
-  aceitoLGPD = false; // Checkbox obrigatório na tela
+  aceitoLGPD = false;
 
   // Variáveis para armazenar os dados do formulário cadastro aluno
   idUsuario = 0;
@@ -197,7 +197,7 @@ export class CadastroLogin {
     });
   }
 
-  // 2. FLUXO DE AUTENTICAÇÃO (LOGIN JWT)
+  // 2. FLUXO DE AUTENTICAÇÃO (LOGIN JWT + REDIRECIONAMENTO POR PERFIL)
   FazerLogin() {
     this.mensagemErro = '';
 
@@ -206,14 +206,19 @@ export class CadastroLogin {
       senha: this.senhaLogin
     }).subscribe({
       next: (res) => {
-        // Salva o token e os dados da sessão no navegador
         localStorage.setItem('cct_token', res.token);
         localStorage.setItem('cct_perfil', res.perfil);
         localStorage.setItem('cct_idPerfil', res.idPerfil);
         localStorage.setItem('cct_nome', res.nome);
 
-        // Redireciona para a rota interna do sistema
-        this.router.navigate(['/home']);
+        // Redireciona conforme o perfil retornado pela API
+        if (res.perfil === 'Psicologo') {
+          this.router.navigate(['/psicologo/home']);
+        } else if (res.perfil === 'Aluno') {
+          this.router.navigate(['/aluno/home']);
+        } else {
+          this.mensagemErro = 'Perfil de usuário não reconhecido.';
+        }
       },
       error: (err) => {
         console.error('Erro no login:', err);

@@ -1,0 +1,487 @@
+/* =========================================
+   CORES E CONFIGURAÇÕES GERAIS (PADRÃO CCT)
+========================================= */
+
+:host {
+  display: block;
+
+  --roxo: #4b176f;
+  --roxo-escuro: #591e83;
+  --roxo-claro: #7b45a5;
+  --lilas: #f3eaf7;
+  --lilas-suave: #faf6fc;
+  --rosa: #f65b9b;
+  --verde: #a8df52;
+  --amarelo: #ffd44f;
+  --texto: #30233b;
+  --branco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.pagina-acesso {
+  min-height: 100vh;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: linear-gradient(125deg, #fbf7fc 0%, #f3eaf7 50%, #ffffff 100%);
+  padding-bottom: 50px;
+}
+
+.container {
+  width: 92%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO COM LOGO
+========================================= */
+
+.cabecalho-acesso {
+  background: var(--branco);
+  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.06);
+  margin-bottom: 35px;
+}
+
+.cabecalho-acesso-conteudo {
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo-acesso {
+  display: flex;
+  align-items: center;
+}
+
+.logo-acesso img {
+  width: 300px;
+  max-height: 150px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.selo-lgpd {
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 30px;
+}
+
+/* =========================================
+   GRID PRINCIPAL (INSTITUCIONAL + FORMULÁRIO)
+========================================= */
+
+.acesso-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* =========================================
+   PAINEL ESQUERDO (ACOLHIMENTO)
+========================================= */
+
+.painel-institucional {
+  padding: 20px 10px;
+}
+
+.tag-destaque {
+  display: inline-block;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+
+.painel-institucional h2 {
+  color: var(--roxo);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+
+.descricao-institucional {
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.pilares-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.pilar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--branco);
+  padding: 16px 20px;
+  border-radius: 22px;
+  border: 1px solid #eee4f3;
+  box-shadow: 0 6px 18px rgba(75, 23, 111, 0.04);
+}
+
+.pilar-ponto {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.pilar-ponto.roxo {
+  background: var(--roxo);
+}
+
+.pilar-ponto.rosa {
+  background: var(--rosa);
+}
+
+.pilar-ponto.verde {
+  background: var(--verde);
+}
+
+.pilar-item strong {
+  display: block;
+  color: var(--roxo);
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.pilar-item p {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.cartao-frase {
+  padding: 28px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #eee0f4, #e7d5ef);
+  text-align: center;
+}
+
+.coracao-icone {
+  display: block;
+  color: var(--rosa);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.cartao-frase p {
+  color: var(--roxo);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.linha-decorativa {
+  width: 60px;
+  height: 4px;
+  background: var(--roxo);
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   CARD DIREITO (FORMULÁRIOS)
+========================================= */
+
+.card-formulario {
+  background: var(--branco);
+  border-radius: 30px;
+  padding: 34px;
+  border: 1px solid #eee4f3;
+  box-shadow: 0 15px 40px rgba(75, 23, 111, 0.08);
+}
+
+/* Abas Entrar / Primeiro Acesso */
+.abas-acesso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--lilas-suave);
+  padding: 6px;
+  border-radius: 35px;
+  border: 1px solid #eee4f3;
+  margin-bottom: 26px;
+}
+
+.aba-btn {
+  border: none;
+  background: transparent;
+  color: var(--roxo);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.aba-btn.ativa {
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  color: var(--branco);
+  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.2);
+}
+
+/* Alertas */
+.alerta {
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.alerta-erro {
+  background: #ffe8f1;
+  color: #a61b52;
+  border: 1px solid #ffb8d4;
+}
+
+.alerta-sucesso {
+  background: #f1fce2;
+  color: #35630a;
+  border: 1px solid var(--verde);
+}
+
+/* Cabeçalho Interno do Form */
+.form-cabecalho {
+  margin-bottom: 22px;
+}
+
+.form-cabecalho h3 {
+  color: var(--roxo);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.form-cabecalho p {
+  font-size: 14px;
+  color: #5c4b6b;
+}
+
+/* Seletor Aluno vs Psicólogo */
+.seletor-perfil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.perfil-opcao {
+  padding: 12px;
+  border-radius: 18px;
+  border: 1.5px solid #e2d1ec;
+  background: var(--lilas-suave);
+  color: var(--roxo);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.perfil-opcao.selecionado {
+  background: var(--lilas);
+  border-color: var(--roxo);
+  box-shadow: 0 4px 12px rgba(75, 23, 111, 0.12);
+}
+
+/* Divisores de Seção */
+.secao-titulo {
+  color: var(--roxo);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 20px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--lilas);
+}
+
+.secao-titulo.rosa-texto {
+  color: #c22567;
+  border-bottom-color: #ffd6e7;
+}
+
+/* Campos e Inputs */
+.linha-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.linha-campos.tres-colunas {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.campo-grupo label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--roxo);
+  margin-bottom: 6px;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1.5px solid #e5d5ee;
+  background: var(--lilas-suave);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus {
+  outline: none;
+  border-color: var(--roxo);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(123, 69, 165, 0.12);
+}
+
+/* Destaque Menor de Idade (LGPD) */
+.bloco-destaque-lgpd {
+  background: #fff5f9;
+  border: 1px dashed var(--rosa);
+  border-radius: 20px;
+  padding: 16px 18px 6px;
+  margin: 14px 0;
+}
+
+/* Checkbox LGPD */
+.checkbox-lgpd {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 22px;
+  padding: 14px;
+  background: var(--lilas-suave);
+  border-radius: 16px;
+  border: 1px solid #eee4f3;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.checkbox-lgpd input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--roxo);
+  cursor: pointer;
+}
+
+/* Botões */
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  color: var(--branco);
+  padding: 15px 28px;
+  border-radius: 35px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.18);
+}
+
+.btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.28);
+}
+
+.btn-largo {
+  width: 100%;
+}
+
+.rodape-form {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 18px;
+  color: #5c4b6b;
+}
+
+.link-acao {
+  border: none;
+  background: none;
+  color: var(--roxo);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 980px) {
+  .acesso-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cabecalho-acesso-conteudo {
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 0;
+    text-align: center;
+  }
+
+  .logo-acesso img {
+    width: 200px;
+  }
+
+  .card-formulario {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+
+  .linha-campos,
+  .linha-campos.tres-colunas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

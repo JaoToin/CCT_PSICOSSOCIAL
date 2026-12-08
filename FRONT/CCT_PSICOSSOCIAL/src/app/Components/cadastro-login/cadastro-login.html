@@ -1,0 +1,449 @@
+<div class="pagina-acesso">
+  <!-- Cabeçalho Institucional com Logo -->
+  <header class="cabecalho-acesso">
+    <div class="container cabecalho-acesso-conteudo">
+      <div class="logo-acesso">
+  <img
+        src="/img/logo_img.png"
+        alt="Cuidar, Conviver e Transformar"
+      >      </div>
+      <span class="selo-lgpd">Ambiente Protegido • LGPD</span>
+    </div>
+  </header>
+
+  <!-- Área Principal -->
+  <main class="container acesso-grid">
+    <!-- Coluna Esquerda: Boas-vindas Institucional -->
+    <section class="painel-institucional">
+      <div class="tag-destaque">Apoio ao Estudante e à Comunidade</div>
+      <h2>Um espaço seguro para ouvir, acolher e transformar.</h2>
+      <p class="descricao-institucional">
+        Acesse sua conta institucional para agendar atendimentos psicológicos, acompanhar seu histórico ou gerenciar a fila de acolhimento com total sigilo profissional.
+      </p>
+
+      <div class="pilares-lista">
+        <div class="pilar-item">
+          <span class="pilar-ponto roxo"></span>
+          <div>
+            <strong>Sigilo Garantido</strong>
+            <p>Dados clínicos criptografados e protegidos por lei.</p>
+          </div>
+        </div>
+
+        <div class="pilar-item">
+          <span class="pilar-ponto rosa"></span>
+          <div>
+            <strong>Acolhimento Humanizado</strong>
+            <p>Atendimento individualizado e encaminhamento à rede de apoio.</p>
+          </div>
+        </div>
+
+        <div class="pilar-item">
+          <span class="pilar-ponto verde"></span>
+          <div>
+            <strong>Acesso Rápido</strong>
+            <p>Agendamento simplificado direto pelo portal da instituição.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao-frase">
+        <span class="coracao-icone">♥</span>
+        <p>“Cuidar da mente é fortalecer o caminho para aprender e conviver melhor.”</p>
+        <div class="linha-decorativa"></div>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Card de Login / Cadastro -->
+    <section class="card-formulario">
+      <!-- Abas de Alternância -->
+      <div class="abas-acesso">
+        <button
+          type="button"
+          class="aba-btn"
+          [class.ativa]="!modoCadastro"
+          (click)="modoCadastro = false; mensagemErro = ''; mensagemSucesso = ''">
+          Entrar no Sistema
+        </button>
+        <button
+          type="button"
+          class="aba-btn"
+          [class.ativa]="modoCadastro"
+          (click)="modoCadastro = true; mensagemErro = ''; mensagemSucesso = ''">
+          Primeiro Acesso
+        </button>
+      </div>
+
+      <!-- Alertas de Feedback -->
+      @if (mensagemErro) {
+        <div class="alerta alerta-erro">{{ mensagemErro }}</div>
+      }
+      @if (mensagemSucesso) {
+        <div class="alerta alerta-sucesso">{{ mensagemSucesso }}</div>
+      }
+
+      <!-- =========================================
+           FORMULÁRIO 1: LOGIN (AUTENTICAÇÃO)
+      ========================================= -->
+      @if (!modoCadastro) {
+        <form (ngSubmit)="FazerLogin()" class="form-bloco">
+          <div class="form-cabecalho">
+            <h3>Bem-vindo(a) de volta</h3>
+            <p>Informe seu e-mail institucional e senha para acessar.</p>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="emailLogin">E-mail Institucional</label>
+            <input
+              id="emailLogin"
+              type="email"
+              name="emailLogin"
+              [(ngModel)]="emailLogin"
+              placeholder="seu.nome@instituicao.edu.br"
+              required />
+          </div>
+
+          <div class="campo-grupo">
+            <label for="senhaLogin">Senha</label>
+            <input
+              id="senhaLogin"
+              type="password"
+              name="senhaLogin"
+              [(ngModel)]="senhaLogin"
+              placeholder="Digite sua senha"
+              required />
+          </div>
+
+          <button type="submit" class="btn-principal btn-largo">
+            Entrar no Portal CCT
+          </button>
+
+          <p class="rodape-form">
+            Ainda não possui cadastro?
+            <button type="button" class="link-acao" (click)="modoCadastro = true">
+              Criar conta agora
+            </button>
+          </p>
+        </form>
+      }
+
+      <!-- =========================================
+           FORMULÁRIO 2: CADASTRO
+      ========================================= -->
+      @if (modoCadastro) {
+        <form (ngSubmit)="EnviarDadosUsuario()" class="form-bloco">
+          <div class="form-cabecalho">
+            <h3>Criar Conta Institucional</h3>
+            <p>Selecione seu perfil e preencha seus dados.</p>
+          </div>
+
+          <!-- Seletor de Perfil -->
+          <div class="seletor-perfil">
+            <button
+              type="button"
+              class="perfil-opcao"
+              [class.selecionado]="perfil === 'Aluno'"
+              (click)="perfil = 'Aluno'">
+              Sou Aluno(a)
+            </button>
+            <button
+              type="button"
+              class="perfil-opcao"
+              [class.selecionado]="perfil === 'Psicologo'"
+              (click)="perfil = 'Psicologo'">
+              Sou Psicólogo(a)
+            </button>
+          </div>
+
+          <!-- Dados de Acesso (Comum a ambos) -->
+          <div class="secao-titulo">1. Dados de Acesso</div>
+          <div class="linha-campos">
+            <div class="campo-grupo">
+              <label for="email">E-mail Institucional *</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                [(ngModel)]="email"
+                placeholder="email@instituicao.edu.br"
+                required />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="senhaUsuario">Senha *</label>
+              <input
+                id="senhaUsuario"
+                type="password"
+                name="senhaUsuario"
+                [(ngModel)]="senhaUsuario"
+                placeholder="Mínimo 6 caracteres"
+                required />
+            </div>
+          </div>
+
+          <!-- =====================================
+               CAMPOS ESPECÍFICOS: ALUNO
+          ===================================== -->
+          @if (perfil === 'Aluno') {
+            <div class="secao-titulo">2. Dados do(a) Estudante</div>
+
+            <div class="linha-campos">
+              <div class="campo-grupo">
+                <label for="nome">Nome Completo *</label>
+                <input
+                  id="nome"
+                  type="text"
+                  name="nome"
+                  [(ngModel)]="nome"
+                  placeholder="Nome civil completo"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="nomeSocial">Nome Social (Opcional)</label>
+                <input
+                  id="nomeSocial"
+                  type="text"
+                  name="nomeSocial"
+                  [(ngModel)]="nomeSocial"
+                  placeholder="Como prefere ser chamado(a)" />
+              </div>
+            </div>
+
+            <div class="linha-campos">
+              <div class="campo-grupo">
+                <label for="dataNascimento">Data de Nascimento *</label>
+                <input
+                  id="dataNascimento"
+                  type="date"
+                  name="dataNascimento"
+                  [(ngModel)]="dataNascimento"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="telefone">Telefone / WhatsApp *</label>
+                <input
+                  id="telefone"
+                  type="tel"
+                  name="telefone"
+                  [(ngModel)]="telefone"
+                  placeholder="(79) 99999-9999"
+                  required />
+              </div>
+            </div>
+
+            <div class="linha-campos tres-colunas">
+              <div class="campo-grupo">
+                <label for="matricula">Matrícula *</label>
+                <input
+                  id="matricula"
+                  type="text"
+                  name="matricula"
+                  [(ngModel)]="matricula"
+                  placeholder="Ex: 202600123"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="serie">Série / Curso *</label>
+                <input
+                  id="serie"
+                  type="text"
+                  name="serie"
+                  [(ngModel)]="serie"
+                  placeholder="Ex: 2º Ano - Info"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="turno">Turno *</label>
+                <select id="turno" name="turno" [(ngModel)]="turno" required>
+                  <option value="" disabled selected>Selecione</option>
+                  <option value="Matutino">Matutino</option>
+                  <option value="Vespertino">Vespertino</option>
+                  <option value="Noturno">Noturno</option>
+                  <option value="Integral">Integral</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Bloco Condicional LGPD: Menor de 18 anos -->
+            @if (ehMenorDeIdade()) {
+              <div class="bloco-destaque-lgpd">
+                <div class="secao-titulo rosa-texto">
+                  3. Dados do Responsável Legal (Obrigatório para menores de 18 anos - LGPD)
+                </div>
+
+                <div class="linha-campos">
+                  <div class="campo-grupo">
+                    <label for="nomeResponsavel">Nome do Responsável *</label>
+                    <input
+                      id="nomeResponsavel"
+                      type="text"
+                      name="nomeResponsavel"
+                      [(ngModel)]="nomeResponsavel"
+                      placeholder="Nome completo do responsável"
+                      required />
+                  </div>
+
+                  <div class="campo-grupo">
+                    <label for="CpfResponsavel">CPF do Responsável *</label>
+                    <input
+                      id="CpfResponsavel"
+                      type="text"
+                      name="CpfResponsavel"
+                      [(ngModel)]="CpfResponsavel"
+                      placeholder="000.000.000-00"
+                      required />
+                  </div>
+                </div>
+
+                <div class="linha-campos">
+                  <div class="campo-grupo">
+                    <label for="telefoneResponsavel">Telefone do Responsável *</label>
+                    <input
+                      id="telefoneResponsavel"
+                      type="tel"
+                      name="telefoneResponsavel"
+                      [(ngModel)]="telefoneResponsavel"
+                      placeholder="(79) 99999-9999"
+                      required />
+                  </div>
+
+                  <div class="campo-grupo">
+                    <label for="emailResponsavel">E-mail do Responsável</label>
+                    <input
+                      id="emailResponsavel"
+                      type="email"
+                      name="emailResponsavel"
+                      [(ngModel)]="emailResponsavel"
+                      placeholder="responsavel@email.com" />
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- Contato de Emergência -->
+            <div class="secao-titulo">
+              {{ ehMenorDeIdade() ? '4.' : '3.' }} Contato de Emergência
+            </div>
+            <div class="linha-campos tres-colunas">
+              <div class="campo-grupo">
+                <label for="nomeContatoEmergencia">Nome *</label>
+                <input
+                  id="nomeContatoEmergencia"
+                  type="text"
+                  name="nomeContatoEmergencia"
+                  [(ngModel)]="nomeContatoEmergencia"
+                  placeholder="Nome do contato"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="telefoneContatoEmergencia">Telefone *</label>
+                <input
+                  id="telefoneContatoEmergencia"
+                  type="tel"
+                  name="telefoneContatoEmergencia"
+                  [(ngModel)]="telefoneContatoEmergencia"
+                  placeholder="(79) 99999-9999"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="ParentescoEmergencia">Parentesco / Relação *</label>
+                <input
+                  id="ParentescoEmergencia"
+                  type="text"
+                  name="ParentescoEmergencia"
+                  [(ngModel)]="ParentescoEmergencia"
+                  placeholder="Ex: Mãe, Pai, Tia"
+                  required />
+              </div>
+            </div>
+          }
+
+          <!-- =====================================
+               CAMPOS ESPECÍFICOS: PSICÓLOGO
+          ===================================== -->
+          @if (perfil === 'Psicologo') {
+            <div class="secao-titulo">2. Dados Profissionais (CRP)</div>
+
+            <div class="linha-campos">
+              <div class="campo-grupo">
+                <label for="nomePsicologo">Nome Completo *</label>
+                <input
+                  id="nomePsicologo"
+                  type="text"
+                  name="nomePsicologo"
+                  [(ngModel)]="nomePsicologo"
+                  placeholder="Nome profissional completo"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="Cpf">CPF *</label>
+                <input
+                  id="Cpf"
+                  type="text"
+                  name="Cpf"
+                  [(ngModel)]="Cpf"
+                  placeholder="000.000.000-00"
+                  required />
+              </div>
+            </div>
+
+            <div class="linha-campos">
+              <div class="campo-grupo">
+                <label for="CrpNumero">Número do CRP *</label>
+                <input
+                  id="CrpNumero"
+                  type="text"
+                  name="CrpNumero"
+                  [(ngModel)]="CrpNumero"
+                  placeholder="Ex: 19/12345"
+                  required />
+              </div>
+
+              <div class="campo-grupo">
+                <label for="CrpUf">UF do CRP *</label>
+                <input
+                  id="CrpUf"
+                  type="text"
+                  name="CrpUf"
+                  maxlength="2"
+                  [(ngModel)]="CrpUf"
+                  placeholder="Ex: SE"
+                  required />
+              </div>
+            </div>
+          }
+
+          <!-- Termo de Consentimento LGPD -->
+          <label class="checkbox-lgpd">
+            <input
+              type="checkbox"
+              name="aceitoLGPD"
+              [(ngModel)]="aceitoLGPD"
+              required />
+            <span>
+              Li e concordo com o tratamento dos meus dados pessoais e sensíveis para fins exclusivos de acolhimento psicossocial, conforme a <strong>LGPD (Lei nº 13.709/2018)</strong>.
+            </span>
+          </label>
+
+          <button type="submit" class="btn-principal btn-largo">
+            Finalizar Cadastro
+          </button>
+
+          <p class="rodape-form">
+            Já possui uma conta?
+            <button type="button" class="link-acao" (click)="modoCadastro = false">
+              Fazer login
+            </button>
+          </p>
+        </form>
+      }
+    </section>
+  </main>
+</div>

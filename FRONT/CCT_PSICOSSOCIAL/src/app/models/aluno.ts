@@ -1,6 +1,6 @@
 export class AlunoModule{
-  idAluno: number = 0
-  idUsuaio: number = 0
+  IdAluno: number = 0
+  IdUsuario: number = 0
   Nome: string = ''
   NomeSocial?: string = ''
   DataNascimento: string =''

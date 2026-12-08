@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 
+//Cadastro e Login
+import { CadastroLogin } from './Components/cadastro-login/cadastro-login';
+
 // Público
-import { Home } from './Components/home/home';
+import { Home } from './Components/Part_Aluno/home/home';
 
 // Part_Aluno
-import { Aluno } from './Components/Part_Aluno/aluno/aluno';
 import { AgendarConsulta } from './Components/Part_Aluno/agendar-consulta/agendar-consulta';
 import { MeusAgendamentos } from './Components/Part_Aluno/meus-agendamentos/meus-agendamentos';
 
@@ -17,7 +19,7 @@ import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/enc
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/home',
+    redirectTo: '/CadastroLogin',
     pathMatch: 'full'
   },
   {
@@ -27,8 +29,8 @@ export const routes: Routes = [
 
   // Rotas do Aluno
   {
-    path: 'aluno',
-    component: Aluno
+    path: 'CadastroLogin',
+    component: CadastroLogin
   },
   {
     path: 'agendar-consulta',
@@ -60,6 +62,7 @@ export const routes: Routes = [
   // Rota curinga (caso digitem URL errada, volta pra home)
   {
     path: '**',
-    redirectTo: '/home'
+    redirectTo: '/CadastroLogin',
+    pathMatch: 'full'
   }
 ];

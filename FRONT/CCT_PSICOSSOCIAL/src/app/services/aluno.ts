@@ -27,7 +27,7 @@ export class AlunoService {
   }
 
   alterarAluno(aluno: AlunoModule): Observable<AlunoModule> {
-    const url = `${this.apiUrl}/${aluno.idAluno}`;
+    const url = `${this.apiUrl}/${aluno.IdAluno}`;
     return this.http.put<AlunoModule>(url, aluno);
   }
 
@@ -35,4 +35,4 @@ export class AlunoService {
     const url = `${this.apiUrl}/${id}`;
     return this.http.delete<void>(url);
   }
-} 
+}

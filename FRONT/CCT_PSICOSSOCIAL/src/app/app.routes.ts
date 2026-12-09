@@ -21,7 +21,7 @@ import { HomePsicologo } from './Components/Part_Psicologa/home-psicologo/home-p
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/homePsicologo',
+    redirectTo: '/CadastroLogin',
     pathMatch: 'full'
   },
   {

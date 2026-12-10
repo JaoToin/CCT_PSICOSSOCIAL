@@ -1,0 +1,123 @@
+/* Encaminhamentos - CSS do componente (Angular) */
+:host {
+  --roxo: #4b176f;
+  --roxo-claro: #7b45a5;
+  --lilas: #f3eaf7;
+  --texto: #30233b;
+  --cinza: #76677f;
+  display: block;
+}
+
+.pg {
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: radial-gradient(circle at top left, #eadcf3, transparent 40%), #faf6fc;
+}
+
+.pg-wrap { max-width: 1000px; margin: 0 auto; }
+
+.pg-voltar {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: var(--roxo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pg-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 26px;
+  box-shadow: 0 15px 50px rgba(75, 23, 111, .08);
+  margin-bottom: 25px;
+}
+
+.pg-titulo { color: var(--roxo); font-size: 28px; margin-bottom: 8px; }
+.pg-sub { color: var(--cinza); font-size: 15px; margin-bottom: 25px; }
+.pg-card h2 { color: var(--roxo); font-size: 20px; margin-bottom: 18px; }
+
+/* formulário */
+.pg-campo { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.pg-campo label { font-size: 14px; font-weight: 600; }
+
+.pg-campo input,
+.pg-campo select,
+.pg-campo textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e4d8eb;
+  border-radius: 13px;
+  background: #fcfaff;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.pg-campo input:focus,
+.pg-campo select:focus,
+.pg-campo textarea:focus {
+  border-color: var(--roxo-claro);
+  box-shadow: 0 0 0 3px rgba(123, 69, 165, .12);
+  background: #fff;
+}
+
+.pg-campo textarea { min-height: 110px; resize: vertical; }
+.pg-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pg-ajuda { color: var(--cinza); font-size: 12px; }
+
+/* botão */
+.pg-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 35px;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+}
+
+/* lista */
+.pg-lista { display: flex; flex-direction: column; gap: 14px; }
+
+.pg-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 18px 20px;
+  border: 1px solid #eee4f3;
+  border-radius: 16px;
+  background: #fcfaff;
+}
+.pg-item strong { color: var(--roxo); }
+.pg-item small { display: block; margin-top: 4px; color: var(--cinza); }
+
+.pg-vazio { padding: 25px; text-align: center; color: var(--cinza); }
+
+/* etiquetas de prioridade */
+.pg-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--lilas);
+  color: var(--roxo);
+}
+.pg-tag.verde    { background: #edf8e8; color: #34772a; }
+.pg-tag.amarelo  { background: #fff6d6; color: #8a6a00; }
+.pg-tag.vermelho { background: #fff0f0; color: #a52a2a; }
+
+@media (max-width: 600px) {
+  .pg { padding: 25px 12px; }
+  .pg-card { padding: 22px 18px; }
+  .pg-dupla { grid-template-columns: 1fr; gap: 0; }
+}

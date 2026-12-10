@@ -1,1 +1,168 @@
-<p>prontuario works!</p>
+<!-- CABEÇALHO -->
+<header class="cabecalho">
+  <div class="container cabecalho-conteudo">
+
+    <a href="/homePsicologo" class="logo">
+      <img src="/img/logo_img.png" alt="Cuidar, Conviver e Transformar">
+    </a>
+
+    <nav>
+      <a href="/homePsicologo">Início</a>
+      <a href="/psicologa/agenda">Agenda</a>
+      <a href="/psicologa/disponibilidade">Disponibilidade</a>
+      <a href="/psicologa/prontuario" class="ativo">Prontuário</a>
+      <a href="/psicologa/encaminhamentos">Encaminhamentos</a>
+    </nav>
+
+    <a href="/" class="btn-area">
+      <span>⎋</span>
+      Sair
+    </a>
+
+  </div>
+</header>
+
+
+<!-- FAIXA DO TÍTULO (com a linha que separa do conteúdo) -->
+<section class="pagina-hero">
+  <div class="container hero-conteudo">
+
+    <span class="badge-sigilo">🔒 Sigilo Profissional • LGPD &amp; ECA</span>
+
+    <h1>Prontuário <span>Psicossocial</span></h1>
+
+    <p>
+      Registre a evolução de cada sessão e acompanhe o histórico do aluno.
+      Todas as informações são sigilosas.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- CONTEÚDO (fundo lilás claro + cards brancos) -->
+<section class="pagina-secao">
+  <div class="container pagina-grid">
+
+    <!-- FICHA DA SESSÃO -->
+    <form class="form-card">
+
+      <h2 class="titulo-secao">Nova sessão</h2>
+
+      <div class="ficha-aluno">
+        <div class="avatar">?</div>
+
+        <div class="ficha-aluno-campos">
+          <div class="campo-linha">
+            <label for="aluno">Aluno</label>
+            <select id="aluno" name="aluno" required>
+              <option value="">Selecione o aluno</option>
+              <option>Maria Souza</option>
+              <option>João Pereira</option>
+              <option>Ana Lima</option>
+            </select>
+          </div>
+
+          <div class="campo-linha">
+            <label for="consulta">Consulta</label>
+            <select id="consulta" name="consulta" required>
+              <option value="">Selecione a consulta</option>
+              <option>09/12/2026 às 08:00</option>
+              <option>25/11/2026 às 14:00</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span class="bloco-num">1</span>
+          <label for="evolucao">Registro de evolução</label>
+        </div>
+        <textarea id="evolucao" name="evolucao" maxlength="1000" placeholder="Como foi a sessão? O que o aluno trouxe?" required></textarea>
+        <small>Até 1000 caracteres</small>
+      </section>
+
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span class="bloco-num">2</span>
+          <label for="hipotese">Hipótese</label>
+        </div>
+        <textarea id="hipotese" name="hipotese" maxlength="1000" placeholder="Hipótese clínica, se houver"></textarea>
+        <small>Até 1000 caracteres</small>
+      </section>
+
+      <section class="bloco">
+        <div class="bloco-titulo">
+          <span class="bloco-num">3</span>
+          <label for="plano">Plano de ação</label>
+        </div>
+        <textarea id="plano" name="plano" maxlength="1000" placeholder="Próximos passos e combinados"></textarea>
+        <small>Até 1000 caracteres</small>
+      </section>
+
+      <div class="form-rodape">
+        <button type="reset" class="btn-texto">Limpar</button>
+        <button type="submit" class="btn-principal">Salvar registro</button>
+      </div>
+
+    </form>
+
+
+    <!-- HISTÓRICO -->
+    <aside class="lado">
+
+      <div class="historico-card">
+        <h2 class="titulo-secao">Histórico de sessões</h2>
+
+        <ol class="linha-tempo">
+
+          <li>
+            <details open>
+              <summary>
+                <strong>Sessão 2</strong>
+                <span>25/11/2026</span>
+              </summary>
+              <div class="sessao">
+                <h4>Evolução</h4>
+                <p>Aluna relatou melhora no sono e mais disposição nas aulas.</p>
+                <h4>Hipótese</h4>
+                <p>Ansiedade de desempenho em redução.</p>
+                <h4>Plano de ação</h4>
+                <p>Manter acompanhamento quinzenal e técnicas de respiração.</p>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details>
+              <summary>
+                <strong>Sessão 1</strong>
+                <span>11/11/2026</span>
+              </summary>
+              <div class="sessao">
+                <h4>Evolução</h4>
+                <p>Primeira escuta. Relato de ansiedade antes de avaliações.</p>
+                <h4>Hipótese</h4>
+                <p>Ansiedade de desempenho.</p>
+                <h4>Plano de ação</h4>
+                <p>Agendar retorno em duas semanas.</p>
+              </div>
+            </details>
+          </li>
+
+        </ol>
+
+        <!-- Quando não houver registros, use este bloco no lugar da linha do tempo -->
+        <!-- <p class="historico-vazio">Nenhuma sessão registrada ainda.</p> -->
+      </div>
+
+      <div class="aviso-card">
+        <strong>Espaço seguro</strong>
+        <p>Os registros ficam acessíveis apenas ao profissional responsável.</p>
+      </div>
+
+    </aside>
+
+  </div>
+</section>

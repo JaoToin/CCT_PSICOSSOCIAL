@@ -1,0 +1,722 @@
+/* =========================================
+   CORES E CONFIGURAÇÕES GERAIS (PADRÃO CCT)
+========================================= */
+
+:host {
+  display: block;
+
+  --roxo: #561e7e;
+  --roxo-escuro: #591e83;
+  --roxo-claro: #8656ac;
+  --lilas: #f3eaf7;
+  --lilas-suave: #faf6fc;
+  --rosa: #f65b9b;
+  --verde: #a8df52;
+  --amarelo: #ffd44f;
+  --texto: #30233b;
+  --branco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.pagina-rede {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: var(--branco);
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho {
+  width: 100%;
+  background: var(--branco);
+  position: relative;
+  z-index: 100;
+  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);
+}
+
+.cabecalho-conteudo {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo img {
+  width: 250px;
+  max-height: 250px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cabecalho nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabecalho nav a {
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: var(--roxo);
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cabecalho nav a:hover {
+  background: var(--lilas);
+  color: var(--roxo-claro);
+}
+
+.cabecalho nav a.ativo {
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+.area-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-perfil {
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-sair {
+  border: 1.5px solid var(--roxo);
+  background: transparent;
+  color: var(--roxo);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-sair:hover {
+  background: var(--rosa);
+  border-color: var(--rosa);
+  color: var(--branco);
+}
+
+.menu-mobile {
+  display: none;
+  border: none;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 26px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* =========================================
+   HERO DA REDE DE APOIO
+========================================= */
+
+.rede-hero {
+  background: linear-gradient(110deg, #fbf7fc 0%, #f4eaf8 52%, #ffffff 100%);
+  padding: 45px 0;
+}
+
+.hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.badge-sigilo {
+  display: inline-block;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+
+.rede-hero h1 {
+  color: var(--roxo);
+  font-size: clamp(32px, 3.8vw, 50px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  margin-bottom: 14px;
+}
+
+.rede-hero h1 span {
+  color: var(--roxo-claro);
+}
+
+.rede-hero p {
+  max-width: 640px;
+  color: var(--texto);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.btn-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
+  color: var(--branco);
+  padding: 14px 26px;
+  border-radius: 35px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(75, 23, 111, 0.15);
+}
+
+.btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(75, 23, 111, 0.25);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--roxo);
+  background: var(--branco);
+  color: var(--roxo);
+  padding: 13px 24px;
+  border-radius: 35px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-secundario:hover {
+  background: var(--lilas);
+  transform: translateY(-2px);
+}
+
+.btn-cadastrar:hover {
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+/* =========================================
+   CANAIS DE EMERGÊNCIA 24H
+========================================= */
+
+.emergencia-secao {
+  padding: 36px 0;
+  background: var(--branco);
+}
+
+.emergencia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.emergencia-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #faf6fc, #f5edf8);
+  border: 1px solid #eee4f3;
+  transition: 0.3s;
+}
+
+.emergencia-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(75, 23, 111, 0.08);
+}
+
+.em-icone {
+  width: 60px;
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.emergencia-card.cvv .em-icone {
+  background: #ffb2ce;
+}
+
+.emergencia-card.samu .em-icone {
+  background: #b9ed75;
+}
+
+.emergencia-card.disque .em-icone {
+  background: #ffdb64;
+}
+
+.emergencia-card strong {
+  display: block;
+  color: var(--roxo);
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.emergencia-card span {
+  display: block;
+  color: var(--texto);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL (REDE + FORMULÁRIOS)
+========================================= */
+
+.rede-conteudo {
+  padding: 50px 0 70px;
+  background: var(--lilas-suave);
+}
+
+.rede-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.coluna-principal,
+.coluna-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bloco-card {
+  background: var(--branco);
+  border: 1px solid #eee4f3;
+  border-radius: 28px;
+  padding: 30px;
+  box-shadow: 0 10px 28px rgba(75, 23, 111, 0.05);
+}
+
+.bloco-card.destaque-cadastro {
+  border-top: 5px solid var(--verde);
+}
+
+.tag-novo {
+  display: inline-block;
+  background: #e6f9cc;
+  color: #2f5c06;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.bloco-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.contador-rede {
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.bloco-card h2 {
+  font-size: 24px;
+  color: var(--roxo);
+  margin-bottom: 10px;
+}
+
+.linha-decorativa {
+  width: 70px;
+  height: 4px;
+  background: var(--rosa);
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+/* Cards de Serviços Parceiros */
+.servicos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.servico-item {
+  background: var(--lilas-suave);
+  border: 1px solid #eee4f3;
+  border-radius: 22px;
+  padding: 22px 24px;
+  transition: 0.3s;
+}
+
+.servico-item:hover {
+  background: var(--branco);
+  box-shadow: 0 8px 22px rgba(75, 23, 111, 0.07);
+}
+
+.servico-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.servico-tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.servico-tag.roxo {
+  background: #e9d8f7;
+  color: var(--roxo);
+}
+
+.servico-tag.rosa {
+  background: #ffd6e6;
+  color: #9e1b52;
+}
+
+.servico-tag.verde {
+  background: #e6f9cc;
+  color: #2f5c06;
+}
+
+.servico-tag.amarelo {
+  background: #fff2c6;
+  color: #7a5800;
+}
+
+.badge-porta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--roxo-claro);
+  background: var(--branco);
+  border: 1px solid #e4d4ef;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.servico-item h3 {
+  color: var(--roxo);
+  font-size: 17.5px;
+  margin-bottom: 8px;
+}
+
+.servico-item p {
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.servico-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c4b6b;
+}
+
+/* Histórico de Encaminhamentos */
+.historico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hist-item {
+  background: var(--lilas-suave);
+  border: 1px solid #eee4f3;
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hist-item strong {
+  display: block;
+  color: var(--roxo);
+  font-size: 15.5px;
+  margin-bottom: 4px;
+}
+
+.hist-item span {
+  font-size: 13px;
+  color: #5c4b6b;
+}
+
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-pill.pendente {
+  background: #fff2c6;
+  color: #7a5800;
+}
+
+.status-pill.concluido {
+  background: #e6f9cc;
+  color: #2f5c06;
+}
+
+/* =========================================
+   FORMULÁRIOS LATERAIS & AVISO ÉTICO
+========================================= */
+
+.form-rede {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.campo-duplo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--roxo);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 1.5px solid #e4d4ef;
+  background: var(--lilas-suave);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  outline: none;
+  transition: 0.25s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--roxo-claro);
+  background: var(--branco);
+  box-shadow: 0 0 0 4px rgba(123, 69, 165, 0.1);
+}
+
+.aviso-card {
+  background: linear-gradient(145deg, #f6ecfb, #efe0f7);
+  border: 1px solid #e2ccef;
+  border-radius: 26px;
+  padding: 24px;
+}
+
+.aviso-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--branco);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.aviso-card h4 {
+  color: var(--roxo);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.aviso-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+  background: var(--roxo-escuro);
+  color: var(--branco);
+  padding: 32px 0;
+}
+
+.rodape-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.rodape-logo p {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.rodape-logo span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.rodape-frase {
+  font-size: 12.5px;
+  letter-spacing: 2.5px;
+  text-align: right;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  padding-left: 30px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+  .hero-flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .emergencia-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rede-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cabecalho-conteudo {
+    flex-wrap: wrap;
+    min-height: 85px;
+    padding: 14px 0;
+  }
+
+  .logo img {
+    width: 195px;
+  }
+
+  .menu-mobile {
+    display: block;
+    margin-left: auto;
+  }
+
+  .cabecalho nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 0;
+  }
+
+  .cabecalho nav a {
+    text-align: center;
+  }
+
+  .area-usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .campo-duplo {
+    grid-template-columns: 1fr;
+  }
+
+  .hist-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rodape-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .rodape-frase {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 20px 0 0;
+    text-align: center;
+  }
+}

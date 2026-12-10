@@ -12,11 +12,11 @@ import { AgendarConsulta } from './Components/Part_Aluno/agendar-consulta/agenda
 import { MeusAgendamentos } from './Components/Part_Aluno/meus-agendamentos/meus-agendamentos';
 
 // Part_Psicologa
-import { Psicologa } from './Components/Part_Psicologa/psicologa/psicologa';
 import { Disponibilidade } from './Components/Part_Psicologa/disponibilidade/disponibilidade';
 import { Prontuario } from './Components/Part_Psicologa/prontuario/prontuario';
 import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/encaminhamentos';
 import { HomePsicologo } from './Components/Part_Psicologa/home-psicologo/home-psicologo';
+import { RedeApoio } from './Components/Part_Psicologa/rede-apoio/rede-apoio';
 
 export const routes: Routes = [
   {
@@ -26,7 +26,7 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    component:  HomeAluno
+    component: HomeAluno
   },
 
   // Rotas do Aluno
@@ -46,7 +46,11 @@ export const routes: Routes = [
   // Rotas da Psicóloga
   {
     path: 'psicologa',
-    component: Psicologa
+    component: HomePsicologo
+  },
+  {
+    path: 'homePsicologo',
+    component: HomePsicologo
   },
   {
     path: 'psicologa/disponibilidade',
@@ -58,11 +62,11 @@ export const routes: Routes = [
   },
   {
     path: 'psicologa/encaminhamentos',
-    component: Encaminhamentos
+    component: RedeApoio
   },
   {
-    path: 'homePsicologo',
-    component: HomePsicologo
+    path: 'psicologa/rede-apoio',
+    component: RedeApoio
   },
 
   // Rota curinga (caso digitem URL errada, volta pra home)

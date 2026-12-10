@@ -4,24 +4,24 @@
   ========================================= -->
   <header class="cabecalho">
     <div class="container cabecalho-conteudo">
-      <div class="logo">
-        <img src="assets/logo-cct.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
-      </div>
+      <a href="/home" class="logo">
+        <img src="/img/logo_img.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
+      </a>
 
-      <button type="button" class="menu-mobile" (click)="menuAberto = !menuAberto">
+      <button type="button" class="menu-mobile" aria-label="Abrir menu">
         ☰
       </button>
 
-      <nav [class.aberto]="menuAberto">
-        <a routerLink="/psicologo/home" routerLinkActive="ativo">Início</a>
-        <a routerLink="/psicologo/agenda" routerLinkActive="ativo">Minha Agenda</a>
-        <a routerLink="/psicologo/prontuarios" routerLinkActive="ativo">Prontuários</a>
-        <a routerLink="/psicologo/encaminhamentos" routerLinkActive="ativo">Encaminhamentos</a>
+      <nav>
+        <a href="/homePsicologo" class="ativo">Início</a>
+        <a href="/psicologa/disponibilidade">Minha Agenda</a>
+        <a href="/psicologa/prontuario">Prontuários</a>
+        <a href="/psicologa/rede-apoio">Encaminhamentos</a>
       </nav>
 
       <div class="area-usuario">
         <span class="badge-perfil">Psicólogo(a) • CRP</span>
-        <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+        <a href="/CadastroLogin" class="btn-sair">Sair</a>
       </div>
     </div>
   </header>
@@ -34,7 +34,7 @@
       <div class="banner-texto">
         <div class="selo-sigilo">Sigilo Profissional • Dados Criptografados (AES-256)</div>
         <h1>
-          Olá, <span>{{ nomePsicologo || 'Profissional' }}</span>
+          Olá, <span>Dra. Helena Martins</span>
         </h1>
         <h2><span></span>Painel de Acolhimento Psicossocial</h2>
         <p>
@@ -42,10 +42,10 @@
         </p>
 
         <div class="banner-botoes">
-          <a routerLink="/psicologo/agenda" class="btn-principal">
+          <a href="/psicologa/disponibilidade" class="btn-principal">
             Ver Agenda de Hoje
           </a>
-          <a routerLink="/psicologo/prontuarios" class="btn-secundario">
+          <a href="/psicologa/prontuario" class="btn-secundario">
             Acessar Prontuários
           </a>
         </div>
@@ -56,19 +56,19 @@
         <h3>Resumo do Atendimento</h3>
         <div class="metricas-grid">
           <div class="metrica-card">
-            <span class="metrica-numero">{{ totalHoje }}</span>
+            <span class="metrica-numero">4</span>
             <span class="metrica-label">Consultas Hoje</span>
           </div>
           <div class="metrica-card">
-            <span class="metrica-numero">{{ pendentesConfirmacao }}</span>
+            <span class="metrica-numero">2</span>
             <span class="metrica-label">Aguardando</span>
           </div>
           <div class="metrica-card">
-            <span class="metrica-numero">{{ concluidasSemana }}</span>
+            <span class="metrica-numero">11</span>
             <span class="metrica-label">Concluídas (Semana)</span>
           </div>
           <div class="metrica-card">
-            <span class="metrica-numero">{{ encaminhamentosAtivos }}</span>
+            <span class="metrica-numero">3</span>
             <span class="metrica-label">Encaminhamentos</span>
           </div>
         </div>
@@ -82,15 +82,15 @@
   <section class="servicos">
     <div class="container">
       <div class="servicos-grid">
-        <a routerLink="/psicologo/agenda" class="servico-card">
+        <a href="/psicologa/disponibilidade" class="servico-card">
           <div class="servico-icone roxo">📅</div>
           <div>
-            <h3>Agenda & Horários</h3>
+            <h3>Agenda &amp; Horários</h3>
             <p>Visualize solicitações de acolhimento, confirme horários e atualize status.</p>
           </div>
         </a>
 
-        <a routerLink="/psicologo/prontuarios" class="servico-card">
+        <a href="/psicologa/prontuario" class="servico-card">
           <div class="servico-icone rosa">📋</div>
           <div>
             <h3>Prontuários Clínicos</h3>
@@ -98,7 +98,7 @@
           </div>
         </a>
 
-        <a routerLink="/psicologo/encaminhamentos" class="servico-card">
+        <a href="/psicologa/rede-apoio" class="servico-card">
           <div class="servico-icone verde">🤝</div>
           <div>
             <h3>Rede de Apoio</h3>
@@ -106,7 +106,7 @@
           </div>
         </a>
 
-        <a routerLink="/psicologo/disponibilidade" class="servico-card">
+        <a href="/psicologa/disponibilidade" class="servico-card">
           <div class="servico-icone amarelo">⏰</div>
           <div>
             <h3>Disponibilidade</h3>
@@ -127,38 +127,61 @@
           <h2>Atendimentos Programados</h2>
           <div class="linha-decorativa"></div>
         </div>
-        <a routerLink="/psicologo/agenda" class="btn-secundario">Ver agenda completa</a>
+        <a href="/psicologa/disponibilidade" class="btn-secundario">Ver agenda completa</a>
       </div>
 
-      <div *ngIf="consultasDoDia.length === 0" class="estado-vazio">
-        <p>Nenhum atendimento agendado para este período no momento.</p>
-      </div>
-
-      <div *ngIf="consultasDoDia.length > 0" class="lista-consultas">
-        <div *ngFor="let consulta of consultasDoDia" class="consulta-item">
+      <div class="lista-consultas">
+        <!-- ATENDIMENTO 1 -->
+        <div class="consulta-item">
           <div class="consulta-horario">
-            <strong>{{ consulta.hora }}</strong>
-            <span>{{ consulta.data }}</span>
+            <strong>08:30</strong>
+            <span>09/12/2026</span>
           </div>
 
           <div class="consulta-info">
-            <h4>{{ consulta.nomeAluno }}</h4>
+            <h4>Lucas Henrique Almeida</h4>
             <p class="consulta-meta">
-              Matrícula: {{ consulta.matricula }} • {{ consulta.serieCurso }} ({{ consulta.turno }})
+              Matrícula: 20261045 • 2º Ano • Técnico em Desenvolvimento de Sistemas (Matutino)
             </p>
-            <p *ngIf="consulta.autoDescricao" class="auto-descricao">
-              <strong>Relato prévio:</strong> "{{ consulta.autoDescricao }}"
+            <p class="auto-descricao">
+              <strong>Relato prévio:</strong> "Estou com muita ansiedade antes das apresentações de projeto e dificuldade para dormir."
             </p>
           </div>
 
           <div class="consulta-acoes">
-            <span class="status-pill" [ngClass]="consulta.status.toLowerCase()">
-              {{ consulta.status }}
+            <span class="status-pill confirmado">
+              Confirmado
             </span>
 
-            <a
-              [routerLink]="['/psicologo/prontuarios', consulta.idConsulta]"
-              class="btn-principal btn-pequeno">
+            <a href="/psicologa/prontuario" class="btn-principal btn-pequeno">
+              Abrir Prontuário
+            </a>
+          </div>
+        </div>
+
+        <!-- ATENDIMENTO 2 -->
+        <div class="consulta-item">
+          <div class="consulta-horario">
+            <strong>10:00</strong>
+            <span>09/12/2026</span>
+          </div>
+
+          <div class="consulta-info">
+            <h4>Mariana Costa Silva</h4>
+            <p class="consulta-meta">
+              Matrícula: 20261182 • 3º Ano • Técnico em Eletrotécnica (Matutino)
+            </p>
+            <p class="auto-descricao">
+              <strong>Relato prévio:</strong> "Gostaria de conversar sobre organização de rotina e preparação para o estágio."
+            </p>
+          </div>
+
+          <div class="consulta-acoes">
+            <span class="status-pill pendente">
+              Aguardando
+            </span>
+
+            <a href="/psicologa/prontuario" class="btn-principal btn-pequeno">
               Abrir Prontuário
             </a>
           </div>
@@ -174,7 +197,7 @@
     <div class="container rodape-conteudo">
       <div class="rodape-logo">
         <p>Cuidar, Conviver e Transformar - CCT</p>
-        <span>Área Restrita ao Corpo Técnico de Psicologia • Conformidade LGPD & CFP</span>
+        <span>Área Restrita ao Corpo Técnico de Psicologia • Conformidade LGPD &amp; CFP</span>
       </div>
 
       <div class="rodape-frase">

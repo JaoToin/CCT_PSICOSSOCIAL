@@ -1,1 +1,93 @@
-<p>encaminhamentos works!</p>
+<div class="pg">
+  <div class="pg-wrap">
+    <a href="/psicologa" class="pg-voltar">← Painel</a>
+
+    <div class="pg-card">
+      <h1 class="pg-titulo">Encaminhamentos</h1>
+      <p class="pg-sub">Encaminhe o aluno para um serviço da rede de apoio.</p>
+
+      <form>
+        <div class="pg-dupla">
+          <div class="pg-campo">
+            <label for="aluno">Aluno *</label>
+            <select id="aluno" name="aluno" required>
+              <option value="">Selecione</option>
+              <option>Maria Souza</option>
+              <option>João Pereira</option>
+              <option>Ana Lima</option>
+            </select>
+          </div>
+
+          <div class="pg-campo">
+            <label for="rede">Rede de apoio *</label>
+            <select id="rede" name="rede" required>
+              <option value="">Selecione</option>
+              <option>CAPS Infantojuvenil</option>
+              <option>CRAS</option>
+              <option>Unidade Básica de Saúde</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pg-dupla">
+          <div class="pg-campo">
+            <label for="tipo">Tipo de profissional *</label>
+            <input id="tipo" type="text" name="tipo" maxlength="45" placeholder="Ex.: Psiquiatra" required>
+          </div>
+
+          <div class="pg-campo">
+            <label for="prioridade">Prioridade *</label>
+            <select id="prioridade" name="prioridade" required>
+              <option value="baixa">baixa</option>
+              <option value="média" selected>média</option>
+              <option value="alta">alta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pg-campo">
+          <label for="motivo">Motivo técnico *</label>
+          <textarea id="motivo" name="motivo" maxlength="250" required></textarea>
+          <span class="pg-ajuda">Máximo de 250 caracteres</span>
+        </div>
+
+        <button type="submit" class="pg-btn">Emitir encaminhamento</button>
+      </form>
+    </div>
+
+    <div class="pg-card">
+      <h2>Encaminhamentos emitidos</h2>
+
+      <div class="pg-lista">
+
+        <div class="pg-item">
+          <div>
+            <strong>Maria Souza → CAPS Infantojuvenil</strong>
+            <small>Psiquiatra · 09/12/2026 10:30</small>
+          </div>
+          <span class="pg-tag vermelho">alta</span>
+        </div>
+
+        <div class="pg-item">
+          <div>
+            <strong>Ana Lima → CRAS</strong>
+            <small>Assistente social · 02/12/2026 15:00</small>
+          </div>
+          <span class="pg-tag amarelo">média</span>
+        </div>
+
+        <div class="pg-item">
+          <div>
+            <strong>João Pereira → Unidade Básica de Saúde</strong>
+            <small>Clínico geral · 20/11/2026 09:15</small>
+          </div>
+          <span class="pg-tag verde">baixa</span>
+        </div>
+
+      </div>
+
+      <!-- Quando não houver encaminhamentos, use este bloco no lugar da lista -->
+      <!-- <p class="pg-vazio">Nenhum encaminhamento emitido ainda.</p> -->
+    </div>
+  </div>
+</div>

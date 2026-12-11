@@ -83,93 +83,33 @@
 
       <div class="dias-lista">
 
-        <!-- SEGUNDA-FEIRA -->
-        <article class="dia-item">
-          <div class="dia-cabecalho">
-            <div>
-              <h3>Segunda-feira</h3>
-              <span>SENAI • Sala Psicossocial 01</span>
+        @for (d of dias(); track d.dia) {
+          <article class="dia-item">
+            <div class="dia-cabecalho">
+              <div>
+                <h3>{{ d.nome }}</h3>
+                <span>{{ d.local || 'Nenhum horário cadastrado' }}</span>
+              </div>
+              @if (d.slots.length) {
+                <span class="badge-ativo">Ativo</span>
+              }
             </div>
-            <span class="badge-ativo">Ativo</span>
-          </div>
 
-          <div class="slots-grid">
-            <span class="slot-chip livre">08:00 - 08:50</span>
-            <span class="slot-chip livre">09:00 - 09:50</span>
-            <span class="slot-chip livre">10:00 - 10:50</span>
-            <span class="slot-chip livre">14:00 - 14:50</span>
-          </div>
-        </article>
-
-        <!-- TERÇA-FEIRA -->
-        <article class="dia-item">
-          <div class="dia-cabecalho">
-            <div>
-              <h3>Terça-feira</h3>
-              <span>SENAI • Sala Psicossocial 01</span>
+            <div class="slots-grid">
+              @for (s of d.slots; track s.id) {
+                <span
+                  class="slot-chip"
+                  [class.livre]="s.status === 'Disponível'"
+                  [class.bloqueado]="s.status === 'Bloqueado'"
+                  title="Clique para remover"
+                  (click)="remover(s)"
+                >{{ s.inicio }} - {{ s.fim }}</span>
+              } @empty {
+                <span class="slot-chip bloqueado">Sem horários</span>
+              }
             </div>
-            <span class="badge-ativo">Ativo</span>
-          </div>
-
-          <div class="slots-grid">
-            <span class="slot-chip livre">13:30 - 14:20</span>
-            <span class="slot-chip livre">14:30 - 15:20</span>
-            <span class="slot-chip livre">15:30 - 16:20</span>
-            <span class="slot-chip livre">16:30 - 17:20</span>
-          </div>
-        </article>
-
-        <!-- QUARTA-FEIRA -->
-        <article class="dia-item">
-          <div class="dia-cabecalho">
-            <div>
-              <h3>Quarta-feira</h3>
-              <span>Atendimento Interdisciplinar &amp; Rodas de Conversa</span>
-            </div>
-            <span class="badge-ativo">Ativo</span>
-          </div>
-
-          <div class="slots-grid">
-            <span class="slot-chip livre">08:30 - 09:20</span>
-            <span class="slot-chip livre">09:30 - 10:20</span>
-            <span class="slot-chip bloqueado">Tarde Reservada (Grupos)</span>
-          </div>
-        </article>
-
-        <!-- QUINTA-FEIRA -->
-        <article class="dia-item">
-          <div class="dia-cabecalho">
-            <div>
-              <h3>Quinta-feira</h3>
-              <span>SENAI • Sala Psicossocial 01</span>
-            </div>
-            <span class="badge-ativo">Ativo</span>
-          </div>
-
-          <div class="slots-grid">
-            <span class="slot-chip livre">08:00 - 08:50</span>
-            <span class="slot-chip livre">09:00 - 09:50</span>
-            <span class="slot-chip livre">14:00 - 14:50</span>
-            <span class="slot-chip livre">15:00 - 15:50</span>
-          </div>
-        </article>
-
-        <!-- SEXTA-FEIRA -->
-        <article class="dia-item">
-          <div class="dia-cabecalho">
-            <div>
-              <h3>Sexta-feira</h3>
-              <span>Plantão de Acolhimento &amp; Encaminhamentos</span>
-            </div>
-            <span class="badge-ativo">Ativo</span>
-          </div>
-
-          <div class="slots-grid">
-            <span class="slot-chip livre">08:00 - 08:50</span>
-            <span class="slot-chip livre">09:00 - 09:50</span>
-            <span class="slot-chip livre">10:00 - 10:50</span>
-          </div>
-        </article>
+          </article>
+        }
 
       </div>
 
@@ -183,7 +123,7 @@
         <h2>Adicionar Disponibilidade</h2>
         <div class="linha-decorativa"></div>
 
-        <form class="form-disp">
+        <form class="form-disp" (ngSubmit)="salvar()">
 
           <div class="campo">
             <label for="dia-semana">Dia da Semana ou Data *</label>
@@ -191,6 +131,7 @@
               type="date"
               id="dia-semana"
               name="dia"
+              [(ngModel)]="data"
               required
             >
           </div>
@@ -202,7 +143,7 @@
                 type="time"
                 id="hora-inicio"
                 name="horaInicio"
-                value="08:00"
+                [(ngModel)]="horaInicio"
                 required
               >
             </div>
@@ -213,7 +154,7 @@
                 type="time"
                 id="hora-fim"
                 name="horaFim"
-                value="08:50"
+                [(ngModel)]="horaFim"
                 required
               >
             </div>
@@ -225,18 +166,22 @@
               type="text"
               id="unidade"
               name="local"
-              value="SENAI - Sala Psicossocial 01"
+              [(ngModel)]="local"
               required
             >
           </div>
 
           <div class="campo">
             <label for="status-agenda">Status do Horário *</label>
-            <select id="status-agenda" name="status">
+            <select id="status-agenda" name="status" [(ngModel)]="status">
               <option value="Disponível">Disponível para Agendamento</option>
               <option value="Bloqueado">Bloqueado / Atividade Interna</option>
             </select>
           </div>
+
+          @if (mensagem()) {
+            <p class="msg-form" [class.ok]="sucesso()">{{ mensagem() }}</p>
+          }
 
           <button type="submit" class="btn-principal btn-full">
             ✓ Salvar na Agenda

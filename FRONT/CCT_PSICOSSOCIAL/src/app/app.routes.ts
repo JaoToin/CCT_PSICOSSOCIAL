@@ -5,13 +5,15 @@ import { perfilGuard } from './guards/auth.guard';
 import { CadastroLogin } from './Components/cadastro-login/cadastro-login';
 
 // Público
-import { HomeAluno } from './Components/Part_Aluno/home_aluno/home';
 
 // Part_Aluno
+import { HomeAluno } from './Components/Part_Aluno/home_aluno/home';
+import { MenuAluno } from './Components/Part_Aluno/menu-aluno/menu-aluno';
 import { AgendarConsulta } from './Components/Part_Aluno/agendar-consulta/agendar-consulta';
 import { MeusAgendamentos } from './Components/Part_Aluno/meus-agendamentos/meus-agendamentos';
 
 // Part_Psicologa
+import { MenuPsicologo } from './Components/Part_Psicologa/menu-psicologo/menu-psicologo';
 import { Disponibilidade } from './Components/Part_Psicologa/disponibilidade/disponibilidade';
 import { Prontuario } from './Components/Part_Psicologa/prontuario/prontuario';
 import { Encaminhamentos } from './Components/Part_Psicologa/encaminhamentos/encaminhamentos';

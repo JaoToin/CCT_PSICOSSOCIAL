@@ -1,0 +1,156 @@
+:host {
+  display: block;
+
+  --roxo: #4b176f;
+  --roxo-claro: #7b45a5;
+  --lilas: #f3eaf7;
+  --rosa: #f65b9b;
+  --branco: #ffffff;
+}
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.cabecalho {
+  width: 100%;
+  background: var(--branco);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);
+}
+
+.cabecalho-conteudo {
+  min-height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 230px;
+  max-height: 150px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 11px 16px;
+  border-radius: 30px;
+  color: var(--roxo);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: var(--lilas);
+  color: var(--roxo-claro);
+}
+
+nav a.ativo {
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+.area-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-perfil {
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-sair {
+  border: 1.5px solid var(--roxo);
+  background: transparent;
+  color: var(--roxo);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-sair:hover {
+  background: var(--rosa);
+  border-color: var(--rosa);
+  color: var(--branco);
+}
+
+.menu-mobile {
+  display: none;
+  border: none;
+  background: var(--lilas);
+  color: var(--roxo);
+  font-size: 24px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 1080px) {
+  .cabecalho-conteudo {
+    flex-wrap: wrap;
+    min-height: 82px;
+    padding: 12px 0;
+  }
+
+  .logo img {
+    width: 190px;
+  }
+
+  .menu-mobile {
+    display: block;
+    margin-left: auto;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 0;
+  }
+
+  nav.aberto {
+    display: flex;
+  }
+
+  nav a {
+    text-align: center;
+  }
+
+  .area-usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -44,11 +44,13 @@ export class HomePsicologo {
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Libera o [ngClass]
 import { Router, RouterLink, RouterLinkActive } from '@angular/router'; // Libera o routerLink
+import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
+import { Rodape } from '../../../rodape/rodape';
 
 @Component({
   selector: 'app-home-psicologo',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive], // <-- OBRIGATÓRIO
+  imports: [CommonModule, RouterLink, RouterLinkActive, MenuPsicologo, Rodape], // <-- OBRIGATÓRIO
   templateUrl: './home-psicologo.html',
   styleUrl: './home-psicologo.css'
 })

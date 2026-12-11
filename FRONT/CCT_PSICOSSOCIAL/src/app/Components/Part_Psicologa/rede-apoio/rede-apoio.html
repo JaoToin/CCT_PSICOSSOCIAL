@@ -8,11 +8,16 @@
         <img src="/img/logo_img.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
       </a>
 
-      <button type="button" class="menu-mobile" aria-label="Abrir menu">
+      <button
+        type="button"
+        class="menu-mobile"
+        aria-label="Abrir menu"
+        (click)="menuAberto = !menuAberto"
+      >
         ☰
       </button>
 
-      <nav>
+      <nav [class.aberto]="menuAberto">
         <a href="/homePsicologo">Painel Geral</a>
         <a href="/homePsicologo#agenda">Agenda</a>
         <a href="/psicologa/disponibilidade">Disponibilidade</a>
@@ -88,7 +93,7 @@
   ========================================= -->
   <section class="rede-conteudo" id="servicos-rede">
     <div class="container rede-grid">
-      <!-- COLUNA ESQUERDA -->
+      <!-- COLUNA ESQUERDA: LISTA VINDA DA API -->
       <div class="coluna-principal">
         <div class="bloco-card">
           <div class="bloco-topo">
@@ -96,75 +101,55 @@
               <h2>Serviços da Rede Pública &amp; Comunitária</h2>
               <div class="linha-decorativa"></div>
             </div>
-            <span class="contador-rede">4 serviços ativos</span>
+            <span class="contador-rede">{{ listaRedes.length }} serviços ativos</span>
           </div>
 
-          <div class="servicos-lista">
-            <article class="servico-item">
-              <div class="servico-topo">
-                <span class="servico-tag roxo">Saúde Mental • SUS</span>
-                <span class="badge-porta">Porta Aberta</span>
-              </div>
-              <h3>CAPSi — Centro de Atenção Psicossocial Infantojuvenil</h3>
-              <p>
-                Atendimento multiprofissional especializado para crianças e adolescentes
-                com sofrimento psíquico intenso ou transtornos mentais persistentes.
-              </p>
-              <div class="servico-meta">
-                <span>📍 Referência Regional • RAPS</span>
-                <span>🕒 Segunda a Sexta • 07h às 17h</span>
-                <span>📞 (79) 3211-0000</span>
-              </div>
-            </article>
+          <div *ngIf="carregando" class="estado-vazio">
+            Carregando serviços da Rede de Apoio...
+          </div>
 
-            <article class="servico-item">
-              <div class="servico-topo">
-                <span class="servico-tag rosa">Atenção Psicossocial</span>
-                <span class="badge-porta">RAPS / SUS</span>
-              </div>
-              <h3>CAPS II / CAPS AD — Acolhimento Psicossocial</h3>
-              <p>
-                Acompanhamento ambulatorial e reabilitação psicossocial para jovens acima
-                de 18 anos e demandas relacionadas ao uso de substâncias.
-              </p>
-              <div class="servico-meta">
-                <span>📍 Rede Municipal de Saúde Mental</span>
-                <span>🕒 Segunda a Sexta • 07h às 18h</span>
-                <span>📞 (79) 3214-0000</span>
-              </div>
-            </article>
+          <div *ngIf="!carregando && listaRedes.length === 0" class="estado-vazio">
+            Nenhuma instituição cadastrada ainda. Use o formulário ao lado para adicionar.
+          </div>
 
-            <article class="servico-item">
+          <div *ngIf="!carregando && listaRedes.length > 0" class="servicos-lista">
+            <article class="servico-item" *ngFor="let rede of listaRedes">
               <div class="servico-topo">
-                <span class="servico-tag verde">Assistência Social • SUAS</span>
-                <span class="badge-porta">Proteção Social</span>
-              </div>
-              <h3>CRAS &amp; CREAS — Assistência e Direitos Sociofamiliares</h3>
-              <p>
-                Fortalecimento de vínculos familiares, benefícios eventuais, orientação
-                socioassistencial e proteção contra violações de direitos.
-              </p>
-              <div class="servico-meta">
-                <span>📍 Unidades Territoriais de Referência</span>
-                <span>🕒 Segunda a Sexta • 08h às 17h</span>
-                <span>📞 (79) 3179-0000</span>
-              </div>
-            </article>
+                <span class="servico-tag" [ngClass]="obterCorTag(rede.TipoServico)">
+                  {{ rede.TipoServico }}
+                </span>
 
-            <article class="servico-item">
-              <div class="servico-topo">
-                <span class="servico-tag amarelo">Atenção Primária</span>
-                <span class="badge-porta">UBS / eMulti</span>
+                <div class="acoes-item">
+                  <span class="badge-porta">
+                    {{ rede.AtendimentoTipo ? 'Porta Aberta' : 'Via Encaminhamento / Agendamento' }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="btn-editar"
+                    title="Editar serviço"
+                    (click)="prepararEdicao(rede)"
+                  >
+                    ✎
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-remover"
+                    title="Remover serviço"
+                    (click)="removerRede(rede.IdRedeApoio)"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
-              <h3>UBS &amp; Equipes Multiprofissionais de Saúde Mental</h3>
-              <p>
-                Acompanhamento contínuo na atenção básica com psicólogo, assistente social
-                e médico clínico para quadros leves e moderados de ansiedade e humor.
-              </p>
+
+              <h3>#{{ rede.IdRedeApoio }} • {{ rede.NomeInstituicao }}</h3>
+              <p>{{ rede.Especialidade }}</p>
+
               <div class="servico-meta">
-                <span>📍 Unidade Básica de Saúde de Referência</span>
-                <span>🕒 Segunda a Sexta • 07h às 17h</span>
-                <span>📞 (79) 3218-0000</span>
+                <span>📍 {{ rede.Endereco }}</span>
+                <span>📞 {{ rede.Telefone }}</span>
               </div>
             </article>
           </div>
@@ -195,20 +180,31 @@
         </div>
       </div>
 
-      <!-- COLUNA DIREITA: CADASTRAR REDE DE APOIO + AVISO -->
+      <!-- COLUNA DIREITA: CADASTRAR / EDITAR REDE DE APOIO + AVISO -->
       <aside class="coluna-lateral">
         <div class="bloco-card destaque-cadastro" id="cadastrar-rede">
-          <span class="tag-novo">Novo Serviço Parceiro</span>
-          <h2>Cadastrar Rede de Apoio</h2>
+          <span class="tag-novo">
+            {{ modoEdicao ? 'Editando Serviço #' + novaRede.IdRedeApoio : 'Novo Serviço Parceiro' }}
+          </span>
+          <h2>{{ modoEdicao ? 'Alterar Rede de Apoio' : 'Cadastrar Rede de Apoio' }}</h2>
           <div class="linha-decorativa"></div>
 
-          <form class="form-rede">
+          <div *ngIf="mensagemSucesso" class="alerta-sucesso">
+            ✓ {{ mensagemSucesso }}
+          </div>
+
+          <div *ngIf="mensagemErro" class="alerta-erro">
+            ⚠ {{ mensagemErro }}
+          </div>
+
+          <form class="form-rede" (ngSubmit)="salvarRede()">
             <div class="campo">
               <label for="nome-instituicao">Nome da Instituição / Serviço *</label>
               <input
                 type="text"
                 id="nome-instituicao"
-                name="nomeInstituicao"
+                name="NomeInstituicao"
+                [(ngModel)]="novaRede.NomeInstituicao"
                 placeholder="Ex: Clínica Escola de Psicologia / Núcleo Acolher"
                 required
               />
@@ -216,10 +212,16 @@
 
             <div class="campo-duplo">
               <div class="campo">
-                <label for="categoria-rede">Eixo / Categoria *</label>
-                <select id="categoria-rede" name="categoria" required>
+                <label for="tipo-servico">Eixo / Tipo de Serviço *</label>
+                <select
+                  id="tipo-servico"
+                  name="TipoServico"
+                  [(ngModel)]="novaRede.TipoServico"
+                  required
+                >
                   <option value="">Selecione...</option>
                   <option value="Saúde Mental • SUS">Saúde Mental • SUS</option>
+                  <option value="Atenção Psicossocial">Atenção Psicossocial (CAPS)</option>
                   <option value="Assistência Social • SUAS">Assistência Social • SUAS</option>
                   <option value="Atenção Primária">Atenção Primária (UBS)</option>
                   <option value="Clínica Escola / ONG">Clínica Escola / ONG</option>
@@ -228,64 +230,65 @@
               </div>
 
               <div class="campo">
-                <label for="tipo-acesso">Forma de Acesso *</label>
-                <select id="tipo-acesso" name="acesso" required>
-                  <option value="Porta Aberta">Porta Aberta</option>
-                  <option value="Via Encaminhamento">Via Encaminhamento</option>
-                  <option value="Agendamento Prévio">Agendamento Prévio</option>
-                  <option value="Plantão 24h">Plantão 24h</option>
+                <label for="atendimento-tipo">Forma de Acesso *</label>
+                <select
+                  id="atendimento-tipo"
+                  name="AtendimentoTipo"
+                  [(ngModel)]="novaRede.AtendimentoTipo"
+                >
+                  <option [ngValue]="true">Porta Aberta</option>
+                  <option [ngValue]="false">Via Encaminhamento / Agendamento</option>
                 </select>
               </div>
             </div>
 
             <div class="campo">
-              <label for="endereco-rede">Endereço / Território de Referência *</label>
+              <label for="endereco-rede">Endereço &amp; Horário de Funcionamento *</label>
               <input
                 type="text"
                 id="endereco-rede"
-                name="endereco"
-                placeholder="Ex: Rua Exemplo, 120 - Centro"
+                name="Endereco"
+                [(ngModel)]="novaRede.Endereco"
+                placeholder="Ex: Rua Exemplo, 120 - Centro (Seg a Sex • 08h às 17h)"
                 required
               />
             </div>
 
-            <div class="campo-duplo">
-              <div class="campo">
-                <label for="horario-rede">Horário de Funcionamento *</label>
-                <input
-                  type="text"
-                  id="horario-rede"
-                  name="horario"
-                  placeholder="Ex: Seg a Sex • 08h às 17h"
-                  required
-                />
-              </div>
-
-              <div class="campo">
-                <label for="telefone-rede">Telefone / Contato *</label>
-                <input
-                  type="tel"
-                  id="telefone-rede"
-                  name="telefone"
-                  placeholder="Ex: (79) 3200-0000"
-                  required
-                />
-              </div>
+            <div class="campo">
+              <label for="telefone-rede">Telefone / Contato *</label>
+              <input
+                type="tel"
+                id="telefone-rede"
+                name="Telefone"
+                [(ngModel)]="novaRede.Telefone"
+                placeholder="Ex: (79) 3200-0000"
+                required
+              />
             </div>
 
             <div class="campo">
-              <label for="descricao-rede">Público-Alvo &amp; Serviços Ofertados *</label>
+              <label for="especialidade-rede">Especialidade &amp; Serviços Ofertados *</label>
               <textarea
-                id="descricao-rede"
-                name="descricao"
+                id="especialidade-rede"
+                name="Especialidade"
                 rows="3"
+                [(ngModel)]="novaRede.Especialidade"
                 placeholder="Informe a faixa etária atendida, especialidades disponíveis e documentos necessários..."
                 required
               ></textarea>
             </div>
 
             <button type="submit" class="btn-principal btn-full">
-              + Adicionar Serviço ao Catálogo
+              {{ modoEdicao ? '✓ Salvar Alterações' : '+ Adicionar Serviço ao Catálogo' }}
+            </button>
+
+            <button
+              *ngIf="modoEdicao"
+              type="button"
+              class="btn-secundario btn-full"
+              (click)="cancelarEdicao()"
+            >
+              Cancelar Edição
             </button>
           </form>
         </div>

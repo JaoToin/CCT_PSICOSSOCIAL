@@ -1,0 +1,28 @@
+<header class="cabecalho">
+  <div class="container cabecalho-conteudo">
+    <a routerLink="/psicologo/home" class="logo">
+      <img src="img/logo_img.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
+    </a>
+
+    <button
+      type="button"
+      class="menu-mobile"
+      aria-label="Abrir menu"
+      (click)="menuAberto = !menuAberto">
+      ☰
+    </button>
+
+    <nav [class.aberto]="menuAberto" (click)="menuAberto = false">
+      <a routerLink="/psicologo/home" routerLinkActive="ativo">Início</a>
+      <a routerLink="/psicologo/agenda" routerLinkActive="ativo">Minha Agenda</a>
+      <a routerLink="/psicologo/prontuarios" routerLinkActive="ativo">Prontuários</a>
+      <a routerLink="/psicologo/encaminhamentos" routerLinkActive="ativo">Encaminhamentos</a>
+      <a routerLink="/psicologo/dashboard" routerLinkActive="ativo">Indicadores</a>
+    </nav>
+
+    <div class="area-usuario">
+      <span class="badge-perfil">CRP • {{ nomePsicologo }}</span>
+      <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+    </div>
+  </div>
+</header>

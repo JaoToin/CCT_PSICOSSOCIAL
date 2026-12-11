@@ -1,0 +1,27 @@
+<header class="cabecalho">
+  <div class="container cabecalho-conteudo">
+    <a routerLink="/aluno/home" class="logo">
+      <img src="assets/logo-cct.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
+    </a>
+
+    <button
+      type="button"
+      class="menu-mobile"
+      aria-label="Abrir menu"
+      (click)="menuAberto = !menuAberto">
+      ☰
+    </button>
+
+    <nav [class.aberto]="menuAberto" (click)="menuAberto = false">
+      <a routerLink="/aluno/home" routerLinkActive="ativo">Início</a>
+      <a routerLink="/aluno/agendar" routerLinkActive="ativo">Agendar Atendimento</a>
+      <a routerLink="/aluno/meus-agendamentos" routerLinkActive="ativo">Minhas Consultas</a>
+      <a routerLink="/aluno/rede-apoio" routerLinkActive="ativo">Rede de Apoio</a>
+    </nav>
+
+    <div class="area-usuario">
+      <span class="badge-perfil">Olá, {{ nomeAluno }}</span>
+      <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+    </div>
+  </div>
+</header>

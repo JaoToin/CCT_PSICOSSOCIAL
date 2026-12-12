@@ -1,48 +1,8 @@
-<!-- CABEÇALHO -->
-<header class="cabecalho">
-
-  <div class="container cabecalho-conteudo">
-
-    <a routerLink="/home" class="logo">
-      <img
-        src="/img/logo_img.png"
-        alt="Cuidar, Conviver e Transformar"
-      >
-    </a>
-
-    <button
-      class="menu-mobile"
-      (click)="abrirMenu()"
-      aria-label="Abrir menu"
-    >
-      ☰
-    </button>
-
-    <nav [class.aberto]="menuAberto">
-
-      <a routerLink="/home" (click)="fecharMenu()">Portal do Aluno</a>
-
-      <a routerLink="/agendar-consulta" class="ativo" (click)="fecharMenu()">Agendar Consulta</a>
-
-      <a routerLink="/meus-agendamentos" (click)="fecharMenu()">Meus Agendamentos</a>
-
-    </nav>
-
-    <a routerLink="/psicologa" class="btn-area">
-      <span>♟</span>
-      Área Escolar
-    </a>
-
-  </div>
-
-</header>
-
+<app-menu-aluno></app-menu-aluno>
 
 <!-- HERO / TÍTULO DA PÁGINA -->
 <section class="agendamento-hero">
-
   <div class="container hero-conteudo">
-
     <span class="badge-sigilo">🔒 Atendimento Sigiloso • LGPD &amp; ECA</span>
 
     <h1>Agende seu <span>Atendimento Psicossocial</span></h1>
@@ -51,15 +11,11 @@
       Escolha o tipo de acolhimento, o dia e o horário disponível.
       Suas informações são protegidas pelo sigilo profissional.
     </p>
-
   </div>
-
 </section>
-
 
 <!-- CONTEÚDO PRINCIPAL (FORMULÁRIO + RESUMO) -->
 <section class="agendamento-secao">
-
   <div class="container agendamento-grid">
 
     <!-- FORMULÁRIO DE AGENDAMENTO -->
@@ -122,13 +78,11 @@
         </div>
       </div>
 
-
       <!-- PASSO 2: ESPECIALIDADE -->
       <div class="form-bloco">
         <h2><span>2</span> Tipo de Atendimento</h2>
 
         <div class="opcoes-cards">
-
           <label
             class="opcao-item"
             [class.selecionado]="agendamento.area === 'Psicologia'"
@@ -162,30 +116,32 @@
               <span>Apoio sociofamiliar, permanência escolar e direitos.</span>
             </div>
           </label>
-
         </div>
       </div>
-
 
       <!-- PASSO 3: AGENDA DISPONÍVEL (AgendaModule) -->
       <div class="form-bloco">
         <h2><span>3</span> Data e Horário Disponível</h2>
 
         <label class="label-horarios">Selecione uma opção na agenda *</label>
+
+        <p *ngIf="ListaAgenda().length === 0" class="aviso-sem-horario">
+          Nenhum horário disponível no momento.
+        </p>
+
         <div class="horarios-grid">
           <button
             type="button"
             class="btn-horario"
-            *ngFor="let item of agendasDisponiveis"
-            [class.ativo]="agendaSelecionada?.IdAgenda === item.IdAgenda"
+            *ngFor="let item of ListaAgenda()"
+            [class.ativo]="(agendaSelecionada?.idAgenda ?? agendaSelecionada?.IdAgenda) === ($any(item).idAgenda ?? item.IdAgenda)"
             (click)="selecionarAgenda(item)"
           >
-            <div>{{ item.Dia }}</div>
-            <strong>{{ item.Hora }}</strong>
+            <div>{{ $any(item).dia ?? item.Dia }}</div>
+            <strong>{{ $any(item).hora ?? item.Hora }}</strong>
           </button>
         </div>
       </div>
-
 
       <!-- PASSO 4: CHECK-IN EMOCIONAL, URGÊNCIA E LGPD (ConsultaModule) -->
       <div class="form-bloco">
@@ -238,15 +194,19 @@
         </label>
       </div>
 
+      <!-- MENSAGEM DE ERRO DE VALIDAÇÃO / API -->
+      <p class="mensagem-erro" *ngIf="mensagemErro" style="color: #a61b52; font-weight: 600; margin-bottom: 12px;">
+        {{ mensagemErro }}
+      </p>
 
       <!-- BOTÕES DE AÇÃO -->
       <div class="form-acoes">
-        <a routerLink="/aluno" class="btn-secundario">
+        <a routerLink="/aluno/home" class="btn-secundario">
           ‹ Voltar ao Portal
         </a>
 
-        <button type="submit" class="btn-principal">
-          ✓ Confirmar Agendamento
+        <button type="submit" class="btn-principal" [disabled]="carregandoEnvio">
+          {{ carregandoEnvio ? 'Confirmando...' : '✓ Confirmar Agendamento' }}
         </button>
       </div>
 
@@ -255,16 +215,15 @@
         <strong>✓ Solicitação registrada ({{ consulta.Status }})!</strong>
         <p>
           Seu horário para <b>{{ agendamento.area || 'Atendimento Psicossocial' }}</b> no dia
-          <b>{{ agendaSelecionada?.Dia }}</b> às <b>{{ agendaSelecionada?.Hora }}</b>
-          ({{ agendaSelecionada?.LocalUnidade }}) foi reservado.
+          <b>{{ agendaSelecionada?.dia ?? agendaSelecionada?.Dia }}</b> às <b>{{ agendaSelecionada?.hora ?? agendaSelecionada?.Hora }}</b>
+          ({{ agendaSelecionada?.localUnidade ?? agendaSelecionada?.LocalUnidade }}) foi reservado.
         </p>
-        <a routerLink="/meus-agendamentos" class="link-ver">
+        <a routerLink="/aluno/meus-agendamentos" class="link-ver">
           Ver meus agendamentos ›
         </a>
       </div>
 
     </form>
-
 
     <!-- COLUNA LATERAL: RESUMO E ORIENTAÇÕES -->
     <aside class="sidebar-info">
@@ -280,15 +239,15 @@
           </li>
           <li>
             <span>Data:</span>
-            <strong>{{ agendaSelecionada?.Dia || 'Escolha ao lado' }}</strong>
+            <strong>{{ (agendaSelecionada?.dia ?? agendaSelecionada?.Dia) || 'Escolha ao lado' }}</strong>
           </li>
           <li>
             <span>Horário:</span>
-            <strong>{{ agendaSelecionada?.Hora || '--:--' }}</strong>
+            <strong>{{ (agendaSelecionada?.hora ?? agendaSelecionada?.Hora) || '--:--' }}</strong>
           </li>
           <li>
             <span>Local:</span>
-            <strong>{{ agendaSelecionada?.LocalUnidade || 'Sala Psicossocial • SENAI' }}</strong>
+            <strong>{{ (agendaSelecionada?.localUnidade ?? agendaSelecionada?.LocalUnidade) || 'Sala Psicossocial • SENAI' }}</strong>
           </li>
           <li>
             <span>Urgência:</span>
@@ -317,47 +276,6 @@
     </aside>
 
   </div>
-
 </section>
 
-
-<!-- RODAPÉ -->
-<footer class="rodape">
-
-  <div class="container rodape-conteudo">
-
-    <div class="rodape-logo">
-
-      <img
-        src="/img/logo-cct.webp"
-        alt="Logo do projeto"
-      >
-
-      <p>
-        Cuidar, Conviver e Transformar
-      </p>
-
-      <span>Psicologia na Escola</span>
-
-    </div>
-
-    <div class="rodape-redes">
-
-      <a href="#" aria-label="Instagram">◎</a>
-
-      <a href="#" aria-label="Facebook">f</a>
-
-      <a href="#" aria-label="E-mail">✉</a>
-
-    </div>
-
-    <div class="rodape-frase">
-
-      ESCOLA QUE ACOLHE,<br>
-      EDUCA E TRANSFORMA
-
-    </div>
-
-  </div>
-
-</footer>
+<app-rodape></app-rodape>

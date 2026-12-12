@@ -26,15 +26,16 @@ export const routes: Routes = [
     redirectTo: '/CadastroLogin',
     pathMatch: 'full'
   },
+
   {
-    path: 'home',
-    component: HomeAluno
+    path: 'CadastroLogin',
+    component: CadastroLogin
   },
 
   // Rotas do Aluno
   {
-    path: 'CadastroLogin',
-    component: CadastroLogin
+    path: 'home',
+    component: HomeAluno
   },
   {
     path: 'agendar-consulta',
@@ -46,12 +47,9 @@ export const routes: Routes = [
   },
 
   // Rotas da Psicóloga
+
   {
-    path: 'psicologa',
-    component: HomePsicologo
-  },
-  {
-    path: 'homePsicologo',
+    path: 'psicologa/homePsicologo',
     component: HomePsicologo
   },
   {
@@ -64,7 +62,7 @@ export const routes: Routes = [
   },
   {
     path: 'psicologa/encaminhamentos',
-    component: RedeApoio
+    component: Encaminhamentos
   },
   {
     path: 'psicologa/rede-apoio',

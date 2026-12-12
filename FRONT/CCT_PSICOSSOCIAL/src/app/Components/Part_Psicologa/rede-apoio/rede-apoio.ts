@@ -3,12 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RedeApoioModule } from '../../../models/rede_apoio';
 import { RedeApoioService } from '../../../services/rede_apoio';
+import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
+import { Rodape } from '../../../rodape/rodape';
 
 
 @Component({
   selector: 'app-rede-apoio',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MenuPsicologo, Rodape],
   templateUrl: './rede-apoio.html',
   styleUrl: './rede-apoio.css',
 })

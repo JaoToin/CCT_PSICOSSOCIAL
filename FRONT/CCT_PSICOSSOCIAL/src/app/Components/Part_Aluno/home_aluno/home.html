@@ -1,47 +1,4 @@
-<header class="cabecalho">
-
-  <div class="container cabecalho-conteudo">
-
-    <a routerLink="/home" class="logo">
-      <img
-        src="/img/logo_img.png"
-        alt="Cuidar, Conviver e Transformar"
-      >
-    </a>
-
-    <button
-      class="menu-mobile"
-      (click)="abrirMenu()"
-      aria-label="Abrir menu"
-    >
-      ☰
-    </button>
-
-    <nav [class.aberto]="menuAberto">
-
-      <a routerLink="/home" (click)="fecharMenu()">Início</a>
-
-      <a href="#sobre" (click)="fecharMenu()">Sobre Nós</a>
-
-      <a href="#servicos" (click)="fecharMenu()">Serviços</a>
-
-      <a href="#projetos" (click)="fecharMenu()">Projetos</a>
-
-      <a routerLink="/meus-agendamentos" >Meus Agendamentos</a>
-
-      <a href="#contato" (click)="fecharMenu()">Contato</a>
-
-    </nav>
-
-    <a routerLink="/psicologa" class="btn-area">
-      <span>♟</span>
-      Área Escolar
-    </a>
-
-  </div>
-
-</header>
-
+<app-menu-aluno></app-menu-aluno>
 
 <!-- BANNER PRINCIPAL -->
 
@@ -314,42 +271,4 @@
 
 <!-- RODAPÉ -->
 
-<footer class="rodape">
-
-  <div class="container rodape-conteudo">
-
-    <div class="rodape-logo">
-
-      <img
-        src="assets/logo-cct.webp"
-        alt="Logo do projeto"
-      >
-
-      <p>
-        Cuidar, Conviver e Transformar
-      </p>
-
-      <span>Psicologia na Escola</span>
-
-    </div>
-
-    <div class="rodape-redes">
-
-      <a href="#" aria-label="Instagram">◎</a>
-
-      <a href="#" aria-label="Facebook">f</a>
-
-      <a href="#" aria-label="E-mail">✉</a>
-
-    </div>
-
-    <div class="rodape-frase">
-
-      ESCOLA QUE ACOLHE,<br>
-      EDUCA E TRANSFORMA
-
-    </div>
-
-  </div>
-
-</footer>
+<app-rodape></app-rodape>

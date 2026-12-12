@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Rodape } from '../../../rodape/rodape';
+import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
 interface Aluno {
   idalunos: number;
@@ -25,7 +27,7 @@ interface Encaminhamento {
 
 @Component({
   selector: 'app-encaminhamentos',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, Rodape, MenuPsicologo],
   templateUrl: './encaminhamentos.html',
   styleUrl: './encaminhamentos.css',
 })

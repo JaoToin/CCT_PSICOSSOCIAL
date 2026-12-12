@@ -1,37 +1,4 @@
-<div class="pagina-rede">
-  <!-- =========================================
-       CABEÇALHO INSTITUCIONAL
-  ========================================= -->
-  <header class="cabecalho">
-    <div class="container cabecalho-conteudo">
-      <a href="/home" class="logo">
-        <img src="/img/logo_img.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
-      </a>
-
-      <button
-        type="button"
-        class="menu-mobile"
-        aria-label="Abrir menu"
-        (click)="menuAberto = !menuAberto"
-      >
-        ☰
-      </button>
-
-      <nav [class.aberto]="menuAberto">
-        <a href="/homePsicologo">Painel Geral</a>
-        <a href="/homePsicologo#agenda">Agenda</a>
-        <a href="/psicologa/disponibilidade">Disponibilidade</a>
-        <a href="/psicologa/prontuario">Prontuário</a>
-        <a href="/psicologa/rede-apoio" class="ativo">Rede de Apoio</a>
-      </nav>
-
-      <div class="area-usuario">
-        <span class="badge-perfil">Psicólogo(a) • CRP</span>
-        <a href="/CadastroLogin" class="btn-sair">Sair</a>
-      </div>
-    </div>
-  </header>
-
+<app-menu-psicologo></app-menu-psicologo>
   <!-- =========================================
        HERO DA REDE DE APOIO
   ========================================= -->
@@ -306,20 +273,4 @@
       </aside>
     </div>
   </section>
-
-  <!-- =========================================
-       RODAPÉ INSTITUCIONAL
-  ========================================= -->
-  <footer class="rodape">
-    <div class="container rodape-conteudo">
-      <div class="rodape-logo">
-        <p>Cuidar, Conviver e Transformar - CCT</p>
-        <span>Área Restrita ao Corpo Técnico de Psicologia • Conformidade LGPD &amp; CFP</span>
-      </div>
-
-      <div class="rodape-frase">
-        ESCUTA • ACOLHIMENTO • SIGILO • TRANSFORMAÇÃO
-      </div>
-    </div>
-  </footer>
-</div>
+<app-rodape></app-rodape>

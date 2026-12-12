@@ -1,178 +1,165 @@
-<!-- CABEÇALHO DA ÁREA ESCOLAR / PSICÓLOGA -->
-<header class="cabecalho">
-
-  <div class="container cabecalho-conteudo">
-
-    <a href="#" class="logo">
-      <img
-        src="/img/logo-cct.webp"
-        alt="Cuidar, Conviver e Transformar"
-      >
-    </a>
-
-    <button
-      type="button"
-      class="menu-mobile"
-      aria-label="Abrir menu"
-    >
-      ☰
-    </button>
-
-    <nav>
-
-      <a href="#painel">Painel Geral</a>
-
-      <a href="#agenda">Agenda</a>
-
-      <a href="#disponibilidade" class="ativo">Disponibilidade</a>
-
-      <a href="#prontuario">Prontuário</a>
-
-      <a href="#encaminhamentos">Encaminhamentos</a>
-
-    </nav>
-
-    <a href="#" class="btn-area">
-      <span>↩</span>
-      Sair do Painel
-    </a>
-
-  </div>
-
-</header>
-
+<app-menu-psicologo></app-menu-psicologo>
 
 <!-- HERO DA PÁGINA -->
 <section class="disp-hero" id="disponibilidade">
-
   <div class="container hero-flex">
-
     <div>
       <span class="badge-sigilo">📅 Gestão de Horários • Agenda Psicossocial</span>
       <h1>Configurar <span>Disponibilidade</span></h1>
       <p>
-        Defina os dias da semana, turnos, locais de atendimento e bloqueios de agenda
-        para que os estudantes possam agendar consultas automaticamente.
+        Selecione os dias da semana e marque os blocos de atendimento com um clique
+        para liberar horários automaticamente aos estudantes.
       </p>
     </div>
 
-    <div class="hero-acoes">
-      <a href="#horarios-cadastrados" class="btn-principal">
-        ▦ Ver Grade Ativa
-      </a>
-      <a href="#novo-bloco" class="btn-secundario">
-        + Novo Horário
-      </a>
+    <div class="legenda-hero">
+      <span class="legenda-item"><i class="bolinha verde"></i> Disponível (clique p/ bloquear)</span>
+      <span class="legenda-item"><i class="bolinha rosa"></i> Bloqueado (clique p/ liberar)</span>
     </div>
-
   </div>
-
 </section>
-
 
 <!-- CONTEÚDO PRINCIPAL -->
 <section class="disp-conteudo">
-
   <div class="container disp-grid">
 
-    <!-- COLUNA ESQUERDA: GRADE SEMANAL PADRÃO -->
-    <div class="bloco-card">
-
-      <h2>Horários Fixos por Dia da Semana</h2>
+    <!-- COLUNA ESQUERDA: GRADE SEMANAL INTERATIVA -->
+    <div class="bloco-card" id="horarios-cadastrados">
+      <div class="topo-card">
+        <div>
+          <h2>Grade Semanal Ativa</h2>
+          <p class="sub-card">Clique em um horário para alternar o status ou no <strong>×</strong> para remover.</p>
+        </div>
+      </div>
       <div class="linha-decorativa"></div>
 
       <div class="dias-lista">
-
         @for (d of dias(); track d.dia) {
           <article class="dia-item">
             <div class="dia-cabecalho">
               <div>
                 <h3>{{ d.nome }}</h3>
-                <span>{{ d.local || 'Nenhum horário cadastrado' }}</span>
+                <span>{{ d.local || 'Nenhum horário configurado para este dia' }}</span>
               </div>
               @if (d.slots.length) {
-                <span class="badge-ativo">Ativo</span>
+                <span class="badge-ativo">{{ d.slots.length }} horário(s)</span>
               }
             </div>
 
             <div class="slots-grid">
               @for (s of d.slots; track s.id) {
-                <span
+                <button
+                  type="button"
                   class="slot-chip"
                   [class.livre]="s.status === 'Disponível'"
                   [class.bloqueado]="s.status === 'Bloqueado'"
-                  title="Clique para remover"
-                  (click)="remover(s)"
-                >{{ s.inicio }} - {{ s.fim }}</span>
+                  [title]="s.status === 'Disponível' ? 'Clique para bloquear' : 'Clique para liberar'"
+                  (click)="alternarStatus(s)"
+                >
+                  <span>{{ s.inicio }} - {{ s.fim }}</span>
+                  <span class="btn-x" title="Remover horário" (click)="remover(s, $event)">×</span>
+                </button>
               } @empty {
-                <span class="slot-chip bloqueado">Sem horários</span>
+                <span class="slot-vazio">Sem horários cadastrados</span>
               }
             </div>
           </article>
         }
-
       </div>
-
     </div>
 
-
-    <!-- COLUNA DIREITA: CADASTRAR NOVO HORÁRIO / BLOQUEIO -->
+    <!-- COLUNA DIREITA: SELETOR RÁPIDO EM LOTE -->
     <aside class="coluna-lateral" id="novo-bloco">
-
       <div class="bloco-card">
-        <h2>Adicionar Disponibilidade</h2>
+        <h2>Seleção Rápida de Horários</h2>
         <div class="linha-decorativa"></div>
 
-        <form class="form-disp" (ngSubmit)="salvar()">
+        <form class="form-disp" (ngSubmit)="aplicarEmLote()">
 
+          <!-- 1. SELETOR DE DIAS DA SEMANA -->
           <div class="campo">
-            <label for="dia-semana">Dia da Semana ou Data *</label>
-            <input
-              type="date"
-              id="dia-semana"
-              name="dia"
-              [(ngModel)]="data"
-              required
-            >
-          </div>
-
-          <div class="campos-duplos">
-            <div class="campo">
-              <label for="hora-inicio">Início *</label>
-              <input
-                type="time"
-                id="hora-inicio"
-                name="horaInicio"
-                [(ngModel)]="horaInicio"
-                required
-              >
+            <div class="label-flex">
+              <label>1. Escolha os Dias *</label>
+              <button type="button" class="link-atalho" (click)="toggleTodosDias()">
+                {{ diasSelecionados().length === 5 ? 'Limpar dias' : 'Seg a Sex' }}
+              </button>
             </div>
 
-            <div class="campo">
-              <label for="hora-fim">Término *</label>
-              <input
-                type="time"
-                id="hora-fim"
-                name="horaFim"
-                [(ngModel)]="horaFim"
-                required
-              >
+            <div class="dias-pills">
+              @for (dia of opcoesDias; track dia.valor) {
+                <button
+                  type="button"
+                  class="pill-dia"
+                  [class.selecionado]="diasSelecionados().includes(dia.valor)"
+                  (click)="toggleDia(dia.valor)"
+                >
+                  {{ dia.sigla }}
+                </button>
+              }
             </div>
           </div>
 
+          <!-- 2. SELETOR DE HORÁRIOS - MANHÃ -->
           <div class="campo">
-            <label for="unidade">Local / Sala *</label>
+            <div class="label-flex">
+              <label>2. Turno da Manhã</label>
+              <button type="button" class="link-atalho" (click)="toggleTurno(slotsManha)">
+                Marcar / Desmarcar Manhã
+              </button>
+            </div>
+
+            <div class="horas-pills">
+              @for (slot of slotsManha; track slot.inicio) {
+                <button
+                  type="button"
+                  class="pill-hora"
+                  [class.selecionado]="horariosSelecionados().includes(slot.inicio)"
+                  (click)="toggleHorario(slot.inicio)"
+                >
+                  {{ slot.inicio }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- 3. SELETOR DE HORÁRIOS - TARDE -->
+          <div class="campo">
+            <div class="label-flex">
+              <label>3. Turno da Tarde</label>
+              <button type="button" class="link-atalho" (click)="toggleTurno(slotsTarde)">
+                Marcar / Desmarcar Tarde
+              </button>
+            </div>
+
+            <div class="horas-pills">
+              @for (slot of slotsTarde; track slot.inicio) {
+                <button
+                  type="button"
+                  class="pill-hora"
+                  [class.selecionado]="horariosSelecionados().includes(slot.inicio)"
+                  (click)="toggleHorario(slot.inicio)"
+                >
+                  {{ slot.inicio }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- 4. LOCAL E STATUS -->
+          <div class="campo">
+            <label for="unidade">4. Local / Sala *</label>
             <input
               type="text"
               id="unidade"
               name="local"
               [(ngModel)]="local"
+              placeholder="Ex: SENAI • Sala Psicossocial 01"
               required
             >
           </div>
 
           <div class="campo">
-            <label for="status-agenda">Status do Horário *</label>
+            <label for="status-agenda">Status Inicial *</label>
             <select id="status-agenda" name="status" [(ngModel)]="status">
               <option value="Disponível">Disponível para Agendamento</option>
               <option value="Bloqueado">Bloqueado / Atividade Interna</option>
@@ -180,71 +167,30 @@
           </div>
 
           @if (mensagem()) {
-            <p class="msg-form" [class.ok]="sucesso()">{{ mensagem() }}</p>
+            <p class="msg-form" [class.ok]="sucesso()" [class.erro]="!sucesso()">
+              {{ mensagem() }}
+            </p>
           }
 
           <button type="submit" class="btn-principal btn-full">
-            ✓ Salvar na Agenda
+            ✓ Aplicar {{ diasSelecionados().length * horariosSelecionados().length }} Horário(s) na Grade
           </button>
 
         </form>
       </div>
-
 
       <!-- CARD DE RESUMO -->
       <div class="aviso-card">
         <span class="aviso-icone">♡</span>
         <h4>Duração Padrão</h4>
         <p>
-          Cada sessão individual é configurada com <strong>50 minutos</strong> de escuta
+          Cada sessão individual possui <strong>50 minutos</strong> de escuta
           e <strong>10 minutos</strong> de intervalo para registro seguro no prontuário.
         </p>
       </div>
-
     </aside>
 
   </div>
-
 </section>
 
-
-<!-- RODAPÉ -->
-<footer class="rodape">
-
-  <div class="container rodape-conteudo">
-
-    <div class="rodape-logo">
-
-      <img
-        src="/img/logo-cct.webp"
-        alt="Logo do projeto"
-      >
-
-      <p>
-        Cuidar, Conviver e Transformar
-      </p>
-
-      <span>Psicologia na Escola</span>
-
-    </div>
-
-    <div class="rodape-redes">
-
-      <a href="#" aria-label="Instagram">◎</a>
-
-      <a href="#" aria-label="Facebook">f</a>
-
-      <a href="#" aria-label="E-mail">✉</a>
-
-    </div>
-
-    <div class="rodape-frase">
-
-      ESCOLA QUE ACOLHE,<br>
-      EDUCA E TRANSFORMA
-
-    </div>
-
-  </div>
-
-</footer>
+<app-rodape></app-rodape>

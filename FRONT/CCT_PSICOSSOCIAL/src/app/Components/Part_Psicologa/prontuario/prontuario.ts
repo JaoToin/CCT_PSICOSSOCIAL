@@ -1,6 +1,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
+import { Rodape } from '../../../rodape/rodape';
 
 interface Aluno {
   idalunos: number;
@@ -28,7 +30,7 @@ interface Registro {
 
 @Component({
   selector: 'app-prontuario',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, MenuPsicologo, Rodape],
   templateUrl: './prontuario.html',
   styleUrl: './prontuario.css',
 })

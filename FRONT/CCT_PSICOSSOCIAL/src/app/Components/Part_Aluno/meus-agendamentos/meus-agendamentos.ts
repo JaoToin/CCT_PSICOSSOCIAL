@@ -1,4 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
+import { MenuAluno } from '../menu-aluno/menu-aluno';
+import { Rodape } from '../../../rodape/rodape';
 
 interface Consulta {
   idConsulta: number;
@@ -10,7 +12,7 @@ interface Consulta {
 
 @Component({
   selector: 'app-meus-agendamentos',
-  imports: [],
+  imports: [ MenuAluno, Rodape],
   templateUrl: './meus-agendamentos.html',
   styleUrl: './meus-agendamentos.css',
 })

@@ -213,7 +213,7 @@ export class CadastroLogin {
 
         // Redireciona conforme o perfil retornado pela API
         if (res.perfil === 'Psicologo') {
-          this.router.navigate(['/psicologo/home']);
+          this.router.navigate(['/psicologa/homePsicologo']);
         } else if (res.perfil === 'Aluno') {
           this.router.navigate(['/aluno/home']);
         } else {

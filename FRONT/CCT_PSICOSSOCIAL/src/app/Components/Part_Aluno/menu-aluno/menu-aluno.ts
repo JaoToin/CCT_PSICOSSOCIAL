@@ -15,14 +15,19 @@ export class MenuAluno {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    this.nomeAluno = localStorage.getItem('cct_nome') || 'Estudante';
+    this.nomeAluno =
+      typeof localStorage === 'undefined'
+        ? 'Estudante'
+        : localStorage.getItem('cct_nome') || 'Estudante';
   }
 
   sair(): void {
-    localStorage.removeItem('cct_token');
-    localStorage.removeItem('cct_perfil');
-    localStorage.removeItem('cct_idPerfil');
-    localStorage.removeItem('cct_nome');
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('cct_token');
+      localStorage.removeItem('cct_perfil');
+      localStorage.removeItem('cct_idPerfil');
+      localStorage.removeItem('cct_nome');
+    }
     this.router.navigate(['/']);
   }
 }

@@ -158,6 +158,9 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
   font-size: 15px;
   transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .btn-principal:hover { transform: translateY(-2px); }
 
@@ -260,6 +263,30 @@ img { max-width: 100%; display: block; }
 .tag.verde    { background: #effbe0; color: #3f7a12; }
 .tag.amarelo  { background: #fff9e6; color: #8a6a00; }
 .tag.vermelho { background: #fff0f0; color: #a52a2a; }
+
+.mensagem,
+.estado {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--branco);
+  border: 1px solid #eee4f3;
+}
+.mensagem-erro { color: #8d2020; border-color: #efb6b6; background: #fff7f7; }
+.mensagem-sucesso { color: #285d20; border-color: #c8e5be; background: #f5fff2; }
+.estado-vazio { text-align: center; padding: 42px 24px; }
+.estado-vazio h3 { color: var(--roxo); margin-bottom: 8px; }
+.estado-vazio p { color: var(--cinza); margin-bottom: 20px; }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 3px;
+}
+.btn-peq:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
 
 
 /* ---------- RESPONSIVO ---------- */

@@ -205,46 +205,13 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s;
+  cursor: default;
 }
 
 .slot-chip.livre {
   background: var(--branco);
   color: var(--roxo);
   border: 1.5px solid #dfcce9;
-}
-
-.slot-chip.livre:hover {
-  border-color: var(--roxo);
-  transform: translateY(-2px);
-}
-
-.slot-chip.bloqueado {
-  background: #ffe0ec;
-  color: #9e144b;
-  border: 1.5px solid #f7b8d0;
-}
-
-.slot-chip.bloqueado:hover {
-  transform: translateY(-2px);
-}
-
-.btn-x {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: rgba(75, 23, 111, 0.1);
-  font-size: 14px;
-  line-height: 1;
-}
-
-.btn-x:hover {
-  background: var(--rosa);
-  color: var(--branco);
 }
 
 .slot-vazio {

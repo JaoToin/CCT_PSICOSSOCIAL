@@ -14,10 +14,10 @@
       </div>
 
       <div class="hero-acoes">
-        <a href="/psicologa/rede-apoio#cadastrar-rede" class="btn-principal">
+        <a routerLink="/psicologa/rede-apoio" fragment="cadastrar-rede" class="btn-principal">
           + Cadastrar Rede de Apoio
         </a>
-        <a href="/psicologa/rede-apoio#servicos-rede" class="btn-secundario">
+        <a routerLink="/psicologa/rede-apoio" fragment="servicos-rede" class="btn-secundario">
           📍 Serviços Parceiros
         </a>
       </div>
@@ -68,46 +68,44 @@
               <h2>Serviços da Rede Pública &amp; Comunitária</h2>
               <div class="linha-decorativa"></div>
             </div>
-            <span class="contador-rede">{{ listaRedes.length }} serviços ativos</span>
+            <span class="contador-rede">{{ totalRedes() }} serviços cadastrados</span>
           </div>
 
-          <div *ngIf="carregando" class="estado-vazio">
+          @if (carregando()) {
+          <div class="estado-vazio" role="status">
             Carregando serviços da Rede de Apoio...
           </div>
+          }
 
-          <div *ngIf="!carregando && listaRedes.length === 0" class="estado-vazio">
+          @if (mensagemErro()) {
+            <div class="alerta-erro" role="alert">{{ mensagemErro() }}</div>
+          }
+
+          @if (!carregando() && listaRedes().length === 0 && !mensagemErro()) {
+          <div class="estado-vazio">
             Nenhuma instituição cadastrada ainda. Use o formulário ao lado para adicionar.
           </div>
+          }
 
-          <div *ngIf="!carregando && listaRedes.length > 0" class="servicos-lista">
-            <article class="servico-item" *ngFor="let rede of listaRedes">
+          @if (!carregando() && listaRedes().length > 0) {
+          <div class="servicos-lista">
+            @for (rede of listaRedes(); track rede.IdRedeApoio) {
+            <article class="servico-item">
               <div class="servico-topo">
-                <span class="servico-tag" [ngClass]="obterCorTag(rede.TipoServico)">
+                <span
+                  class="servico-tag"
+                  [class.roxo]="obterCorTag(rede.TipoServico) === 'roxo'"
+                  [class.rosa]="obterCorTag(rede.TipoServico) === 'rosa'"
+                  [class.verde]="obterCorTag(rede.TipoServico) === 'verde'"
+                  [class.amarelo]="obterCorTag(rede.TipoServico) === 'amarelo'"
+                >
                   {{ rede.TipoServico }}
                 </span>
 
                 <div class="acoes-item">
                   <span class="badge-porta">
-                    {{ rede.AtendimentoTipo ? 'Porta Aberta' : 'Via Encaminhamento / Agendamento' }}
+                    {{ rede.AtendimentoGratuito ? 'Atendimento gratuito' : 'Verificar custos com o serviço' }}
                   </span>
-
-                  <button
-                    type="button"
-                    class="btn-editar"
-                    title="Editar serviço"
-                    (click)="prepararEdicao(rede)"
-                  >
-                    ✎
-                  </button>
-
-                  <button
-                    type="button"
-                    class="btn-remover"
-                    title="Remover serviço"
-                    (click)="removerRede(rede.IdRedeApoio)"
-                  >
-                    ✕
-                  </button>
                 </div>
               </div>
 
@@ -119,50 +117,33 @@
                 <span>📞 {{ rede.Telefone }}</span>
               </div>
             </article>
+            }
           </div>
+          }
         </div>
 
         <!-- HISTÓRICO RECENTE -->
         <div class="bloco-card">
-          <h2>Encaminhamentos Recentes</h2>
+          <h2>Encaminhamentos</h2>
           <div class="linha-decorativa"></div>
-
-          <div class="historico-lista">
-            <article class="hist-item">
-              <div>
-                <strong>Aluno #101 → CAPSi Infantojuvenil</strong>
-                <span>07/12/2026 • Avaliação especializada e suporte para ansiedade</span>
-              </div>
-              <span class="status-pill pendente">Em Acompanhamento</span>
-            </article>
-
-            <article class="hist-item">
-              <div>
-                <strong>Aluno #098 → CRAS Unidade Centro</strong>
-                <span>02/12/2026 • Orientação sociofamiliar e auxílio transporte</span>
-              </div>
-              <span class="status-pill concluido">Atendido pela Rede</span>
-            </article>
-          </div>
+          <p>Os registros emitidos podem ser consultados na tela de encaminhamentos.</p>
+          <a routerLink="/psicologa/encaminhamentos" class="btn-secundario">Consultar encaminhamentos</a>
         </div>
       </div>
 
       <!-- COLUNA DIREITA: CADASTRAR / EDITAR REDE DE APOIO + AVISO -->
       <aside class="coluna-lateral">
         <div class="bloco-card destaque-cadastro" id="cadastrar-rede">
-          <span class="tag-novo">
-            {{ modoEdicao ? 'Editando Serviço #' + novaRede.IdRedeApoio : 'Novo Serviço Parceiro' }}
-          </span>
-          <h2>{{ modoEdicao ? 'Alterar Rede de Apoio' : 'Cadastrar Rede de Apoio' }}</h2>
+          <span class="tag-novo">Novo Serviço Parceiro</span>
+          <h2>Cadastrar Rede de Apoio</h2>
           <div class="linha-decorativa"></div>
 
-          <div *ngIf="mensagemSucesso" class="alerta-sucesso">
-            ✓ {{ mensagemSucesso }}
-          </div>
-
-          <div *ngIf="mensagemErro" class="alerta-erro">
-            ⚠ {{ mensagemErro }}
-          </div>
+          @if (mensagemSucesso()) {
+            <div class="alerta-sucesso" role="status">✓ {{ mensagemSucesso() }}</div>
+          }
+          @if (mensagemErro()) {
+            <div class="alerta-erro" role="alert">⚠ {{ mensagemErro() }}</div>
+          }
 
           <form class="form-rede" (ngSubmit)="salvarRede()">
             <div class="campo">
@@ -171,7 +152,8 @@
                 type="text"
                 id="nome-instituicao"
                 name="NomeInstituicao"
-                [(ngModel)]="novaRede.NomeInstituicao"
+                [ngModel]="nomeInstituicao()"
+                (ngModelChange)="nomeInstituicao.set($event)"
                 placeholder="Ex: Clínica Escola de Psicologia / Núcleo Acolher"
                 required
               />
@@ -183,7 +165,8 @@
                 <select
                   id="tipo-servico"
                   name="TipoServico"
-                  [(ngModel)]="novaRede.TipoServico"
+                  [ngModel]="tipoServico()"
+                  (ngModelChange)="tipoServico.set($event)"
                   required
                 >
                   <option value="">Selecione...</option>
@@ -197,14 +180,15 @@
               </div>
 
               <div class="campo">
-                <label for="atendimento-tipo">Forma de Acesso *</label>
+                <label for="atendimento-tipo">Atendimento gratuito *</label>
                 <select
                   id="atendimento-tipo"
                   name="AtendimentoTipo"
-                  [(ngModel)]="novaRede.AtendimentoTipo"
+                  [ngModel]="atendimentoGratuito()"
+                  (ngModelChange)="atendimentoGratuito.set($event)"
                 >
-                  <option [ngValue]="true">Porta Aberta</option>
-                  <option [ngValue]="false">Via Encaminhamento / Agendamento</option>
+                  <option [ngValue]="true">Sim</option>
+                  <option [ngValue]="false">Não informado como gratuito</option>
                 </select>
               </div>
             </div>
@@ -215,7 +199,8 @@
                 type="text"
                 id="endereco-rede"
                 name="Endereco"
-                [(ngModel)]="novaRede.Endereco"
+                [ngModel]="endereco()"
+                (ngModelChange)="endereco.set($event)"
                 placeholder="Ex: Rua Exemplo, 120 - Centro (Seg a Sex • 08h às 17h)"
                 required
               />
@@ -227,7 +212,8 @@
                 type="tel"
                 id="telefone-rede"
                 name="Telefone"
-                [(ngModel)]="novaRede.Telefone"
+                [ngModel]="telefone()"
+                (ngModelChange)="telefone.set($event)"
                 placeholder="Ex: (79) 3200-0000"
                 required
               />
@@ -239,23 +225,15 @@
                 id="especialidade-rede"
                 name="Especialidade"
                 rows="3"
-                [(ngModel)]="novaRede.Especialidade"
+                [ngModel]="especialidade()"
+                (ngModelChange)="especialidade.set($event)"
                 placeholder="Informe a faixa etária atendida, especialidades disponíveis e documentos necessários..."
                 required
               ></textarea>
             </div>
 
-            <button type="submit" class="btn-principal btn-full">
-              {{ modoEdicao ? '✓ Salvar Alterações' : '+ Adicionar Serviço ao Catálogo' }}
-            </button>
-
-            <button
-              *ngIf="modoEdicao"
-              type="button"
-              class="btn-secundario btn-full"
-              (click)="cancelarEdicao()"
-            >
-              Cancelar Edição
+            <button type="submit" class="btn-principal btn-full" [disabled]="salvando()">
+              {{ salvando() ? 'Cadastrando...' : '+ Adicionar Serviço ao Catálogo' }}
             </button>
           </form>
         </div>

@@ -1,28 +1,29 @@
 <header class="cabecalho">
   <div class="container cabecalho-conteudo">
-    <a routerLink="/psicologo/home" class="logo">
-      <img src="img/logo_img.png" alt="Logo Cuidar, Conviver e Transformar - CCT" />
+    <a routerLink="/psicologa/homePsicologo" class="logo">
+      <img ngSrc="img/logo_img.png" width="250" height="75" alt="Logo Cuidar, Conviver e Transformar - CCT" />
     </a>
 
     <button
       type="button"
       class="menu-mobile"
       aria-label="Abrir menu"
-      (click)="menuAberto = !menuAberto">
+      [attr.aria-expanded]="menuAberto()"
+      aria-controls="menu-psicologo-links"
+      (click)="toggleMenu()">
       ☰
     </button>
 
-    <nav [class.aberto]="menuAberto" (click)="menuAberto = false">
+    <nav id="menu-psicologo-links" [class.aberto]="menuAberto()" (click)="menuAberto.set(false)">
       <a routerLink="/psicologa/homePsicologo" routerLinkActive="ativo">Início</a>
       <a routerLink="/psicologa/disponibilidade" routerLinkActive="ativo">Minha Agenda</a>
       <a routerLink="/psicologa/prontuario" routerLinkActive="ativo">Prontuários</a>
       <a routerLink="/psicologa/encaminhamentos" routerLinkActive="ativo">Encaminhamentos</a>
-      <a routerLink="/psicologo/dashboard" routerLinkActive="ativo">Indicadores</a>
       <a routerLink="/psicologa/rede-apoio" routerLinkActive="ativo" >Redes de Apoio</a>
     </nav>
 
     <div class="area-usuario">
-      <span class="badge-perfil">CRP • {{ nomePsicologo }}</span>
+      <span class="badge-perfil">CRP • {{ nomePsicologo() }}</span>
       <button type="button" class="btn-sair" (click)="sair()">Sair</button>
     </div>
   </div>

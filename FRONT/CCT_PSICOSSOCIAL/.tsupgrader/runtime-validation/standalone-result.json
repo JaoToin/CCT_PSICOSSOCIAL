@@ -1,0 +1,179 @@
+{
+  "planHash": "4e338ca54356c55a249c7f415d76ce41023118bbbe209a3b4fdddb0bd5324fea",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-13T23:55:45.0870446Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typescript-typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 6194
+      },
+      {
+        "name": "development-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E cct@0.0.0 build\r\n\u003E ng build --configuration development\r\n\r\n\u003E Building...\r\nERROR ReferenceError: localStorage is not defined\r\n    at _AgendarConsulta.ngOnInit (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\src\\app\\Components\\Part_Aluno\\agendar-consulta\\agendar-consulta.ts:64:34)\r\n    at callHookInternal (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:262:10)\r\n    at callHook (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:277:7)\r\n    at callHooks (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:251:9)\r\n    at executeInitAndCheckHooks (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:220:5)\r\n    at refreshView (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:6286:11)\r\n    at detectChangesInView (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:6456:5)\r\n    at detectChangesInViewIfAttached (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:6439:3)\r\n    at detectChangesInEmbeddedViews (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:6410:7)\r\n    at refreshView (C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\.angular\\prerender-root\\164db8bb-c72c-452c-93d6-50d53b216c7a\\node_modules\\@angular\\core\\fesm2022\\_debug_node-chunk.mjs:6295:5)\r\n\u221A Building...\r\nBrowser bundles     \r\nInitial chunk files  | Names            |  Raw size\r\nmain.js              | main             |   2.20 MB | \r\nstyles.css           | styles           | 272 bytes | \r\n\r\n                     | Initial total    |   2.20 MB\r\n\r\n\r\nServer bundles      \r\nInitial chunk files  | Names            |  Raw size\r\nserver.mjs           | server           |   2.44 MB | \r\nmain.server.mjs      | main.server      |   2.32 MB | \r\npolyfills.server.mjs | polyfills.server | 533.69 kB | \r\nchunk-2LWKHUQ2.mjs   | -                |   3.33 kB | \r\nchunk-LEH5XX4U.mjs   | -                |   2.06 kB | \r\n\r\nLazy chunk files     | Names            |  Raw size\r\nchunk-DQ2C7DI7.mjs   | xhr2             |  40.13 kB | \r\nchunk-UXKTHKEQ.mjs   | xhr2             |  40.04 kB | \r\n\r\nPrerendered 9 static routes.\r\nApplication bundle generation complete. [15.840 seconds] - 2026-12-13T23:55:08.460Z\r\n\r\nOutput location: C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL\\dist\\CCT\r\n\r\n",
+        "durationMs": 20430
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E cct@0.0.0 test\r\n\u003E ng test --watch=false\r\n\r\n\u003E Building...\r\n\u221A Building...\r\nApplication bundle generation complete. [5.437 seconds] - 2026-12-13T23:55:18.803Z\r\n\r\n\r\n\u001B[1m\u001B[30m\u001B[46m RUN \u001B[49m\u001B[39m\u001B[22m \u001B[36mv4.1.12 \u001B[39m\u001B[90mC:/projeto_web/CCT/CCT_PSICOSSOCIAL/FRONT/CCT_PSICOSSOCIAL\u001B[39m\r\n\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m12 passed\u001B[39m\u001B[22m\u001B[90m (12)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m15 passed\u001B[39m\u001B[22m\u001B[90m (15)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 20:55:19\r\n\u001B[2m   Duration \u001B[22m 9.07s\u001B[2m (transform 3.31s, setup 21.10s, import 7.86s, tests 7.24s, environment 56.05s)\u001B[22m\r\n\r\n",
+        "durationMs": 19895,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 15,
+          "testsPassed": 15,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "psychologist-home-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n  \u003Cmeta charset=\u0022utf-8\u0022\u003E\n  \u003Ctitle\u003ECCT\u003C/title\u003E\n  \u003Cbase href=\u0022/\u0022\u003E\n  \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\n  \u003Clink rel=\u0022icon\u0022 type=\u0022image/x-icon\u0022 href=\u0022favicon.ico.png\u0022\u003E\n\u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003Cstyle ng-app-id=\u0022ng\u0022\u003E\n/*# sourceMappingURL=/app.css.map */\u003C/style\u003E\u003Cstyle ng-app-id=\u0022ng\u0022\u003E\n[_nghost-ng-c4054844819] {\n  display: block;\n  --roxo: #4b176f;\n  --roxo-escuro: #591e83;\n  --roxo-claro: #7b45a5;\n  --lilas: #f3eaf7;\n  --lilas-suave: #faf6fc;\n  --rosa: #f65b9b;\n  --verde: #a8df52;\n  --amarelo: #ffd44f;\n  --texto: #30233b;\n  --branco: #ffffff;\n}\n*[_ngcontent-ng-c4054844819] {\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n}\n.pagina-psicologo[_ngcontent-ng-c4054844819] {\n  font-family:\n    \u0022Poppins\u0022,\n    \u0022Segoe UI\u0022,\n    sans-serif;\n  color: var(--texto);\n  background: var(--branco);\n}\n.container[_ngcontent-ng-c4054844819] {\n  width: 90%;\n  max-width: 1400px;\n  margin: 0 auto;\n}\na[_ngcontent-ng-c4054844819] {\n  text-decoration: none;\n  color: inherit;\n}\n.cabecalho[_ngcontent-ng-c4054844819] {\n  width: 100%;\n  background: var(--branco);\n  position: relative;\n  z-index: 100;\n  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);\n}\n.cabecalho-conteudo[_ngcontent-ng-c4054844819] {\n  min-height: 105px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 20px;\n}\n.logo[_ngcontent-ng-c4054844819]   img[_ngcontent-ng-c4054844819] {\n  width: 250px;\n  max-height: 75px;\n  height: auto;\n  object-fit: contain;\n  display: block;\n}\n.cabecalho[_ngcontent-ng-c4054844819]   nav[_ngcontent-ng-c4054844819] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.cabecalho[_ngcontent-ng-c4054844819]   nav[_ngcontent-ng-c4054844819]   a[_ngcontent-ng-c4054844819] {\n  padding: 12px 20px;\n  border-radius: 30px;\n  color: var(--roxo);\n  font-size: 15px;\n  font-weight: 600;\n  transition: 0.3s;\n}\n.cabecalho[_ngcontent-ng-c4054844819]   nav[_ngcontent-ng-c4054844819]   a[_ngcontent-ng-c4054844819]:hover {\n  background: var(--lilas);\n  color: var(--roxo-claro);\n}\n.cabecalho[_ngcontent-ng-c4054844819]   nav[_ngcontent-ng-c4054844819]   a.ativo[_ngcontent-ng-c4054844819] {\n  background: var(--roxo);\n  color: var(--branco);\n}\n.area-usuario[_ngcontent-ng-c4054844819] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n.badge-perfil[_ngcontent-ng-c4054844819] {\n  padding: 10px 18px;\n  border-radius: 30px;\n  background: var(--lilas);\n  color: var(--roxo);\n  font-size: 13px;\n  font-weight: 700;\n  white-space: nowrap;\n}\n.btn-sair[_ngcontent-ng-c4054844819] {\n  border: 1.5px solid var(--roxo);\n  background: transparent;\n  color: var(--roxo);\n  padding: 10px 20px;\n  border-radius: 30px;\n  font-family: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n  transition: 0.3s;\n}\n.btn-sair[_ngcontent-ng-c4054844819]:hover {\n  background: var(--rosa);\n  border-color: var(--rosa);\n  color: var(--branco);\n}\n.menu-mobile[_ngcontent-ng-c4054844819] {\n  display: none;\n  border: none;\n  background: var(--lilas);\n  color: var(--roxo);\n  font-size: 26px;\n  padding: 8px 14px;\n  border-radius: 12px;\n  cursor: pointer;\n}\n.banner[_ngcontent-ng-c4054844819] {\n  background:\n    linear-gradient(\n      110deg,\n      #fbf7fc 0%,\n      #f4eaf8 52%,\n      #ffffff 100%);\n  padding: 45px 0;\n}\n.banner-conteudo[_ngcontent-ng-c4054844819] {\n  display: grid;\n  grid-template-columns: 1.15fr 0.85fr;\n  align-items: center;\n  gap: 40px;\n}\n.selo-sigilo[_ngcontent-ng-c4054844819] {\n  display: inline-block;\n  background: var(--lilas);\n  color: var(--roxo);\n  font-size: 13px;\n  font-weight: 600;\n  padding: 8px 16px;\n  border-radius: 30px;\n  margin-bottom: 16px;\n}\n.banner-texto[_ngcontent-ng-c4054844819]   h1[_ngcontent-ng-c4054844819] {\n  color: var(--roxo);\n  font-size: clamp(34px, 4vw, 56px);\n  font-weight: 800;\n  line-height: 1.1;\n  letter-spacing: -1.5px;\n  margin-bottom: 14px;\n}\n.banner-texto[_ngcontent-ng-c4054844819]   h1[_ngcontent-ng-c4054844819]   span[_ngcontent-ng-c4054844819] {\n  color: var(--roxo-c\n\u2026[truncated]",
+        "durationMs": 16225
+      }
+    ],
+    "executions": [
+      {
+        "source": "typescript-typecheck",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit",
+          "-p",
+          "tsconfig.app.json"
+        ],
+        "cwd": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 20836,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "development-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build",
+          "--",
+          "--configuration",
+          "development"
+        ],
+        "cwd": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.16.0",
+        "cleanup": {
+          "RootProcessId": 9384,
+          "Completed": true,
+          "ProcessesObserved": 8,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--watch=false"
+        ],
+        "cwd": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.16.0",
+        "cleanup": {
+          "RootProcessId": 42240,
+          "Completed": true,
+          "ProcessesObserved": 20,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "psychologist-home-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--host",
+          "127.0.0.1"
+        ],
+        "cwd": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\FRONT\\CCT_PSICOSSOCIAL",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.16.0",
+        "cleanup": {
+          "RootProcessId": 8232,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

@@ -494,6 +494,16 @@ a {
   color: #7a5800;
 }
 
+.status-pill.realizada {
+  background: #e6f9cc;
+  color: #2f5c06;
+}
+
+.status-pill.cancelada {
+  background: #fff0f0;
+  color: #a52a2a;
+}
+
 /* =========================================
    RODAPÉ
 ========================================= */

@@ -1,32 +1,51 @@
 <app-menu-psicologo></app-menu-psicologo>
 
-<div class="pg">
+<main class="pg">
   <div class="pg-wrap">
-    <a href="/psicologa" class="pg-voltar">← Painel</a>
+    <a routerLink="/psicologa/homePsicologo" class="pg-voltar">← Painel</a>
 
-    <div class="pg-card">
+    <section class="pg-card">
       <h1 class="pg-titulo">Encaminhamentos</h1>
       <p class="pg-sub">Encaminhe o aluno para um serviço da rede de apoio.</p>
 
-      <form>
+      @if (mensagem()) {
+        <p class="pg-mensagem" [class.pg-erro]="!sucesso()" [class.pg-sucesso]="sucesso()"
+           [attr.role]="sucesso() ? 'status' : 'alert'">
+          {{ mensagem() }}
+        </p>
+      }
+
+      <form (ngSubmit)="emitir()">
         <div class="pg-dupla">
           <div class="pg-campo">
             <label for="aluno">Aluno *</label>
-            <select id="aluno" name="aluno" required>
-              <option value="">Selecione</option>
-              <option>Maria Souza</option>
-              <option>João Pereira</option>
-              <option>Ana Lima</option>
+            <select
+              id="aluno"
+              name="aluno"
+              required
+              [ngModel]="idAluno()"
+              (ngModelChange)="selecionarAluno($event)"
+            >
+              <option [ngValue]="0">Selecione</option>
+              @for (aluno of alunos(); track aluno.IdAluno) {
+                <option [ngValue]="aluno.IdAluno">{{ aluno.NomeSocial || aluno.Nome }}</option>
+              }
             </select>
           </div>
 
           <div class="pg-campo">
             <label for="rede">Rede de apoio *</label>
-            <select id="rede" name="rede" required>
-              <option value="">Selecione</option>
-              <option>CAPS Infantojuvenil</option>
-              <option>CRAS</option>
-              <option>Unidade Básica de Saúde</option>
+            <select
+              id="rede"
+              name="rede"
+              required
+              [ngModel]="idRede()"
+              (ngModelChange)="selecionarRede($event)"
+            >
+              <option [ngValue]="0">Selecione</option>
+              @for (rede of redes(); track rede.IdRedeApoio) {
+                <option [ngValue]="rede.IdRedeApoio">{{ rede.NomeInstituicao }}</option>
+              }
             </select>
           </div>
         </div>
@@ -34,64 +53,81 @@
         <div class="pg-dupla">
           <div class="pg-campo">
             <label for="tipo">Tipo de profissional *</label>
-            <input id="tipo" type="text" name="tipo" maxlength="45" placeholder="Ex.: Psiquiatra" required>
+            <input
+              id="tipo"
+              type="text"
+              name="tipo"
+              maxlength="45"
+              placeholder="Ex.: Assistente social"
+              required
+              [ngModel]="profissional()"
+              (ngModelChange)="profissional.set($event)"
+            >
           </div>
 
           <div class="pg-campo">
             <label for="prioridade">Prioridade *</label>
-            <select id="prioridade" name="prioridade" required>
-              <option value="baixa">baixa</option>
-              <option value="média" selected>média</option>
-              <option value="alta">alta</option>
+            <select
+              id="prioridade"
+              name="prioridade"
+              required
+              [ngModel]="prioridade()"
+              (ngModelChange)="prioridade.set($event)"
+            >
+              <option value="baixa">Baixa</option>
+              <option value="média">Média</option>
+              <option value="alta">Alta</option>
             </select>
           </div>
         </div>
 
         <div class="pg-campo">
           <label for="motivo">Motivo técnico *</label>
-          <textarea id="motivo" name="motivo" maxlength="250" required></textarea>
+          <textarea
+            id="motivo"
+            name="motivo"
+            maxlength="250"
+            required
+            [ngModel]="motivo()"
+            (ngModelChange)="motivo.set($event)"
+          ></textarea>
           <span class="pg-ajuda">Máximo de 250 caracteres</span>
         </div>
 
-        <button type="submit" class="pg-btn">Emitir encaminhamento</button>
+        <button type="submit" class="pg-btn" [disabled]="carregando() || emitindo()">
+          {{ emitindo() ? 'Emitindo...' : 'Emitir encaminhamento' }}
+        </button>
       </form>
-    </div>
+    </section>
 
-    <div class="pg-card">
+    <section class="pg-card">
       <h2>Encaminhamentos emitidos</h2>
-
-      <div class="pg-lista">
-
-        <div class="pg-item">
-          <div>
-            <strong>Maria Souza → CAPS Infantojuvenil</strong>
-            <small>Psiquiatra · 09/12/2026 10:30</small>
-          </div>
-          <span class="pg-tag vermelho">alta</span>
+      @if (carregando()) {
+        <p class="pg-vazio" role="status">Carregando alunos e serviços...</p>
+      } @else if (!idAluno()) {
+        <p class="pg-vazio">Selecione um aluno para consultar os encaminhamentos.</p>
+      } @else if (lista().length === 0) {
+        <p class="pg-vazio">Nenhum encaminhamento encontrado para {{ nomeAluno(idAluno()) }}.</p>
+      } @else {
+        <div class="pg-lista">
+          @for (item of lista(); track item.IdEncaminhamento) {
+            <article class="pg-item">
+              <div>
+                <strong>{{ nomeAluno(item.IdAluno.IdAluno) }} → {{ nomeRede(item.IdRedeDeApoio) }}</strong>
+                <small>
+                  {{ item.TipoProfissional }} · {{ item.DataEmissao | date:'dd/MM/yyyy HH:mm' }}
+                </small>
+                <small>{{ item.MotivoTecnico }}</small>
+              </div>
+              <span class="pg-tag" [class]="classePrioridade(item.Prioridade)">
+                {{ item.Prioridade }}
+              </span>
+            </article>
+          }
         </div>
-
-        <div class="pg-item">
-          <div>
-            <strong>Ana Lima → CRAS</strong>
-            <small>Assistente social · 02/12/2026 15:00</small>
-          </div>
-          <span class="pg-tag amarelo">média</span>
-        </div>
-
-        <div class="pg-item">
-          <div>
-            <strong>João Pereira → Unidade Básica de Saúde</strong>
-            <small>Clínico geral · 20/11/2026 09:15</small>
-          </div>
-          <span class="pg-tag verde">baixa</span>
-        </div>
-
-      </div>
-
-      <!-- Quando não houver encaminhamentos, use este bloco no lugar da lista -->
-      <!-- <p class="pg-vazio">Nenhum encaminhamento emitido ainda.</p> -->
-    </div>
+      }
+    </section>
   </div>
-</div>
+</main>
 
 <app-rodape></app-rodape>

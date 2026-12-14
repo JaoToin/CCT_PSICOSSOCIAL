@@ -1,172 +1,139 @@
 <div class="pagina-psicologo">
-
   <app-menu-psicologo></app-menu-psicologo>
-  <!-- =========================================
-       BANNER DE BOAS-VINDAS CLÍNICA
-  ========================================= -->
+
   <section class="banner">
     <div class="container banner-conteudo">
       <div class="banner-texto">
-        <div class="selo-sigilo">Sigilo Profissional • Dados Criptografados (AES-256)</div>
-        <h1>
-          Olá, <span>Dra. Helena Martins</span>
-        </h1>
+        <div class="selo-sigilo">Sigilo Profissional • Dados protegidos</div>
+        <h1>Olá, <span>{{ nomePsicologo() }}</span></h1>
         <h2><span></span>Painel de Acolhimento Psicossocial</h2>
         <p>
-          Gerencie seus atendimentos agendados, registre evoluções clínicas com segurança e acompanhe os encaminhamentos dos estudantes da instituição.
+          Acompanhe seus atendimentos e acesse prontuários e encaminhamentos
+          com cuidado e confidencialidade.
         </p>
-
         <div class="banner-botoes">
-          <a href="/psicologa/disponibilidade" class="btn-principal">
-            Ver Agenda de Hoje
-          </a>
-          <a href="/psicologa/prontuario" class="btn-secundario">
-            Acessar Prontuários
-          </a>
+          <a routerLink="/psicologa/disponibilidade" class="btn-principal">Ver minha agenda</a>
+          <a routerLink="/psicologa/prontuario" class="btn-secundario">Acessar prontuários</a>
         </div>
       </div>
 
-      <!-- Resumo Rápido do Dia -->
-      <div class="painel-resumo-dia">
-        <h3>Resumo do Atendimento</h3>
-        <div class="metricas-grid">
-          <div class="metrica-card">
-            <span class="metrica-numero">4</span>
-            <span class="metrica-label">Consultas Hoje</span>
+      <div class="painel-resumo-dia" aria-label="Indicadores de atendimento">
+        <h3>Resumo do dia</h3>
+        @if (carregando()) {
+          <p role="status">Carregando indicadores...</p>
+        } @else {
+          <div class="metricas-grid">
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ totalHoje() }}</span>
+              <span class="metrica-label">Consultas hoje</span>
+            </div>
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ pendentesConfirmacao() }}</span>
+              <span class="metrica-label">Agendadas hoje</span>
+            </div>
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ concluidasSemana() }}</span>
+              <span class="metrica-label">Realizadas na semana</span>
+            </div>
+            <div class="metrica-card">
+              <span class="metrica-numero">{{ encaminhamentosAtivos() }}</span>
+              <span class="metrica-label">Encaminhamentos registrados</span>
+            </div>
           </div>
-          <div class="metrica-card">
-            <span class="metrica-numero">2</span>
-            <span class="metrica-label">Aguardando</span>
-          </div>
-          <div class="metrica-card">
-            <span class="metrica-numero">11</span>
-            <span class="metrica-label">Concluídas (Semana)</span>
-          </div>
-          <div class="metrica-card">
-            <span class="metrica-numero">3</span>
-            <span class="metrica-label">Encaminhamentos</span>
-          </div>
-        </div>
+        }
       </div>
     </div>
   </section>
 
-  <!-- =========================================
-       CARDS DE ACESSO RÁPIDO (MÓDULOS CLÍNICOS)
-  ========================================= -->
+  @if (mensagemErro()) {
+    <p class="estado-vazio" role="alert">{{ mensagemErro() }}</p>
+  }
+
   <section class="servicos">
     <div class="container">
       <div class="servicos-grid">
-        <a href="/psicologa/disponibilidade" class="servico-card">
-          <div class="servico-icone roxo">📅</div>
+        <a routerLink="/psicologa/disponibilidade" class="servico-card">
+          <div class="servico-icone roxo" aria-hidden="true">📅</div>
           <div>
             <h3>Agenda &amp; Horários</h3>
-            <p>Visualize solicitações de acolhimento, confirme horários e atualize status.</p>
+            <p>Consulte os horários disponíveis e cadastre novas vagas.</p>
           </div>
         </a>
-
-        <a href="/psicologa/prontuario" class="servico-card">
-          <div class="servico-icone rosa">📋</div>
+        <a routerLink="/psicologa/prontuario" class="servico-card">
+          <div class="servico-icone rosa" aria-hidden="true">📋</div>
           <div>
-            <h3>Prontuários Clínicos</h3>
-            <p>Registre evolução, hipótese diagnóstica e plano de ação com sigilo total.</p>
+            <h3>Prontuários</h3>
+            <p>Registre evoluções e consulte o histórico de sessões.</p>
           </div>
         </a>
-
-        <a href="/psicologa/rede-apoio" class="servico-card">
-          <div class="servico-icone verde">🤝</div>
+        <a routerLink="/psicologa/encaminhamentos" class="servico-card">
+          <div class="servico-icone verde" aria-hidden="true">🤝</div>
+          <div>
+            <h3>Encaminhamentos</h3>
+            <p>Encaminhe estudantes aos serviços cadastrados.</p>
+          </div>
+        </a>
+        <a routerLink="/psicologa/rede-apoio" class="servico-card">
+          <div class="servico-icone amarelo" aria-hidden="true">🏥</div>
           <div>
             <h3>Rede de Apoio</h3>
-            <p>Emita e acompanhe encaminhamentos externos para saúde e assistência.</p>
-          </div>
-        </a>
-
-        <a href="/psicologa/disponibilidade" class="servico-card">
-          <div class="servico-icone amarelo">⏰</div>
-          <div>
-            <h3>Disponibilidade</h3>
-            <p>Configure seus dias e turnos livres para abertura de vagas aos alunos.</p>
+            <p>Consulte e cadastre instituições parceiras.</p>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- =========================================
-       PRÓXIMOS ATENDIMENTOS DO DIA
-  ========================================= -->
   <section class="atendimentos-secao">
     <div class="container">
       <div class="cabecalho-secao">
         <div>
-          <h2>Atendimentos Programados</h2>
+          <h2>Atendimentos de hoje</h2>
           <div class="linha-decorativa"></div>
         </div>
-        <a href="/psicologa/disponibilidade" class="btn-secundario">Ver agenda completa</a>
+        <a routerLink="/psicologa/disponibilidade" class="btn-secundario">Ver horários</a>
       </div>
 
-      <div class="lista-consultas">
-        <!-- ATENDIMENTO 1 -->
-        <div class="consulta-item">
-          <div class="consulta-horario">
-            <strong>08:30</strong>
-            <span>09/12/2026</span>
-          </div>
-
-          <div class="consulta-info">
-            <h4>Lucas Henrique Almeida</h4>
-            <p class="consulta-meta">
-              Matrícula: 20261045 • 2º Ano • Técnico em Desenvolvimento de Sistemas (Matutino)
-            </p>
-            <p class="auto-descricao">
-              <strong>Relato prévio:</strong> "Estou com muita ansiedade antes das apresentações de projeto e dificuldade para dormir."
-            </p>
-          </div>
-
-          <div class="consulta-acoes">
-            <span class="status-pill confirmado">
-              Confirmado
-            </span>
-
-            <a href="/psicologa/prontuario" class="btn-principal btn-pequeno">
-              Abrir Prontuário
-            </a>
-          </div>
+      @if (carregando()) {
+        <p class="estado-vazio" role="status">Carregando atendimentos...</p>
+      } @else if (mensagemErro()) {
+        <p class="estado-vazio">Os atendimentos não puderam ser carregados.</p>
+      } @else if (consultasDoDia().length === 0) {
+        <p class="estado-vazio">Nenhum atendimento agendado para hoje.</p>
+      } @else {
+        <div class="lista-consultas">
+          @for (item of consultasDoDia(); track item.consulta.IdConsulta) {
+            <article class="consulta-item">
+              <div class="consulta-horario">
+                <strong>{{ item.consulta.DataHora | date:'HH:mm' }}</strong>
+                <span>{{ item.consulta.DataHora | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <div class="consulta-info">
+                <h4>{{ nomeAluno(item.aluno) }}</h4>
+                <p class="consulta-meta">
+                  {{ item.aluno.Matricula || 'Matrícula não informada' }}
+                  @if (item.aluno.Serie) { · {{ item.aluno.Serie }} }
+                  @if (item.aluno.Turno) { · {{ item.aluno.Turno }} }
+                </p>
+              </div>
+              <div class="consulta-acoes">
+                <span [class]="classeStatus(item.consulta.Status)">
+                  {{ rotuloStatus(item.consulta.Status) }}
+                </span>
+                <a
+                  [routerLink]="['/psicologa/prontuario']"
+                  [queryParams]="{ aluno: item.aluno.IdAluno }"
+                  class="btn-principal btn-pequeno"
+                >
+                  Abrir prontuário
+                </a>
+              </div>
+            </article>
+          }
         </div>
-
-        <!-- ATENDIMENTO 2 -->
-        <div class="consulta-item">
-          <div class="consulta-horario">
-            <strong>10:00</strong>
-            <span>09/12/2026</span>
-          </div>
-
-          <div class="consulta-info">
-            <h4>Mariana Costa Silva</h4>
-            <p class="consulta-meta">
-              Matrícula: 20261182 • 3º Ano • Técnico em Eletrotécnica (Matutino)
-            </p>
-            <p class="auto-descricao">
-              <strong>Relato prévio:</strong> "Gostaria de conversar sobre organização de rotina e preparação para o estágio."
-            </p>
-          </div>
-
-          <div class="consulta-acoes">
-            <span class="status-pill pendente">
-              Aguardando
-            </span>
-
-            <a href="/psicologa/prontuario" class="btn-principal btn-pequeno">
-              Abrir Prontuário
-            </a>
-          </div>
-        </div>
-      </div>
+      }
     </div>
   </section>
 
-  <!-- =========================================
-       RODAPÉ INSTITUCIONAL
-  ========================================= -->
- <app-rodape></app-rodape>
+  <app-rodape></app-rodape>
 </div>

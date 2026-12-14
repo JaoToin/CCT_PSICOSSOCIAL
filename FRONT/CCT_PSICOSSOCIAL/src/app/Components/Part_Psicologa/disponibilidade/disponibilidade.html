@@ -13,8 +13,7 @@
     </div>
 
     <div class="legenda-hero">
-      <span class="legenda-item"><i class="bolinha verde"></i> Disponível (clique p/ bloquear)</span>
-      <span class="legenda-item"><i class="bolinha rosa"></i> Bloqueado (clique p/ liberar)</span>
+      <span class="legenda-item"><i class="bolinha verde"></i> Horários disponíveis</span>
     </div>
   </div>
 </section>
@@ -28,10 +27,17 @@
       <div class="topo-card">
         <div>
           <h2>Grade Semanal Ativa</h2>
-          <p class="sub-card">Clique em um horário para alternar o status ou no <strong>×</strong> para remover.</p>
+          <p class="sub-card">Horários disponíveis para agendamento na sua agenda.</p>
         </div>
       </div>
       <div class="linha-decorativa"></div>
+
+      @if (carregando()) {
+        <p class="slot-vazio" role="status">Carregando horários...</p>
+      }
+      @if (mensagem() && !sucesso()) {
+        <p class="msg-form erro" role="alert">{{ mensagem() }}</p>
+      }
 
       <div class="dias-lista">
         @for (d of dias(); track d.dia) {
@@ -48,17 +54,9 @@
 
             <div class="slots-grid">
               @for (s of d.slots; track s.id) {
-                <button
-                  type="button"
-                  class="slot-chip"
-                  [class.livre]="s.status === 'Disponível'"
-                  [class.bloqueado]="s.status === 'Bloqueado'"
-                  [title]="s.status === 'Disponível' ? 'Clique para bloquear' : 'Clique para liberar'"
-                  (click)="alternarStatus(s)"
-                >
+                <span class="slot-chip livre">
                   <span>{{ s.inicio }} - {{ s.fim }}</span>
-                  <span class="btn-x" title="Remover horário" (click)="remover(s, $event)">×</span>
-                </button>
+                </span>
               } @empty {
                 <span class="slot-vazio">Sem horários cadastrados</span>
               }
@@ -152,28 +150,21 @@
               type="text"
               id="unidade"
               name="local"
-              [(ngModel)]="local"
+              [ngModel]="local()"
+              (ngModelChange)="local.set($event)"
               placeholder="Ex: SENAI • Sala Psicossocial 01"
               required
             >
           </div>
 
-          <div class="campo">
-            <label for="status-agenda">Status Inicial *</label>
-            <select id="status-agenda" name="status" [(ngModel)]="status">
-              <option value="Disponível">Disponível para Agendamento</option>
-              <option value="Bloqueado">Bloqueado / Atividade Interna</option>
-            </select>
-          </div>
-
-          @if (mensagem()) {
+          @if (mensagem() && sucesso()) {
             <p class="msg-form" [class.ok]="sucesso()" [class.erro]="!sucesso()">
               {{ mensagem() }}
             </p>
           }
 
-          <button type="submit" class="btn-principal btn-full">
-            ✓ Aplicar {{ diasSelecionados().length * horariosSelecionados().length }} Horário(s) na Grade
+          <button type="submit" class="btn-principal btn-full" [disabled]="salvando()">
+            {{ salvando() ? 'Salvando horários...' : '✓ Adicionar horários à agenda' }}
           </button>
 
         </form>

@@ -5,5 +5,5 @@ export class RedeApoioModule{
   Especialidade: string = ''
   Endereco: string = ''
   Telefone: string = ''
-  AtendimentoTipo: boolean = false
+  AtendimentoGratuito: boolean = false
 }

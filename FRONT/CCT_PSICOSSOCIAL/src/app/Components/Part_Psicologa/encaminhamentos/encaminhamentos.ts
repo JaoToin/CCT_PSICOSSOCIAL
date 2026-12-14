@@ -1,120 +1,146 @@
-import { Component, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
+import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { AlunoModule } from '../../../models/aluno';
+import { EncaminhamentosModule } from '../../../models/encaminhamento';
+import { RedeApoioModule } from '../../../models/rede_apoio';
+import { AlunoService } from '../../../services/aluno';
+import { EncaminhamentoService } from '../../../services/encaminhamento';
+import { RedeApoioService } from '../../../services/rede_apoio';
 import { Rodape } from '../../../rodape/rodape';
 import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
-interface Aluno {
-  idalunos: number;
-  nome: string;
-  nomeSocial?: string | null;
-}
-
-interface RedeApoio {
-  idRedeApoio: number;
-  nome: string;
-}
-
-interface Encaminhamento {
-  idEncaminhamento: number;
-  idAluno: number;
-  idRedeApoio: number;
-  data: string;
-  profissional: string;
-  motivo: string;
-  prioridade: string;
-}
-
 @Component({
   selector: 'app-encaminhamentos',
-  imports: [FormsModule, DatePipe, Rodape, MenuPsicologo],
+  imports: [FormsModule, DatePipe, RouterLink, Rodape, MenuPsicologo],
   templateUrl: './encaminhamentos.html',
   styleUrl: './encaminhamentos.css',
 })
-export class Encaminhamentos {
-  // API: trocar por a lista de alunos vinda do backend
-  protected readonly alunos = signal<Aluno[]>([
-    { idalunos: 1, nome: 'Maria Souza', nomeSocial: null },
-    { idalunos: 2, nome: 'João Pereira', nomeSocial: null },
-    { idalunos: 3, nome: 'Ana Lima', nomeSocial: null },
-  ]);
+export class Encaminhamentos implements OnInit {
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly alunoService = inject(AlunoService);
+  private readonly encaminhamentoService = inject(EncaminhamentoService);
+  private readonly redeApoioService = inject(RedeApoioService);
+  private idPsicologo = 0;
 
-  // API: trocar por a rede de apoio vinda do backend
-  protected readonly redes = signal<RedeApoio[]>([
-    { idRedeApoio: 1, nome: 'CAPS Infantojuvenil' },
-    { idRedeApoio: 2, nome: 'CRAS' },
-    { idRedeApoio: 3, nome: 'Unidade Básica de Saúde' },
-  ]);
+  readonly alunos = signal<AlunoModule[]>([]);
+  readonly redes = signal<RedeApoioModule[]>([]);
+  readonly lista = signal<EncaminhamentosModule[]>([]);
+  readonly idAluno = signal(0);
+  readonly idRede = signal(0);
+  readonly profissional = signal('');
+  readonly prioridade = signal('média');
+  readonly motivo = signal('');
+  readonly carregando = signal(false);
+  readonly emitindo = signal(false);
+  readonly mensagem = signal('');
+  readonly sucesso = signal(false);
 
-  // API: trocar por os encaminhamentos já emitidos
-  private readonly todos = signal<Encaminhamento[]>([
-    {
-      idEncaminhamento: 1, idAluno: 1, idRedeApoio: 1, data: '2026-12-02T10:30:00',
-      profissional: 'Psiquiatra', motivo: 'Avaliação de ansiedade persistente.', prioridade: 'alta',
-    },
-  ]);
+  ngOnInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
 
-  protected readonly lista = signal<Encaminhamento[]>([]);
+    this.idPsicologo = Number(localStorage.getItem('cct_idPerfil'));
+    if (!Number.isSafeInteger(this.idPsicologo) || this.idPsicologo <= 0) {
+      this.avisar('Entre novamente como psicólogo(a) para emitir encaminhamentos.', false);
+      return;
+    }
 
-  protected readonly mensagem = signal('');
-  protected readonly sucesso = signal(false);
-
-  // campos do formulário
-  protected idAluno = 0;
-  protected idRede = 0;
-  protected profissional = '';
-  protected prioridade = 'média';
-  protected motivo = '';
-
-  protected aoEscolherAluno(): void {
-    this.atualizarLista();
+    this.carregando.set(true);
+    forkJoin({
+      alunos: this.alunoService.listarAlunos(),
+      redes: this.redeApoioService.listarRedesApoio(),
+    }).subscribe({
+      next: ({ alunos, redes }) => {
+        this.alunos.set(alunos);
+        this.redes.set(redes);
+        this.carregando.set(false);
+      },
+      error: (error: unknown) => {
+        console.error('Erro ao carregar dados para encaminhamento:', error);
+        this.avisar('Não foi possível carregar alunos ou serviços da rede.', false);
+        this.carregando.set(false);
+      },
+    });
   }
 
-  private atualizarLista(): void {
-    const id = Number(this.idAluno);
-    this.lista.set(id ? this.todos().filter((e) => e.idAluno === id).reverse() : []);
+  selecionarAluno(id: number): void {
+    this.idAluno.set(Number(id));
+    this.lista.set([]);
+    this.mensagem.set('');
+    if (!id) return;
+
+    this.encaminhamentoService.listarEncaminhamentos(Number(id)).subscribe({
+      next: (lista) => this.lista.set(lista),
+      error: (error: unknown) => {
+        console.error('Erro ao carregar encaminhamentos do aluno:', error);
+        this.avisar('Não foi possível carregar o histórico deste aluno.', false);
+      },
+    });
   }
 
-  protected emitir(): void {
-    if (!this.idAluno || !this.idRede || !this.profissional.trim() || !this.motivo.trim()) {
+  selecionarRede(id: number): void {
+    this.idRede.set(Number(id));
+  }
+
+  emitir(): void {
+    const aluno = this.alunos().find((item) => item.IdAluno === this.idAluno());
+    if (
+      !aluno ||
+      !this.idRede() ||
+      !this.profissional().trim() ||
+      !this.motivo().trim() ||
+      this.emitindo()
+    ) {
       this.avisar('Preencha todos os campos do encaminhamento.', false);
       return;
     }
 
-    // API: enviar este encaminhamento ao backend
-    this.todos.update((lista) => [
-      ...lista,
-      {
-        idEncaminhamento: lista.length + 1,
-        idAluno: Number(this.idAluno),
-        idRedeApoio: Number(this.idRede),
-        data: new Date().toISOString(),
-        profissional: this.profissional.trim(),
-        motivo: this.motivo.trim(),
-        prioridade: this.prioridade,
+    const encaminhamento = new EncaminhamentosModule();
+    encaminhamento.IdPsicologo = this.idPsicologo;
+    encaminhamento.IdRedeDeApoio = this.idRede();
+    encaminhamento.IdAluno = aluno;
+    encaminhamento.TipoProfissional = this.profissional().trim();
+    encaminhamento.MotivoTecnico = this.motivo().trim();
+    encaminhamento.Prioridade = this.prioridade();
+
+    this.emitindo.set(true);
+    this.mensagem.set('');
+    this.encaminhamentoService.adicionarEncaminhamento(encaminhamento).subscribe({
+      next: (criado) => {
+        this.lista.update((lista) => [criado, ...lista]);
+        this.profissional.set('');
+        this.motivo.set('');
+        this.prioridade.set('média');
+        this.idRede.set(0);
+        this.avisar('Encaminhamento emitido com sucesso.', true);
+        this.emitindo.set(false);
       },
-    ]);
-
-    this.avisar('Encaminhamento emitido com sucesso!', true);
-    this.idRede = 0;
-    this.profissional = '';
-    this.motivo = '';
-    this.prioridade = 'média';
-    this.atualizarLista();
+      error: (error: unknown) => {
+        console.error('Erro ao emitir encaminhamento:', error);
+        this.avisar('Não foi possível emitir o encaminhamento.', false);
+        this.emitindo.set(false);
+      },
+    });
   }
 
-  protected nomeRede(id: number): string {
-    return this.redes().find((r) => r.idRedeApoio === id)?.nome ?? 'Rede de apoio';
+  nomeRede(id: number): string {
+    return this.redes().find((rede) => rede.IdRedeApoio === id)?.NomeInstituicao ?? 'Rede de apoio';
   }
 
-  protected nomeAluno(id: number): string {
-    const a = this.alunos().find((x) => x.idalunos === id);
-    return a ? a.nomeSocial || a.nome : 'Aluno';
+  nomeAluno(id: number): string {
+    const aluno = this.alunos().find((item) => item.IdAluno === id);
+    return aluno?.NomeSocial?.trim() || aluno?.Nome || 'Aluno';
   }
 
-  protected classePrioridade(p: string): string {
-    if (p === 'alta') return 'vermelho';
-    if (p === 'média') return 'amarelo';
+  classePrioridade(prioridade: string): string {
+    const normalizada = prioridade
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase();
+    if (normalizada === 'alta') return 'vermelho';
+    if (normalizada === 'media') return 'amarelo';
     return 'verde';
   }
 

@@ -1,126 +1,109 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { RedeApoioModule } from '../../../models/rede_apoio';
 import { RedeApoioService } from '../../../services/rede_apoio';
-import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 import { Rodape } from '../../../rodape/rodape';
-
+import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
 @Component({
   selector: 'app-rede-apoio',
-  standalone: true,
-  imports: [CommonModule, FormsModule, MenuPsicologo, Rodape],
+  imports: [FormsModule, RouterLink, MenuPsicologo, Rodape],
   templateUrl: './rede-apoio.html',
   styleUrl: './rede-apoio.css',
 })
 export class RedeApoio implements OnInit {
-  menuAberto = false;
-  mensagemSucesso = '';
-  mensagemErro = '';
-  carregando = false;
-  modoEdicao = false;
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly redeApoioService = inject(RedeApoioService);
 
-  novaRede: RedeApoioModule = new RedeApoioModule();
-  listaRedes: RedeApoioModule[] = [];
+  readonly carregando = signal(false);
+  readonly salvando = signal(false);
+  readonly mensagemSucesso = signal('');
+  readonly mensagemErro = signal('');
+  readonly listaRedes = signal<RedeApoioModule[]>([]);
+  readonly totalRedes = computed(() => this.listaRedes().length);
 
-  constructor(private redeApoioService: RedeApoioService) {}
+  readonly nomeInstituicao = signal('');
+  readonly tipoServico = signal('');
+  readonly especialidade = signal('');
+  readonly endereco = signal('');
+  readonly telefone = signal('');
+  readonly atendimentoGratuito = signal(true);
 
   ngOnInit(): void {
-    this.carregarRedesApoio();
+    if (isPlatformBrowser(this.platformId)) this.carregarRedesApoio();
   }
 
   carregarRedesApoio(): void {
-    this.carregando = true;
+    this.carregando.set(true);
+    this.mensagemErro.set('');
     this.redeApoioService.listarRedesApoio().subscribe({
-      next: (dados) => {
-        this.listaRedes = dados;
-        this.carregando = false;
+      next: (redes) => {
+        this.listaRedes.set(redes);
+        this.carregando.set(false);
       },
-      error: (err) => {
-        console.error('Erro ao listar redes de apoio:', err);
-        this.mensagemErro = 'Não foi possível carregar os serviços da Rede de Apoio.';
-        this.carregando = false;
+      error: (error: unknown) => {
+        console.error('Erro ao listar redes de apoio:', error);
+        this.mensagemErro.set('Não foi possível carregar os serviços da Rede de Apoio.');
+        this.carregando.set(false);
       },
     });
   }
 
   salvarRede(): void {
-    if (!this.novaRede.NomeInstituicao.trim() || !this.novaRede.TipoServico) {
+    if (
+      this.salvando() ||
+      !this.nomeInstituicao().trim() ||
+      !this.tipoServico() ||
+      !this.especialidade().trim() ||
+      !this.endereco().trim() ||
+      !this.telefone().trim()
+    ) {
+      this.mensagemErro.set('Preencha todos os campos para cadastrar o serviço.');
       return;
     }
 
-    this.mensagemErro = '';
+    const rede = new RedeApoioModule();
+    rede.NomeInstituicao = this.nomeInstituicao().trim();
+    rede.TipoServico = this.tipoServico();
+    rede.Especialidade = this.especialidade().trim();
+    rede.Endereco = this.endereco().trim();
+    rede.Telefone = this.telefone().trim();
+    rede.AtendimentoGratuito = this.atendimentoGratuito();
 
-    if (this.modoEdicao && this.novaRede.IdRedeApoio > 0) {
-      // Atualiza registro existente (PUT)
-      this.redeApoioService.alterarRedeApoio(this.novaRede).subscribe({
-        next: (redeAtualizada) => {
-          const index = this.listaRedes.findIndex(
-            (item) => item.IdRedeApoio === redeAtualizada.IdRedeApoio
-          );
-          if (index !== -1) {
-            this.listaRedes[index] = redeAtualizada;
-          }
-          this.exibirSucesso(`Instituição "${redeAtualizada.NomeInstituicao}" atualizada com sucesso!`);
-          this.cancelarEdicao();
-        },
-        error: (err) => {
-          console.error('Erro ao alterar rede de apoio:', err);
-          this.mensagemErro = 'Erro ao atualizar a instituição na API.';
-        },
-      });
-    } else {
-      // Cadastra novo registro (POST)
-      this.redeApoioService.adicionarRedeApoio(this.novaRede).subscribe({
-        next: (redeCriada) => {
-          this.listaRedes.unshift(redeCriada);
-          this.exibirSucesso(`Instituição "${redeCriada.NomeInstituicao}" cadastrada com sucesso!`);
-          this.novaRede = new RedeApoioModule();
-        },
-        error: (err) => {
-          console.error('Erro ao adicionar rede de apoio:', err);
-          this.mensagemErro = 'Erro ao cadastrar a instituição na API.';
-        },
-      });
-    }
-  }
-
-  prepararEdicao(rede: RedeApoioModule): void {
-    this.modoEdicao = true;
-    this.novaRede = { ...rede };
-  }
-
-  cancelarEdicao(): void {
-    this.modoEdicao = false;
-    this.novaRede = new RedeApoioModule();
-  }
-
-  removerRede(id: number): void {
-    this.redeApoioService.excluirRedeApoio(id).subscribe({
-      next: () => {
-        this.listaRedes = this.listaRedes.filter((item) => item.IdRedeApoio !== id);
-        this.exibirSucesso('Serviço removido da Rede de Apoio.');
+    this.salvando.set(true);
+    this.mensagemErro.set('');
+    this.mensagemSucesso.set('');
+    this.redeApoioService.adicionarRedeApoio(rede).subscribe({
+      next: (criada) => {
+        this.listaRedes.update((redes) => [criada, ...redes]);
+        this.limparFormulario();
+        this.mensagemSucesso.set(`Instituição "${criada.NomeInstituicao}" cadastrada com sucesso.`);
+        this.salvando.set(false);
       },
-      error: (err) => {
-        console.error('Erro ao excluir rede de apoio:', err);
-        this.mensagemErro = 'Erro ao remover o serviço da API.';
+      error: (error: unknown) => {
+        console.error('Erro ao adicionar rede de apoio:', error);
+        this.mensagemErro.set('Não foi possível cadastrar a instituição.');
+        this.salvando.set(false);
       },
     });
   }
 
-  private exibirSucesso(texto: string): void {
-    this.mensagemSucesso = texto;
-    setTimeout(() => {
-      this.mensagemSucesso = '';
-    }, 4000);
+  limparFormulario(): void {
+    this.nomeInstituicao.set('');
+    this.tipoServico.set('');
+    this.especialidade.set('');
+    this.endereco.set('');
+    this.telefone.set('');
+    this.atendimentoGratuito.set(true);
   }
 
   obterCorTag(tipoServico: string): string {
-    if (!tipoServico) return 'roxo';
-    if (tipoServico.includes('Saúde Mental')) return 'roxo';
-    if (tipoServico.includes('Psicossocial')) return 'rosa';
-    if (tipoServico.includes('Assistência')) return 'verde';
+    const tipo = tipoServico.toLocaleLowerCase('pt-BR');
+    if (tipo.includes('mental') || tipo.includes('psicossocial')) return 'roxo';
+    if (tipo.includes('assistência')) return 'verde';
+    if (tipo.includes('proteção')) return 'rosa';
     return 'amarelo';
   }
 }

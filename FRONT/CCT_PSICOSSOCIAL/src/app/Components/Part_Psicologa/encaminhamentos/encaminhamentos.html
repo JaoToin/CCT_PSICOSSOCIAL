@@ -8,23 +8,23 @@
       <h1 class="pg-titulo">Encaminhamentos</h1>
       <p class="pg-sub">Encaminhe o aluno para um serviço da rede de apoio.</p>
 
-      @if (mensagem()) {
-        <p class="pg-mensagem" [class.pg-erro]="!sucesso()" [class.pg-sucesso]="sucesso()"
-           [attr.role]="sucesso() ? 'status' : 'alert'">
-          {{ mensagem() }}
-        </p>
+      @if (mensagemErro) {
+        <p class="pg-mensagem pg-erro" role="alert">{{ mensagemErro }}</p>
+      }
+      @if (mensagemSucesso) {
+        <p class="pg-mensagem pg-sucesso" role="status">{{ mensagemSucesso }}</p>
       }
 
-      <form (ngSubmit)="emitir()">
+      <form (ngSubmit)="emitirEncaminhamento()">
         <div class="pg-dupla">
           <div class="pg-campo">
             <label for="aluno">Aluno *</label>
             <select
               id="aluno"
-              name="aluno"
+              name="idAluno"
               required
-              [ngModel]="idAluno()"
-              (ngModelChange)="selecionarAluno($event)"
+              [(ngModel)]="idAluno"
+              (ngModelChange)="selecionarAluno()"
             >
               <option [ngValue]="0">Selecione</option>
               @for (aluno of alunos(); track aluno.IdAluno) {
@@ -37,10 +37,9 @@
             <label for="rede">Rede de apoio *</label>
             <select
               id="rede"
-              name="rede"
+              name="idRede"
               required
-              [ngModel]="idRede()"
-              (ngModelChange)="selecionarRede($event)"
+              [(ngModel)]="idRede"
             >
               <option [ngValue]="0">Selecione</option>
               @for (rede of redes(); track rede.IdRedeApoio) {
@@ -56,12 +55,11 @@
             <input
               id="tipo"
               type="text"
-              name="tipo"
+              name="tipoProfissional"
               maxlength="45"
               placeholder="Ex.: Assistente social"
               required
-              [ngModel]="profissional()"
-              (ngModelChange)="profissional.set($event)"
+              [(ngModel)]="tipoProfissional"
             >
           </div>
 
@@ -71,8 +69,7 @@
               id="prioridade"
               name="prioridade"
               required
-              [ngModel]="prioridade()"
-              (ngModelChange)="prioridade.set($event)"
+              [(ngModel)]="prioridade"
             >
               <option value="baixa">Baixa</option>
               <option value="média">Média</option>
@@ -85,43 +82,38 @@
           <label for="motivo">Motivo técnico *</label>
           <textarea
             id="motivo"
-            name="motivo"
+            name="motivoTecnico"
             maxlength="250"
             required
-            [ngModel]="motivo()"
-            (ngModelChange)="motivo.set($event)"
+            [(ngModel)]="motivoTecnico"
           ></textarea>
           <span class="pg-ajuda">Máximo de 250 caracteres</span>
         </div>
 
-        <button type="submit" class="pg-btn" [disabled]="carregando() || emitindo()">
-          {{ emitindo() ? 'Emitindo...' : 'Emitir encaminhamento' }}
+        <button type="submit" class="pg-btn">
+          Emitir encaminhamento
         </button>
       </form>
     </section>
 
     <section class="pg-card">
       <h2>Encaminhamentos emitidos</h2>
-      @if (carregando()) {
-        <p class="pg-vazio" role="status">Carregando alunos e serviços...</p>
-      } @else if (!idAluno()) {
+      @if (idAluno <= 0) {
         <p class="pg-vazio">Selecione um aluno para consultar os encaminhamentos.</p>
-      } @else if (lista().length === 0) {
-        <p class="pg-vazio">Nenhum encaminhamento encontrado para {{ nomeAluno(idAluno()) }}.</p>
+      } @else if (listaEncaminhamentos().length === 0) {
+        <p class="pg-vazio">Nenhum encaminhamento encontrado para este aluno.</p>
       } @else {
         <div class="pg-lista">
-          @for (item of lista(); track item.IdEncaminhamento) {
+          @for (item of listaEncaminhamentos(); track item.IdEncaminhamento) {
             <article class="pg-item">
               <div>
-                <strong>{{ nomeAluno(item.IdAluno.IdAluno) }} → {{ nomeRede(item.IdRedeDeApoio) }}</strong>
+                <strong>{{ nomeRede(item.IdRedeDeApoio) }}</strong>
                 <small>
                   {{ item.TipoProfissional }} · {{ item.DataEmissao | date:'dd/MM/yyyy HH:mm' }}
                 </small>
                 <small>{{ item.MotivoTecnico }}</small>
               </div>
-              <span class="pg-tag" [class]="classePrioridade(item.Prioridade)">
-                {{ item.Prioridade }}
-              </span>
+              <span class="pg-tag">{{ item.Prioridade }}</span>
             </article>
           }
         </div>

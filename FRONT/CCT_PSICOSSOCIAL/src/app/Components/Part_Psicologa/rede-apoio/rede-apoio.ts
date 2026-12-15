@@ -1,5 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { RedeApoioModule } from '../../../models/rede_apoio';
@@ -9,98 +8,101 @@ import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
 @Component({
   selector: 'app-rede-apoio',
+  standalone: true,
   imports: [FormsModule, RouterLink, MenuPsicologo, Rodape],
   templateUrl: './rede-apoio.html',
   styleUrl: './rede-apoio.css',
 })
-export class RedeApoio implements OnInit {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly redeApoioService = inject(RedeApoioService);
+export class RedeApoio {
+  // Atributos do formulário (seu padrão simples com ngModel)
+  nomeInstituicao = '';
+  tipoServico = '';
+  especialidade = '';
+  endereco = '';
+  telefone = '';
+  atendimentoGratuito = true;
 
-  readonly carregando = signal(false);
-  readonly salvando = signal(false);
-  readonly mensagemSucesso = signal('');
-  readonly mensagemErro = signal('');
-  readonly listaRedes = signal<RedeApoioModule[]>([]);
-  readonly totalRedes = computed(() => this.listaRedes().length);
+  // Dados do usuário logado via localStorage
+  idPsicologo = 0;
+  nomePsicologo = '';
 
-  readonly nomeInstituicao = signal('');
-  readonly tipoServico = signal('');
-  readonly especialidade = signal('');
-  readonly endereco = signal('');
-  readonly telefone = signal('');
-  readonly atendimentoGratuito = signal(true);
+  // Controle de tela e lista reativa
+  mensagemSucesso = '';
+  mensagemErro = '';
+  listaRedes = signal<RedeApoioModule[]>([]);
 
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) this.carregarRedesApoio();
+  constructor(private redeApoioService: RedeApoioService) {}
+
+  ngOnInit() {
+    this.idPsicologo = Number(localStorage.getItem('cct_idPerfil')) || 0;
+    this.nomePsicologo = localStorage.getItem('cct_nome') || '';
+    this.listarRedes();
   }
 
-  carregarRedesApoio(): void {
-    this.carregando.set(true);
-    this.mensagemErro.set('');
+  listarRedes() {
     this.redeApoioService.listarRedesApoio().subscribe({
-      next: (redes) => {
-        this.listaRedes.set(redes);
-        this.carregando.set(false);
+      next: (dados) => {
+        this.listaRedes.set([...dados].sort((a, b) => a.NomeInstituicao.localeCompare(b.NomeInstituicao)));
       },
-      error: (error: unknown) => {
-        console.error('Erro ao listar redes de apoio:', error);
-        this.mensagemErro.set('Não foi possível carregar os serviços da Rede de Apoio.');
-        this.carregando.set(false);
+      error: (err) => {
+        console.log('Erro ao listar rede de apoio:', err);
+        this.mensagemErro = 'Não foi possível carregar os serviços da Rede de Apoio.';
       },
     });
   }
 
-  salvarRede(): void {
-    if (
-      this.salvando() ||
-      !this.nomeInstituicao().trim() ||
-      !this.tipoServico() ||
-      !this.especialidade().trim() ||
-      !this.endereco().trim() ||
-      !this.telefone().trim()
-    ) {
-      this.mensagemErro.set('Preencha todos os campos para cadastrar o serviço.');
+  salvarRede() {
+    this.mensagemErro = '';
+    this.mensagemSucesso = '';
+
+    if (!this.nomeInstituicao || !this.tipoServico || !this.especialidade || !this.endereco || !this.telefone) {
+      this.mensagemErro = 'Preencha todos os campos obrigatórios.';
       return;
     }
 
     const rede = new RedeApoioModule();
-    rede.NomeInstituicao = this.nomeInstituicao().trim();
-    rede.TipoServico = this.tipoServico();
-    rede.Especialidade = this.especialidade().trim();
-    rede.Endereco = this.endereco().trim();
-    rede.Telefone = this.telefone().trim();
-    rede.AtendimentoGratuito = this.atendimentoGratuito();
+    rede.NomeInstituicao = this.nomeInstituicao;
+    rede.TipoServico = this.tipoServico;
+    rede.Especialidade = this.especialidade;
+    rede.Endereco = this.endereco;
+    rede.Telefone = this.telefone.replace(/\D/g, '');
+    rede.AtendimentoGratuito = this.atendimentoGratuito;
 
-    this.salvando.set(true);
-    this.mensagemErro.set('');
-    this.mensagemSucesso.set('');
     this.redeApoioService.adicionarRedeApoio(rede).subscribe({
       next: (criada) => {
-        this.listaRedes.update((redes) => [criada, ...redes]);
-        this.limparFormulario();
-        this.mensagemSucesso.set(`Instituição "${criada.NomeInstituicao}" cadastrada com sucesso.`);
-        this.salvando.set(false);
+        this.listaRedes.update((lista) => [criada, ...lista]);
+        this.mensagemSucesso = 'Instituição cadastrada com sucesso!';
+        this.limpar();
       },
-      error: (error: unknown) => {
-        console.error('Erro ao adicionar rede de apoio:', error);
-        this.mensagemErro.set('Não foi possível cadastrar a instituição.');
-        this.salvando.set(false);
+      error: (err) => {
+        console.log('Erro ao cadastrar rede de apoio:', err);
+        this.mensagemErro = 'Erro ao cadastrar a instituição.';
       },
     });
   }
 
-  limparFormulario(): void {
-    this.nomeInstituicao.set('');
-    this.tipoServico.set('');
-    this.especialidade.set('');
-    this.endereco.set('');
-    this.telefone.set('');
-    this.atendimentoGratuito.set(true);
+  excluirRede(rede: RedeApoioModule) {
+    if (confirm(`Deseja excluir ${rede.NomeInstituicao}?`)) {
+      this.redeApoioService.excluirRedeApoio(rede.IdRedeApoio).subscribe({
+        next: () => {
+          this.listaRedes.update((lista) => lista.filter((r) => r.IdRedeApoio !== rede.IdRedeApoio));
+        },
+        error: (err) => console.log('Erro ao excluir:', err),
+      });
+    }
+  }
+
+  limpar() {
+    this.nomeInstituicao = '';
+    this.tipoServico = '';
+    this.especialidade = '';
+    this.endereco = '';
+    this.telefone = '';
+    this.atendimentoGratuito = true;
   }
 
   obterCorTag(tipoServico: string): string {
-    const tipo = tipoServico.toLocaleLowerCase('pt-BR');
+    const tipo = (tipoServico || '').toLowerCase();
     if (tipo.includes('mental') || tipo.includes('psicossocial')) return 'roxo';
     if (tipo.includes('assistência')) return 'verde';
     if (tipo.includes('proteção')) return 'rosa';

@@ -1,237 +1,129 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { forkJoin } from 'rxjs';
 import { AgendaModule } from '../../../models/agenda';
 import { AgendaService } from '../../../services/agenda';
 import { Rodape } from '../../../rodape/rodape';
 import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
-interface Horario {
-  id: number;
-  diaSemana: number;
-  inicio: string;
-  fim: string;
-  local: string;
-  status: string;
-}
-
-interface SlotPadrao {
-  inicio: string;
-  fim: string;
-}
-
 @Component({
   selector: 'app-disponibilidade',
+  standalone: true,
   imports: [FormsModule, MenuPsicologo, Rodape],
   templateUrl: './disponibilidade.html',
   styleUrl: './disponibilidade.css',
 })
-export class Disponibilidade implements OnInit {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly agendaService = inject(AgendaService);
-  private idPsicologoLogado = 0;
+export class Disponibilidade {
+  // Dados do psicólogo via localStorage
+  idPsicologo = 0;
+  nomePsicologo = '';
 
-  private readonly nomesDias = [
-    'Domingo',
-    'Segunda-feira',
-    'Terça-feira',
-    'Quarta-feira',
-    'Quinta-feira',
-    'Sexta-feira',
-    'Sábado',
-  ];
+  // Atributos do formulário
+  dia = 2; // 2 = Segunda, 3 = Terça, 4 = Quarta, 5 = Quinta, 6 = Sexta
+  hora = '08:30';
+  localUnidade = 'SENAI • Sala Psicossocial 01';
+  statusAgenda = 'DISPONIVEL';
 
-  readonly opcoesDias = [
-    { valor: 1, sigla: 'Seg' },
-    { valor: 2, sigla: 'Ter' },
-    { valor: 3, sigla: 'Qua' },
-    { valor: 4, sigla: 'Qui' },
-    { valor: 5, sigla: 'Sex' },
-  ];
+  // Lista de horários do psicólogo
+  listaAgendas = signal<AgendaModule[]>([]);
 
-  readonly slotsManha: SlotPadrao[] = [
-    { inicio: '07:30', fim: '08:20' },
-    { inicio: '08:30', fim: '09:20' },
-    { inicio: '09:30', fim: '10:20' },
-    { inicio: '10:30', fim: '11:20' },
-  ];
+  mensagemSucesso = '';
+  mensagemErro = '';
 
-  readonly slotsTarde: SlotPadrao[] = [
-    { inicio: '13:30', fim: '14:20' },
-    { inicio: '14:30', fim: '15:20' },
-    { inicio: '15:30', fim: '16:20' },
-    { inicio: '16:30', fim: '17:20' },
-  ];
+  constructor(private agendaService: AgendaService) {}
 
-  private readonly horarios = signal<Horario[]>([]);
-  readonly dias = computed(() =>
-    [1, 2, 3, 4, 5].map((dia) => {
-      const slots = this.horarios()
-        .filter((horario) => horario.diaSemana === dia)
-        .sort((a, b) => a.inicio.localeCompare(b.inicio));
-      return {
-        dia,
-        nome: this.nomesDias[dia],
-        local: slots[0]?.local ?? '',
-        slots,
-      };
-    }),
-  );
+  ngOnInit() {
+    this.idPsicologo = Number(localStorage.getItem('cct_idPerfil')) || 0;
+    this.nomePsicologo = localStorage.getItem('cct_nome') || '';
 
-  readonly diasSelecionados = signal<number[]>([1, 3]);
-  readonly horariosSelecionados = signal<string[]>(['08:30', '09:30']);
-  readonly local = signal('SENAI • Sala Psicossocial 01');
-  readonly carregando = signal(false);
-  readonly salvando = signal(false);
-  readonly mensagem = signal('');
-  readonly sucesso = signal(false);
-
-  constructor() {}
-
-  ngOnInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    this.idPsicologoLogado = Number(localStorage.getItem('cct_idPerfil'));
-    if (!Number.isSafeInteger(this.idPsicologoLogado) || this.idPsicologoLogado <= 0) {
-      this.avisar('Entre novamente como psicólogo(a) para gerenciar a agenda.', false);
+    if (this.idPsicologo <= 0) {
+      this.mensagemErro = 'Faça login novamente como psicólogo(a).';
       return;
     }
 
     this.carregarAgendas();
   }
 
-  carregarAgendas(): void {
-    this.carregando.set(true);
+  carregarAgendas() {
     this.agendaService.listarAgendas().subscribe({
-      next: (agendas) => {
-        const horarios = agendas
-          .filter((agenda) => agenda.IdPsicologo === this.idPsicologoLogado)
-          .map((agenda) => {
-            const data = new Date(`${agenda.Dia}T00:00:00`);
-            const diaDaSemana = Number.isNaN(data.getTime())
-              ? 0
-              : data.getDay() || 7;
-            return {
-              id: agenda.IdAgenda,
-              diaSemana: diaDaSemana,
-              inicio: agenda.Hora,
-              fim: this.calcularFim(agenda.Hora),
-              local: agenda.LocalUnidade,
-              status: agenda.StatusAgenda,
-            };
-          });
-        this.horarios.set(horarios);
-        this.carregando.set(false);
+      next: (dados: any[]) => {
+        const minhas = dados
+          .map((item) => {
+            const ag = new AgendaModule();
+            ag.IdAgenda = item.idAgenda ?? item.IdAgenda ?? 0;
+            ag.IdPsicologo = item.idPsicologo ?? item.IdPsicologo ?? 0;
+            ag.Dia = String(item.dia ?? item.Dia ?? '');
+            ag.Hora = item.hora ?? item.Hora ?? '';
+            ag.LocalUnidade = item.local ?? item.localUnidade ?? item.LocalUnidade ?? '';
+            ag.StatusAgenda = item.status ?? item.statusAgenda ?? item.StatusAgenda ?? '';
+            return ag;
+          })
+          .filter((a) => a.IdPsicologo === this.idPsicologo);
+
+        this.listaAgendas.set(minhas);
       },
-      error: (error: unknown) => {
-        console.error('Erro ao carregar horários disponíveis:', error);
-        this.avisar('Não foi possível carregar os horários do servidor.', false);
-        this.carregando.set(false);
+      error: (err) => {
+        console.log('Erro ao carregar agenda:', err);
+        this.mensagemErro = 'Não foi possível carregar os horários.';
       },
     });
   }
 
-  aplicarEmLote(): void {
-    const diasMarcados = this.diasSelecionados();
-    const horasMarcadas = this.horariosSelecionados();
-    if (this.salvando()) return;
+  salvarHorario() {
+    this.mensagemErro = '';
+    this.mensagemSucesso = '';
 
-    if (diasMarcados.length === 0 || horasMarcadas.length === 0) {
-      this.avisar('Selecione pelo menos um dia e um horário.', false);
-      return;
-    }
-    if (!this.local().trim()) {
-      this.avisar('Informe o local ou sala de atendimento.', false);
+    if (!this.hora || !this.localUnidade) {
+      this.mensagemErro = 'Preencha o horário e o local.';
       return;
     }
 
-    const slots = [...this.slotsManha, ...this.slotsTarde];
-    const existentes = new Set(
-      this.horarios().map((horario) => `${horario.diaSemana}-${horario.inicio}`),
-    );
-    const novasAgendas: AgendaModule[] = [];
+    // Payload exatamente no formato aceito pelo .NET (TimeOnly = HH:mm:ss)
+    const novaAgenda: any = {
+      idPsicologo: this.idPsicologo,
+      dia: Number(this.dia),
+      hora: this.hora.length === 5 ? `${this.hora}:00` : this.hora,
+      local: this.localUnidade,
+      status: 'DISPONIVEL',
+    };
 
-    for (const dia of diasMarcados) {
-      for (const inicio of horasMarcadas) {
-        const slot = slots.find((item) => item.inicio === inicio);
-        if (!slot || existentes.has(`${dia}-${inicio}`)) continue;
-
-        const agenda = new AgendaModule();
-        agenda.IdPsicologo = this.idPsicologoLogado;
-        agenda.Dia = String(dia);
-        agenda.Hora = slot.inicio;
-        agenda.LocalUnidade = this.local().trim();
-        agenda.StatusAgenda = 'DISPONIVEL';
-        novasAgendas.push(agenda);
-      }
-    }
-
-    if (novasAgendas.length === 0) {
-      this.avisar('Os horários selecionados já estão cadastrados.', false);
-      return;
-    }
-
-    this.salvando.set(true);
-    forkJoin(novasAgendas.map((agenda) => this.agendaService.adicionarAgenda(agenda))).subscribe({
+    this.agendaService.adicionarAgenda(novaAgenda).subscribe({
       next: () => {
-        this.salvando.set(false);
-        this.avisar(`${novasAgendas.length} horário(s) foram adicionados à agenda.`, true);
+        this.mensagemSucesso = 'Horário cadastrado com sucesso!';
         this.carregarAgendas();
+        this.limpar();
       },
-      error: (error: unknown) => {
-        console.error('Erro ao salvar horários:', error);
-        this.salvando.set(false);
-        this.avisar('Não foi possível salvar os horários selecionados.', false);
+      error: (err) => {
+        console.log('Erro ao salvar horário:', err);
+        this.mensagemErro = 'Erro ao salvar horário na agenda.';
       },
     });
   }
 
-  toggleDia(dia: number): void {
-    this.diasSelecionados.update((selecionados) =>
-      selecionados.includes(dia)
-        ? selecionados.filter((item) => item !== dia)
-        : [...selecionados, dia],
-    );
+  excluirHorario(agenda: AgendaModule) {
+    if (confirm('Deseja excluir este horário?')) {
+      this.agendaService.excluirAgenda(agenda.IdAgenda).subscribe({
+        next: () => {
+          this.listaAgendas.update((lista) => lista.filter((a) => a.IdAgenda !== agenda.IdAgenda));
+        },
+        error: (err) => console.log('Erro ao excluir horário:', err),
+      });
+    }
   }
 
-  toggleTodosDias(): void {
-    this.diasSelecionados.set(this.diasSelecionados().length === 5 ? [] : [1, 2, 3, 4, 5]);
+  limpar() {
+    this.hora = '08:30';
   }
 
-  toggleHorario(horario: string): void {
-    this.horariosSelecionados.update((selecionados) =>
-      selecionados.includes(horario)
-        ? selecionados.filter((item) => item !== horario)
-        : [...selecionados, horario],
-    );
-  }
-
-  toggleTurno(slots: SlotPadrao[]): void {
-    const horariosTurno = slots.map((slot) => slot.inicio);
-    const todosSelecionados = horariosTurno.every((horario) =>
-      this.horariosSelecionados().includes(horario),
-    );
-    this.horariosSelecionados.update((selecionados) =>
-      todosSelecionados
-        ? selecionados.filter((horario) => !horariosTurno.includes(horario))
-        : Array.from(new Set([...selecionados, ...horariosTurno])),
-    );
-  }
-
-  private calcularFim(inicio: string): string {
-    const slot = [...this.slotsManha, ...this.slotsTarde].find(
-      (item) => item.inicio === inicio,
-    );
-    if (slot) return slot.fim;
-
-    const [hora, minuto] = inicio.split(':').map(Number);
-    const total = hora * 60 + minuto + 50;
-    return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-  }
-
-  private avisar(texto: string, ok: boolean): void {
-    this.mensagem.set(texto);
-    this.sucesso.set(ok);
+  nomeDia(dia: string): string {
+    const mapa: Record<string, string> = {
+      '1': 'Domingo',
+      '2': 'Segunda-feira',
+      '3': 'Terça-feira',
+      '4': 'Quarta-feira',
+      '5': 'Quinta-feira',
+      '6': 'Sexta-feira',
+      '7': 'Sábado',
+    };
+    return mapa[String(dia)] || dia;
   }
 }

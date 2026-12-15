@@ -15,26 +15,21 @@
   <div class="container">
     <div class="resumo" aria-label="Resumo dos atendimentos">
       <div class="resumo-card destaque">
-        <span class="resumo-label">Próximo atendimento</span>
-        @if (proximoAtendimento(); as proximo) {
-          <strong class="resumo-valor">{{ proximo.DataHora | date:'dd/MM HH:mm' }}</strong>
-          <span class="resumo-sub">{{ nomeProfissional(proximo.IdPsicologo) }}</span>
-        } @else {
-          <strong class="resumo-valor">Nenhum</strong>
-          <span class="resumo-sub">Você não tem atendimento futuro agendado.</span>
-        }
+        <span class="resumo-label">Total de atendimentos</span>
+        <strong class="resumo-valor">{{ consultas().length }}</strong>
+        <span class="resumo-sub">Histórico vinculado ao seu perfil</span>
       </div>
       <div class="resumo-card">
         <span class="resumo-label">Agendados</span>
-        <strong class="resumo-valor">{{ agendadas() }}</strong>
+        <strong class="resumo-valor">{{ totalPorStatus('AGEND') }}</strong>
       </div>
       <div class="resumo-card">
         <span class="resumo-label">Realizados</span>
-        <strong class="resumo-valor">{{ realizadas() }}</strong>
+        <strong class="resumo-valor">{{ totalPorStatus('REALIZ') }}</strong>
       </div>
       <div class="resumo-card">
         <span class="resumo-label">Cancelados</span>
-        <strong class="resumo-valor">{{ canceladas() }}</strong>
+        <strong class="resumo-valor">{{ totalPorStatus('CANCEL') }}</strong>
       </div>
     </div>
 
@@ -43,22 +38,21 @@
       <a routerLink="/agendar-consulta" class="btn-principal">+ Novo atendimento</a>
     </div>
 
-    @if (erro()) {
-      <p class="mensagem mensagem-erro" role="alert">{{ erro() }}</p>
+    @if (mensagemErro) {
+      <p class="mensagem mensagem-erro" role="alert">{{ mensagemErro }}</p>
     }
-    @if (sucesso()) {
-      <p class="mensagem mensagem-sucesso" role="status">{{ sucesso() }}</p>
+    @if (mensagemSucesso) {
+      <p class="mensagem mensagem-sucesso" role="status">{{ mensagemSucesso }}</p>
     }
-    @if (carregando()) {
-      <p class="estado" role="status" aria-live="polite">Carregando seus atendimentos...</p>
-    } @else if (consultas().length === 0 && !erro()) {
+
+    @if (consultas().length === 0 && !mensagemErro) {
       <div class="estado estado-vazio">
         <h3>Nenhum atendimento encontrado</h3>
         <p>Quando você fizer um agendamento, ele aparecerá nesta página.</p>
         <a routerLink="/agendar-consulta" class="btn-principal">Agendar atendimento</a>
       </div>
     } @else {
-      <div class="cards" aria-live="polite" [attr.aria-busy]="carregando()">
+      <div class="cards" aria-live="polite">
         @for (consulta of consultas(); track consulta.IdConsulta) {
           <article class="card-consulta">
             <div class="card-topo">
@@ -66,37 +60,42 @@
                 <span class="card-dia">{{ consulta.DataHora | date:'dd' }}</span>
                 <span class="card-mes">{{ consulta.DataHora | date:'MMM' }}</span>
               </div>
-              <span [class]="classeStatus(consulta.Status)">{{ rotuloStatus(consulta.Status) }}</span>
+              <span
+                class="tag"
+                [class.amarelo]="consulta.Status.toUpperCase().startsWith('AGEND')"
+                [class.verde]="consulta.Status.toUpperCase().startsWith('REALIZ')"
+                [class.vermelho]="consulta.Status.toUpperCase().startsWith('CANCEL')"
+              >
+                {{ consulta.Status }}
+              </span>
             </div>
 
             <h3>Atendimento psicossocial</h3>
 
             <ul class="card-info">
               <li><span>Data e horário</span><strong>{{ consulta.DataHora | date:'dd/MM/yyyy, HH:mm' }}</strong></li>
-              <li><span>Profissional</span><strong>{{ nomeProfissional(consulta.IdPsicologo) }}</strong></li>
-              <li><span>Local</span><strong>A confirmar com a equipe</strong></li>
+              <li><span>Profissional</span><strong>Psicóloga(o) #{{ consulta.IdPsicologo }}</strong></li>
+              <li><span>Local</span><strong>SENAI • Sala Psicossocial</strong></li>
             </ul>
 
             <div class="card-acoes">
-              @if (podeCancelar(consulta)) {
+              @if (consulta.Status.toUpperCase().startsWith('AGEND')) {
                 <button
                   type="button"
                   class="btn-peq btn-perigo"
-                  [disabled]="cancelandoId() !== null"
                   (click)="cancelarConsulta(consulta)"
                 >
-                  {{ cancelandoId() === consulta.IdConsulta ? 'Cancelando...' : 'Cancelar atendimento' }}
+                  Cancelar atendimento
                 </button>
-              } @else if (podeBaixarDeclaracao(consulta)) {
+              } @else if (consulta.Status.toUpperCase().startsWith('REALIZ')) {
                 <button
                   type="button"
                   class="btn-peq btn-sec"
-                  [disabled]="emitindoDeclaracaoId() !== null"
                   (click)="baixarDeclaracao(consulta)"
                 >
-                  {{ emitindoDeclaracaoId() === consulta.IdConsulta ? 'Emitindo...' : 'Baixar declaração' }}
+                  Baixar declaração
                 </button>
-              } @else if (classeStatus(consulta.Status) === 'tag vermelho') {
+              } @else if (consulta.Status.toUpperCase().startsWith('CANCEL')) {
                 <span class="card-aviso">Este atendimento foi cancelado.</span>
               } @else {
                 <span class="card-aviso">A equipe atualizará as informações do atendimento.</span>

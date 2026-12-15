@@ -1,6 +1,5 @@
 <app-menu-aluno></app-menu-aluno>
 
-<!-- HERO / TÍTULO DA PÁGINA -->
 <section class="agendamento-hero">
   <div class="container hero-conteudo">
     <span class="badge-sigilo">🔒 Atendimento Sigiloso • LGPD &amp; ECA</span>
@@ -14,7 +13,6 @@
   </div>
 </section>
 
-<!-- CONTEÚDO PRINCIPAL (FORMULÁRIO + RESUMO) -->
 <section class="agendamento-secao">
   <div class="container agendamento-grid">
 
@@ -31,121 +29,45 @@
             <input
               type="text"
               id="nome"
-              name="nome"
-              [(ngModel)]="agendamento.nome"
+              name="nomeAluno"
+              [(ngModel)]="nomeAluno"
               placeholder="Digite seu nome completo"
               required
             >
           </div>
-
-          <div class="campo">
-            <label for="matricula">Matrícula SENAI *</label>
-            <input
-              type="text"
-              id="matricula"
-              name="matricula"
-              [(ngModel)]="agendamento.matricula"
-              placeholder="Ex: 20261045"
-              required
-            >
-          </div>
-        </div>
-
-        <div class="campos-duplos">
-          <div class="campo">
-            <label for="curso">Curso / Turma *</label>
-            <input
-              type="text"
-              id="curso"
-              name="curso"
-              [(ngModel)]="agendamento.curso"
-              placeholder="Ex: Técnico em Desenvolvimento de Sistemas"
-              required
-            >
-          </div>
-
-          <div class="campo">
-            <label for="telefone">WhatsApp / Telefone *</label>
-            <input
-              type="tel"
-              id="telefone"
-              name="telefone"
-              [(ngModel)]="agendamento.telefone"
-              placeholder="(32) 99999-9999"
-              required
-            >
-          </div>
         </div>
       </div>
 
-      <!-- PASSO 2: ESPECIALIDADE -->
+      <!-- PASSO 2: AGENDA DISPONÍVEL -->
       <div class="form-bloco">
-        <h2><span>2</span> Tipo de Atendimento</h2>
-
-        <div class="opcoes-cards">
-          <label
-            class="opcao-item"
-            [class.selecionado]="agendamento.area === 'Psicologia'"
-          >
-            <input
-              type="radio"
-              name="area"
-              value="Psicologia"
-              [(ngModel)]="agendamento.area"
-            >
-            <div class="opcao-icone roxo">💜</div>
-            <div>
-              <strong>Psicologia Escolar</strong>
-              <span>Escuta acolhedora, ansiedade, emoções e bem-estar.</span>
-            </div>
-          </label>
-
-          <label
-            class="opcao-item"
-            [class.selecionado]="agendamento.area === 'Servico Social'"
-          >
-            <input
-              type="radio"
-              name="area"
-              value="Servico Social"
-              [(ngModel)]="agendamento.area"
-            >
-            <div class="opcao-icone rosa">🤝</div>
-            <div>
-              <strong>Serviço Social</strong>
-              <span>Apoio sociofamiliar, permanência escolar e direitos.</span>
-            </div>
-          </label>
-        </div>
-      </div>
-
-      <!-- PASSO 3: AGENDA DISPONÍVEL (AgendaModule) -->
-      <div class="form-bloco">
-        <h2><span>3</span> Data e Horário Disponível</h2>
+        <h2><span>2</span> Data e Horário Disponível</h2>
 
         <label class="label-horarios">Selecione uma opção na agenda *</label>
 
-        <p *ngIf="ListaAgenda().length === 0" class="aviso-sem-horario">
-          🗓️ Nenhum horário disponível no momento. Tente novamente em instantes.
-        </p>
+        @if (listaAgenda().length === 0) {
+          <p class="aviso-sem-horario">
+            🗓️ Nenhum horário disponível no momento. Tente novamente em instantes.
+          </p>
+        }
 
         <div class="horarios-grid">
-          <button
-            type="button"
-            class="btn-horario"
-            *ngFor="let item of ListaAgenda()"
-            [class.ativo]="agendaSelecionada?.IdAgenda === item.IdAgenda"
-            (click)="selecionarAgenda(item)"
-          >
-            <div>📅 {{ item.Dia }}</div>
-            <strong>⏰ {{ item.Hora }}</strong>
-          </button>
+          @for (item of listaAgenda(); track item.IdAgenda) {
+            <button
+              type="button"
+              class="btn-horario"
+              [class.ativo]="agendaSelecionada?.IdAgenda === item.IdAgenda"
+              (click)="selecionarAgenda(item)"
+            >
+              <div>📅 Dia {{ item.Dia }}</div>
+              <strong>⏰ {{ item.Hora }}</strong>
+            </button>
+          }
         </div>
       </div>
 
-      <!-- PASSO 4: CHECK-IN EMOCIONAL, URGÊNCIA E LGPD (ConsultaModule) -->
+      <!-- PASSO 3: CHECK-IN EMOCIONAL, URGÊNCIA E LGPD -->
       <div class="form-bloco">
-        <h2><span>4</span> Como você está chegando hoje?</h2>
+        <h2><span>3</span> Como você está chegando hoje?</h2>
 
         <p class="texto-acolhimento">
           Não existe resposta certa ou errada. Se quiser, toque na opção que mais combina com seu momento agora — isso ajuda nossa equipe a preparar um espaço ainda mais cuidadoso para você.
@@ -155,17 +77,18 @@
         <div class="campo">
           <label>Seu termômetro emocional hoje (opcional):</label>
           <div class="emocoes-grid">
-            <button
-              type="button"
-              class="card-emocao"
-              *ngFor="let emo of opcoesEmocoes"
-              [class.selecionado]="consulta.CheckinEmocional === emo.valor"
-              (click)="consulta.CheckinEmocional = (consulta.CheckinEmocional === emo.valor ? '' : emo.valor)"
-            >
-              <span class="emoji-grande">{{ emo.emoji }}</span>
-              <strong>{{ emo.titulo }}</strong>
-              <small>{{ emo.sub }}</small>
-            </button>
+            @for (emo of opcoesEmocoes; track emo.valor) {
+              <button
+                type="button"
+                class="card-emocao"
+                [class.selecionado]="emocaoSelecionada === emo.valor"
+                (click)="emocaoSelecionada = (emocaoSelecionada === emo.valor ? '' : emo.valor)"
+              >
+                <span class="emoji-grande">{{ emo.emoji }}</span>
+                <strong>{{ emo.titulo }}</strong>
+                <small>{{ emo.sub }}</small>
+              </button>
+            }
           </div>
         </div>
 
@@ -173,30 +96,31 @@
         <div class="campo" style="margin-top: 18px;">
           <label>Qual o ritmo ideal para esse encontro?</label>
           <div class="urgencia-grid">
-            <button
-              type="button"
-              class="card-urgencia"
-              *ngFor="let urg of opcoesUrgencia"
-              [class.selecionado]="consulta.NivelUrgencia === urg.nivel"
-              (click)="consulta.NivelUrgencia = urg.nivel"
-            >
-              <span class="urg-emoji">{{ urg.emoji }}</span>
-              <div>
-                <strong>{{ urg.titulo }}</strong>
-                <small>{{ urg.desc }}</small>
-              </div>
-            </button>
+            @for (urg of opcoesUrgencia; track urg.nivel) {
+              <button
+                type="button"
+                class="card-urgencia"
+                [class.selecionado]="nivelUrgencia === urg.nivel"
+                (click)="nivelUrgencia = urg.nivel"
+              >
+                <span class="urg-emoji">{{ urg.emoji }}</span>
+                <div>
+                  <strong>{{ urg.titulo }}</strong>
+                  <small>{{ urg.desc }}</small>
+                </div>
+              </button>
+            }
           </div>
         </div>
 
         <!-- AUTODESCRIÇÃO -->
         <div class="campo" style="margin-top: 18px;">
-          <label for="autoDescricao">Quer deixar algum recadinho prévio? ✍️</label>
+          <label for="observacoes">Quer deixar algum recadinho prévio? ✍️</label>
           <textarea
-            id="autoDescricao"
-            name="autoDescricao"
+            id="observacoes"
+            name="observacoes"
             rows="3"
-            [(ngModel)]="consulta.AutoDescricao"
+            [(ngModel)]="observacoes"
             placeholder="Fique totalmente à vontade: você pode escrever poucas palavras ou deixar em branco e conversar só pessoalmente."
           ></textarea>
         </div>
@@ -215,34 +139,36 @@
         </label>
       </div>
 
-      <!-- MENSAGEM DE ERRO DE VALIDAÇÃO / API -->
-      <p class="mensagem-erro" *ngIf="mensagemErro" style="color: #a61b52; font-weight: 600; margin-bottom: 12px;">
-        ⚠️ {{ mensagemErro }}
-      </p>
+      <!-- MENSAGEM DE ERRO -->
+      @if (mensagemErro) {
+        <p class="mensagem-erro" style="color: #a61b52; font-weight: 600; margin-bottom: 12px;">
+          ⚠️ {{ mensagemErro }}
+        </p>
+      }
 
       <!-- BOTÕES DE AÇÃO -->
       <div class="form-acoes">
-        <a routerLink="/aluno/home" class="btn-secundario">
+        <a routerLink="/home" class="btn-secundario">
           ‹ Voltar ao Portal
         </a>
 
-        <button type="submit" class="btn-principal" [disabled]="carregandoEnvio">
-          {{ carregandoEnvio ? 'Confirmando...' : '✓ Confirmar Agendamento' }}
+        <button type="submit" class="btn-principal">
+          ✓ Confirmar Agendamento
         </button>
       </div>
 
       <!-- ALERTA DE CONFIRMAÇÃO -->
-      <div class="alerta-sucesso" *ngIf="enviado">
-        <strong>🎉 Solicitação registrada ({{ consulta.Status }})!</strong>
-        <p>
-          Seu horário para <b>{{ agendamento.area }}</b> no dia
-          <b>{{ agendaSelecionada?.Dia }}</b> às <b>{{ agendaSelecionada?.Hora }}</b>
-          ({{ agendaSelecionada?.LocalUnidade }}) foi reservado.
-        </p>
-        <a routerLink="/aluno/meus-agendamentos" class="link-ver">
-          Ver meus agendamentos ›
-        </a>
-      </div>
+      @if (enviado) {
+        <div class="alerta-sucesso">
+          <strong>🎉 Solicitação registrada com sucesso!</strong>
+          <p>
+            Seu horário foi reservado. Você pode acompanhar todos os detalhes na sua lista de agendamentos.
+          </p>
+          <a routerLink="/meus-agendamentos" class="link-ver">
+            Ver meus agendamentos ›
+          </a>
+        </div>
+      }
 
     </form>
 
@@ -255,12 +181,12 @@
 
         <ul class="resumo-lista">
           <li>
-            <span>Área:</span>
-            <strong>{{ agendamento.area }}</strong>
+            <span>Estudante:</span>
+            <strong>{{ nomeAluno || 'Não informado' }}</strong>
           </li>
           <li>
-            <span>Data:</span>
-            <strong>{{ agendaSelecionada?.Dia || 'Escolha ao lado' }}</strong>
+            <span>Dia:</span>
+            <strong>{{ agendaSelecionada ? 'Dia ' + agendaSelecionada.Dia : 'Escolha ao lado' }}</strong>
           </li>
           <li>
             <span>Horário:</span>
@@ -272,11 +198,11 @@
           </li>
           <li>
             <span>Check-in:</span>
-            <strong>{{ consulta.CheckinEmocional || 'Não informado' }}</strong>
+            <strong>{{ emocaoSelecionada || 'Não informado' }}</strong>
           </li>
           <li>
             <span>Ritmo:</span>
-            <strong>{{ obterTituloUrgencia(consulta.NivelUrgencia) }}</strong>
+            <strong>Nível {{ nivelUrgencia }}</strong>
           </li>
         </ul>
       </div>

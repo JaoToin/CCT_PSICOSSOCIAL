@@ -5,7 +5,7 @@
     <div class="container banner-conteudo">
       <div class="banner-texto">
         <div class="selo-sigilo">Sigilo Profissional • Dados protegidos</div>
-        <h1>Olá, <span>{{ nomePsicologo() }}</span></h1>
+        <h1>Olá, <span>{{ nomePsicologo }}</span></h1>
         <h2><span></span>Painel de Acolhimento Psicossocial</h2>
         <p>
           Acompanhe seus atendimentos e acesse prontuários e encaminhamentos
@@ -19,24 +19,24 @@
 
       <div class="painel-resumo-dia" aria-label="Indicadores de atendimento">
         <h3>Resumo do dia</h3>
-        @if (carregando()) {
+        @if (carregando) {
           <p role="status">Carregando indicadores...</p>
         } @else {
           <div class="metricas-grid">
             <div class="metrica-card">
-              <span class="metrica-numero">{{ totalHoje() }}</span>
+              <span class="metrica-numero">{{ totalHoje }}</span>
               <span class="metrica-label">Consultas hoje</span>
             </div>
             <div class="metrica-card">
-              <span class="metrica-numero">{{ pendentesConfirmacao() }}</span>
+              <span class="metrica-numero">{{ pendentesConfirmacao }}</span>
               <span class="metrica-label">Agendadas hoje</span>
             </div>
             <div class="metrica-card">
-              <span class="metrica-numero">{{ concluidasSemana() }}</span>
+              <span class="metrica-numero">{{ concluidasSemana }}</span>
               <span class="metrica-label">Realizadas na semana</span>
             </div>
             <div class="metrica-card">
-              <span class="metrica-numero">{{ encaminhamentosAtivos() }}</span>
+              <span class="metrica-numero">{{ encaminhamentosAtivos }}</span>
               <span class="metrica-label">Encaminhamentos registrados</span>
             </div>
           </div>
@@ -45,8 +45,8 @@
     </div>
   </section>
 
-  @if (mensagemErro()) {
-    <p class="estado-vazio" role="alert">{{ mensagemErro() }}</p>
+  @if (mensagemErro) {
+    <p class="estado-vazio" role="alert">{{ mensagemErro }}</p>
   }
 
   <section class="servicos">
@@ -94,9 +94,9 @@
         <a routerLink="/psicologa/disponibilidade" class="btn-secundario">Ver horários</a>
       </div>
 
-      @if (carregando()) {
+      @if (carregando) {
         <p class="estado-vazio" role="status">Carregando atendimentos...</p>
-      } @else if (mensagemErro()) {
+      } @else if (mensagemErro) {
         <p class="estado-vazio">Os atendimentos não puderam ser carregados.</p>
       } @else if (consultasDoDia().length === 0) {
         <p class="estado-vazio">Nenhum atendimento agendado para hoje.</p>

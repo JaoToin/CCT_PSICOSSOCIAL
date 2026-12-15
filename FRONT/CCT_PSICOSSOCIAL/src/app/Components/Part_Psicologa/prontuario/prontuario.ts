@@ -1,8 +1,7 @@
-import { DatePipe, isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs';
 import { AlunoModule } from '../../../models/aluno';
 import { ConsultaModule } from '../../../models/consulta';
 import { ProntuarioModule } from '../../../models/prontuario';
@@ -14,95 +13,105 @@ import { MenuPsicologo } from '../menu-psicologo/menu-psicologo';
 
 @Component({
   selector: 'app-prontuario',
+  standalone: true,
   imports: [FormsModule, DatePipe, MenuPsicologo, Rodape],
   templateUrl: './prontuario.html',
   styleUrl: './prontuario.css',
 })
-export class Prontuario implements OnInit {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly route = inject(ActivatedRoute);
-  private readonly alunoService = inject(AlunoService);
-  private readonly consultaService = inject(ConsultaService);
-  private readonly prontuarioService = inject(ProntuarioService);
-  private idPsicologo = 0;
+export class Prontuario {
+  // Dados do psicólogo via localStorage
+  idPsicologo = 0;
+  nomePsicologo = '';
 
-  readonly alunos = signal<AlunoModule[]>([]);
-  readonly consultas = signal<ConsultaModule[]>([]);
-  private readonly registros = signal<ProntuarioModule[]>([]);
-  readonly historico = computed(() =>
-    [...this.registros()].sort((a, b) => b.NumeroSessao - a.NumeroSessao),
-  );
-  readonly idAluno = signal(0);
-  readonly idConsulta = signal(0);
-  readonly evolucao = signal('');
-  readonly hipotese = signal('');
-  readonly plano = signal('');
-  readonly carregando = signal(false);
-  readonly salvando = signal(false);
-  readonly mensagem = signal('');
-  readonly sucesso = signal(false);
+  // Atributos do formulário
+  idAluno = 0;
+  idConsulta = 0;
+  registroEvolucao = '';
+  hipotese = '';
+  planoAcao = '';
 
-  ngOnInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
+  // Listas
+  alunos = signal<AlunoModule[]>([]);
+  consultas = signal<ConsultaModule[]>([]);
+  historico = signal<ProntuarioModule[]>([]);
 
-    this.idPsicologo = Number(localStorage.getItem('cct_idPerfil'));
-    if (!Number.isSafeInteger(this.idPsicologo) || this.idPsicologo <= 0) {
-      this.avisar('Entre novamente como psicólogo(a) para consultar prontuários.', false);
+  // Mensagens
+  mensagemSucesso = '';
+  mensagemErro = '';
+
+  constructor(
+    private route: ActivatedRoute,
+    private alunoService: AlunoService,
+    private consultaService: ConsultaService,
+    private prontuarioService: ProntuarioService
+  ) {}
+
+  ngOnInit() {
+    this.idPsicologo = Number(localStorage.getItem('cct_idPerfil')) || 0;
+    this.nomePsicologo = localStorage.getItem('cct_nome') || '';
+
+    if (this.idPsicologo <= 0) {
+      this.mensagemErro = 'Faça login novamente como psicólogo(a).';
       return;
     }
 
+    this.carregarAlunos();
+  }
+
+  carregarAlunos() {
     this.alunoService.listarAlunos().subscribe({
-      next: (alunos) => {
-        this.alunos.set(alunos);
-        const alunoSolicitado = Number(this.route.snapshot.queryParamMap.get('aluno'));
-        if (alunos.some((aluno) => aluno.IdAluno === alunoSolicitado)) {
-          this.selecionarAluno(alunoSolicitado);
+      next: (dados) => {
+        this.alunos.set([...dados].sort((a, b) => a.Nome.localeCompare(b.Nome)));
+
+        const alunoUrl = Number(this.route.snapshot.queryParamMap.get('aluno'));
+        if (alunoUrl > 0) {
+          this.idAluno = alunoUrl;
+          this.selecionarAluno();
         }
       },
-      error: (error: unknown) => {
-        console.error('Erro ao carregar alunos para o prontuário:', error);
-        this.avisar('Não foi possível carregar a lista de alunos.', false);
+      error: (err) => {
+        console.log('Erro ao listar alunos:', err);
+        this.mensagemErro = 'Não foi possível carregar os alunos.';
       },
     });
   }
 
-  selecionarAluno(id: number): void {
-    this.idAluno.set(Number(id));
-    this.idConsulta.set(0);
+  selecionarAluno() {
+    this.idConsulta = 0;
     this.consultas.set([]);
-    this.registros.set([]);
-    this.mensagem.set('');
-    if (!id) return;
+    this.historico.set([]);
+    this.mensagemErro = '';
 
-    this.carregando.set(true);
-    forkJoin({
-      consultas: this.consultaService.listarConsultas(Number(id)),
-      registros: this.prontuarioService.listarProntuarios(Number(id), this.idPsicologo),
-    }).subscribe({
-      next: ({ consultas, registros }) => {
-        this.consultas.set(
-          consultas.filter(
-            (consulta) =>
-              consulta.IdPsicologo === this.idPsicologo &&
-              this.normalizarStatus(consulta.Status).startsWith('REALIZ'),
-          ),
+    const id = Number(this.idAluno);
+    if (id <= 0) return;
+
+    this.consultaService.listarConsultas(id).subscribe({
+      next: (dados) => {
+        const filtradas = dados.filter(
+          (c) => c.IdPsicologo === this.idPsicologo && c.Status.toUpperCase().startsWith('REALIZ')
         );
-        this.registros.set(registros);
-        this.carregando.set(false);
+        this.consultas.set(filtradas);
       },
-      error: (error: unknown) => {
-        console.error('Erro ao carregar consultas e histórico:', error);
-        this.avisar('Não foi possível carregar os dados deste aluno.', false);
-        this.carregando.set(false);
+      error: (err) => console.log('Erro ao listar consultas:', err),
+    });
+
+    this.prontuarioService.listarProntuarios(id, this.idPsicologo).subscribe({
+      next: (dados) => {
+        this.historico.set([...dados].sort((a, b) => b.NumeroSessao - a.NumeroSessao));
       },
+      error: (err) => console.log('Erro ao listar prontuários:', err),
     });
   }
 
-  salvar(): void {
-    const aluno = this.alunos().find((item) => item.IdAluno === this.idAluno());
-    const consulta = this.consultas().find((item) => item.IdConsulta === this.idConsulta());
-    if (!aluno || !consulta || !this.evolucao().trim() || this.salvando()) {
-      this.avisar('Escolha o aluno e a consulta, e preencha a evolução.', false);
+  salvarProntuario() {
+    this.mensagemErro = '';
+    this.mensagemSucesso = '';
+
+    const aluno = this.alunos().find((a) => a.IdAluno === Number(this.idAluno));
+    const consulta = this.consultas().find((c) => c.IdConsulta === Number(this.idConsulta));
+
+    if (!aluno || !consulta || !this.registroEvolucao) {
+      this.mensagemErro = 'Selecione o aluno, a consulta realizada e preencha a evolução.';
       return;
     }
 
@@ -110,50 +119,32 @@ export class Prontuario implements OnInit {
     prontuario.IdPsicologo = this.idPsicologo;
     prontuario.IdAluno = aluno;
     prontuario.IdConsulta = consulta;
-    prontuario.RegistroEvolucao = this.evolucao().trim();
-    prontuario.Hipotese = this.hipotese().trim();
-    prontuario.PlanoAcao = this.plano().trim();
+    prontuario.RegistroEvolucao = this.registroEvolucao;
+    prontuario.Hipotese = this.hipotese;
+    prontuario.PlanoAcao = this.planoAcao;
 
-    this.salvando.set(true);
-    this.mensagem.set('');
     this.prontuarioService.adicionarProntuario(prontuario).subscribe({
       next: (salvo) => {
-        this.registros.update((registros) => [...registros, salvo]);
+        this.historico.update((lista) => [salvo, ...lista]);
+        this.mensagemSucesso = 'Prontuário salvo com sucesso!';
         this.limpar();
-        this.avisar('Registro salvo com sucesso.', true);
-        this.salvando.set(false);
       },
-      error: (error: unknown) => {
-        console.error('Erro ao salvar prontuário:', error);
-        this.avisar('Não foi possível salvar o registro.', false);
-        this.salvando.set(false);
+      error: (err) => {
+        console.log('Erro ao salvar prontuário:', err);
+        this.mensagemErro = 'Não foi possível salvar o prontuário.';
       },
     });
   }
 
-  limpar(): void {
-    this.idConsulta.set(0);
-    this.evolucao.set('');
-    this.hipotese.set('');
-    this.plano.set('');
+  limpar() {
+    this.idConsulta = 0;
+    this.registroEvolucao = '';
+    this.hipotese = '';
+    this.planoAcao = '';
   }
 
-  inicial(): string {
-    const aluno = this.alunos().find((item) => item.IdAluno === this.idAluno());
-    return (aluno?.NomeSocial?.trim() || aluno?.Nome || '?').charAt(0).toUpperCase();
-  }
-
-  nomeAluno(): string {
-    const aluno = this.alunos().find((item) => item.IdAluno === this.idAluno());
-    return aluno?.NomeSocial?.trim() || aluno?.Nome || '';
-  }
-
-  private normalizarStatus(status: string): string {
-    return status.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toUpperCase();
-  }
-
-  private avisar(texto: string, ok: boolean): void {
-    this.mensagem.set(texto);
-    this.sucesso.set(ok);
+  nomeAlunoSelecionado(): string {
+    const aluno = this.alunos().find((a) => a.IdAluno === Number(this.idAluno));
+    return aluno?.NomeSocial || aluno?.Nome || '';
   }
 }

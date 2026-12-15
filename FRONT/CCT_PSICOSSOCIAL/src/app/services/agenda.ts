@@ -28,7 +28,7 @@ interface AgendaApiDto {
 })
 
 export class AgendaService {
-  private apiUrl = 'https://localhost:7297/api/Agendas'; // Substitua pela URL da sua API
+  private apiUrl = 'https://localhost:7297/api/Agenda'; // Substitua pela URL da sua API
 
   constructor(private http: HttpClient) { }
 
@@ -113,4 +113,4 @@ export class AgendaService {
   private exibirStatus(status: string): string {
     return status.toUpperCase() === 'DISPONIVEL' ? 'Disponível' : status;
   }
-} 
+}

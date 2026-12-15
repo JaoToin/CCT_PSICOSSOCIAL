@@ -20,6 +20,7 @@ import { PsicologoService } from '../../services/psicologo';
 export class CadastroLogin {
   // Controle de visualização na tela (Login vs Cadastro)
   modoCadastro = false;
+  enviando = false;
   mensagemErro = '';
   mensagemSucesso = '';
 
@@ -65,7 +66,7 @@ export class CadastroLogin {
   emailLogin = '';
   senhaLogin = '';
 
-  private apiUrlAuth = 'https://localhost:7149/api/Auth/login'; // Ajuste a porta se necessário
+  private apiUrlAuth = 'https://localhost:7297/api/Auth/login';
 
   constructor(
     private alunoService: AlunoService,
@@ -92,6 +93,8 @@ export class CadastroLogin {
 
   // 1. FLUXO DE CADASTRO ENCADEADO (Garante os IDs das chaves estrangeiras)
   EnviarDadosUsuario() {
+    if (this.enviando) return; // Evita múltiplos disparos simultâneos
+
     this.mensagemErro = '';
     this.mensagemSucesso = '';
 
@@ -100,48 +103,62 @@ export class CadastroLogin {
       return;
     }
 
+    this.enviando = true;
+
     const usuarioPayload: any = {
       email: this.email,
       senha: this.senhaUsuario,
       perfil: this.perfil,
       ativo: true,
-      aceitoLGPD: new Date().toISOString()
+      aceitoLGPD: new Date().toISOString(),
     };
 
     // Passo 1: Cria o Usuário e captura o IdUsuario gerado pelo banco
     this.usuarioService.adicionarUsuario(usuarioPayload).subscribe({
       next: (resUsuario: any) => {
-        const novoIdUsuario = resUsuario.idUsuario;
+        const novoIdUsuario = resUsuario?.idUsuario ?? resUsuario?.IdUsuario;
+
+        if (!novoIdUsuario) {
+          this.enviando = false;
+          this.mensagemErro = 'Usuário criado, mas a API não retornou o ID do usuário.';
+          return;
+        }
 
         if (this.perfil === 'Aluno') {
           this.cadastrarFluxoAluno(novoIdUsuario);
         } else if (this.perfil === 'Psicologo') {
           this.cadastrarFluxoPsicologo(novoIdUsuario);
+        } else {
+          this.enviando = false;
         }
       },
       error: (err) => {
+        this.enviando = false;
         console.error('Erro ao criar usuário:', err);
-        this.mensagemErro = err.error?.mensagem || 'Erro ao cadastrar usuário.';
-      }
+        this.mensagemErro =
+          err.error?.mensagem || 'E-mail já cadastrado. Tente fazer login ou use outro e-mail.';
+      },
     });
   }
 
   private cadastrarFluxoAluno(idUsuarioCriado: number) {
     const alunoPayload: any = {
       idusuario: idUsuarioCriado,
+      idUsuario: idUsuarioCriado,
       nome: this.nome,
       nomeSocial: this.nomeSocial || null,
       dataNascimento: this.dataNascimento,
       matricula: this.matricula,
       serieCurso: this.serie,
       turno: this.turno,
-      telefone: this.telefone
+      telefone: (this.telefone || '').replace(/\D/g, ''), // Apenas números
     };
 
-    // Passo 2: Cria o Aluno com o IdUsuario e captura o Idalunos gerado
+    // Passo 2: Cria o Aluno com o IdUsuario e captura o IdAluno gerado
     this.alunoService.adicionarAluno(alunoPayload).subscribe({
       next: (resAluno: any) => {
-        const novoIdAluno = resAluno.idalunos;
+        const novoIdAluno =
+          resAluno?.idalunos ?? resAluno?.idAlunos ?? resAluno?.IdAluno ?? resAluno?.idAluno;
 
         // Passo 3: Se for menor de idade, cadastra o Responsável
         if (this.ehMenorDeIdade() && this.nomeResponsavel) {
@@ -149,8 +166,8 @@ export class CadastroLogin {
             idAluno: novoIdAluno,
             nome: this.nomeResponsavel,
             email: this.emailResponsavel,
-            telefone: this.telefoneResponsavel,
-            cpf: this.CpfResponsavel
+            telefone: (this.telefoneResponsavel || '').replace(/\D/g, ''),
+            cpf: (this.CpfResponsavel || '').replace(/\D/g, ''),
           };
           this.responsavelService.adicionarResponsavel(responsavelPayload).subscribe();
         }
@@ -160,70 +177,83 @@ export class CadastroLogin {
           const contatoPayload: any = {
             idAluno: novoIdAluno,
             nome: this.nomeContatoEmergencia,
-            telefone: this.telefoneContatoEmergencia,
-            relacao: this.ParentescoEmergencia
+            telefone: (this.telefoneContatoEmergencia || '').replace(/\D/g, ''),
+            relacao: this.ParentescoEmergencia,
           };
           this.contatoEmergenciaService.adicionarContatoEmergencia(contatoPayload).subscribe();
         }
 
+        this.enviando = false;
         this.mensagemSucesso = 'Cadastro realizado com sucesso! Faça login para entrar.';
         this.modoCadastro = false;
       },
       error: (err) => {
+        this.enviando = false;
         console.error('Erro ao criar aluno:', err);
         this.mensagemErro = 'Usuário criado, mas houve erro ao salvar os dados do aluno.';
-      }
+      },
     });
   }
 
   private cadastrarFluxoPsicologo(idUsuarioCriado: number) {
     const psicologoPayload: any = {
       idUsuario: idUsuarioCriado,
+      idusuario: idUsuarioCriado,
       nome: this.nomePsicologo,
-      cpf: this.Cpf,
+      cpf: (this.Cpf || '').replace(/\D/g, ''), // Apenas os 11 dígitos
       crpNumero: this.CrpNumero,
-      crpEstado: this.CrpUf
+      crpEstado: this.CrpUf,
+      crpUf: this.CrpUf,
     };
 
     this.psicologoService.adicionarPsicologo(psicologoPayload).subscribe({
       next: () => {
+        this.enviando = false;
         this.mensagemSucesso = 'Psicólogo cadastrado com sucesso! Faça login para entrar.';
         this.modoCadastro = false;
       },
       error: (err) => {
-        console.error('Erro ao criar psicólogo:', err);
+        this.enviando = false;
+        console.error('Erro detalhado ao criar psicólogo:', err.error || err);
         this.mensagemErro = 'Usuário criado, mas houve erro ao salvar os dados do psicólogo.';
-      }
+      },
     });
   }
 
   // 2. FLUXO DE AUTENTICAÇÃO (LOGIN JWT + REDIRECIONAMENTO POR PERFIL)
   FazerLogin() {
+    if (this.enviando) return;
+
     this.mensagemErro = '';
+    this.enviando = true;
 
-    this.http.post<any>(this.apiUrlAuth, {
-      email: this.emailLogin,
-      senha: this.senhaLogin
-    }).subscribe({
-      next: (res) => {
-        localStorage.setItem('cct_token', res.token);
-        localStorage.setItem('cct_perfil', res.perfil);
-        localStorage.setItem('cct_idPerfil', res.idPerfil);
-        localStorage.setItem('cct_nome', res.nome);
+    this.http
+      .post<any>(this.apiUrlAuth, {
+        email: this.emailLogin,
+        senha: this.senhaLogin,
+      })
+      .subscribe({
+        next: (res) => {
+          this.enviando = false;
+          localStorage.setItem('cct_token', res.token);
+          localStorage.setItem('cct_perfil', res.perfil);
+          localStorage.setItem('cct_idPerfil', res.idPerfil);
+          localStorage.setItem('cct_nome', res.nome);
 
-        // Redireciona conforme o perfil retornado pela API
-        if (res.perfil === 'Psicologo') {
-          this.router.navigate(['/psicologa/homePsicologo']);
-        } else if (res.perfil === 'Aluno') {
-          this.router.navigate(['/aluno/home']);
-        } else {
-          this.mensagemErro = 'Perfil de usuário não reconhecido.';
-        }
-      },
-      error: (err) => {
-        console.error('Erro no login:', err);
-        this.mensagemErro = err.error?.mensagem || 'E-mail ou senha inválidos.';
-      }
-    });
+          // Redireciona conforme o perfil retornado pela API
+          if (res.perfil === 'Psicologo') {
+            this.router.navigate(['/psicologa/homePsicologo']);
+          } else if (res.perfil === 'Aluno') {
+            this.router.navigate(['/aluno/home']);
+          } else {
+            this.mensagemErro = 'Perfil de usuário não reconhecido.';
+          }
+        },
+        error: (err) => {
+          this.enviando = false;
+          console.error('Erro no login:', err);
+          this.mensagemErro = err.error?.mensagem || 'E-mail ou senha inválidos.';
+        },
+      });
   }
 }

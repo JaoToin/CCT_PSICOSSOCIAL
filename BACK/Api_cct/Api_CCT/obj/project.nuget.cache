@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0jar3f5ZEOpkjgdji3FdPLUbd7+TgAzI37PrIMkNQLOTM1P/8SGppp9qqKtycVNDIUGLMXjk7WDT6Sl1JXU8Ng==",
+  "dgSpecHash": "7pqNxIqWuQA=",
   "success": true,
-  "projectFilePath": "E:\\CCT\\Api_CCT\\Api_CCT\\Api_CCT.csproj",
+  "projectFilePath": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",
@@ -142,7 +142,11 @@
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\system.security.cryptography.pkcs\\6.0.4\\system.security.cryptography.pkcs.6.0.4.nupkg.sha512",
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\system.security.cryptography.protecteddata\\8.0.0\\system.security.cryptography.protecteddata.8.0.0.nupkg.sha512",
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\system.text.json\\8.0.6\\system.text.json.8.0.6.nupkg.sha512",
-    "C:\\Users\\noite.cetafaju\\.nuget\\packages\\system.threading.channels\\7.0.0\\system.threading.channels.7.0.0.nupkg.sha512"
+    "C:\\Users\\noite.cetafaju\\.nuget\\packages\\system.threading.channels\\7.0.0\\system.threading.channels.7.0.0.nupkg.sha512",
+    "C:\\Users\\noite.cetafaju\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.22\\microsoft.windowsdesktop.app.ref.8.0.22.nupkg.sha512",
+    "C:\\Users\\noite.cetafaju\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.22\\microsoft.netcore.app.ref.8.0.22.nupkg.sha512",
+    "C:\\Users\\noite.cetafaju\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.22\\microsoft.aspnetcore.app.ref.8.0.22.nupkg.sha512",
+    "C:\\Users\\noite.cetafaju\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.22\\microsoft.netcore.app.host.win-x64.8.0.22.nupkg.sha512"
   ],
   "logs": []
 }

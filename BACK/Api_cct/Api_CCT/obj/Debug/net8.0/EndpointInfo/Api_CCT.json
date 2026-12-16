@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Api_CCT",
-    "version": "1.0"
+    "title": "Api_CCT - Cuidar, Conviver e Transformar",
+    "version": "v1"
   },
   "paths": {
     "/api/Agenda/disponiveis": {
@@ -244,6 +244,37 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/AlunoDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDTO"
               }
             }
           }
@@ -1189,7 +1220,7 @@
           },
           "hora": {
             "type": "string",
-            "format": "time"
+            "nullable": true
           },
           "local": {
             "type": "string",
@@ -1373,6 +1404,20 @@
             "nullable": true
           },
           "prioridade": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequestDTO": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "senha": {
             "type": "string",
             "nullable": true
           }
@@ -1570,6 +1615,19 @@
         },
         "additionalProperties": false
       }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "description": "Insira o token JWT desta forma: Bearer {seu_token}",
+        "name": "Authorization",
+        "in": "header"
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
 }

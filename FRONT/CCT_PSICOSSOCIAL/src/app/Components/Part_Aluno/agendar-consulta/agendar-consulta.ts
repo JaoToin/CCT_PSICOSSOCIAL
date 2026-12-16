@@ -1,8 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-
 import { ConsultaModule } from '../../../models/consulta';
 import { AgendaModule } from '../../../models/agenda';
 import { AlunoModule } from '../../../models/aluno';
@@ -18,22 +17,24 @@ import { ConsultaService } from '../../../services/consulta';
   templateUrl: './agendar-consulta.html',
   styleUrl: './agendar-consulta.css',
 })
-export class AgendarConsulta implements OnInit {
-  enviado = false;
-  carregandoEnvio = false;
+export class AgendarConsulta {
+  // Dados do aluno via localStorage
+  idAluno = 0;
+  nomeAluno = '';
+
+  // Atributos do formulário
+  emocaoSelecionada = '';
+  nivelUrgencia = 1;
+  observacoes = '';
   aceiteLgpd = false;
+
+  // Controle de tela
+  enviado = false;
   mensagemErro = '';
 
-  // Dados auxiliares de exibição/contato no formulário
-  agendamento = {
-    nome: '',
-    matricula: '',
-    curso: '',
-    telefone: '',
-    area: 'Psicologia',
-  };
+  listaAgenda = signal<AgendaModule[]>([]);
+  agendaSelecionada: AgendaModule | null = null;
 
-  // Opções interativas para o Check-in Emocional (Passo 4)
   opcoesEmocoes = [
     { valor: 'Ansioso / Sobrecarregado', emoji: '😰', titulo: 'Ansioso(a)', sub: 'Coração acelerado ou pressão' },
     { valor: 'Triste / Desmotivado', emoji: '😔', titulo: 'Triste / Cansado(a)', sub: 'Sem energia ou desanimado(a)' },
@@ -42,121 +43,120 @@ export class AgendarConsulta implements OnInit {
     { valor: 'Tranquilo / Orientação Geral', emoji: '🌱', titulo: 'Quero conversar', sub: 'Orientação ou prevenção' },
   ];
 
-  // Opções acolhedoras para o Nível de Urgência (Passo 4)
   opcoesUrgencia = [
     { nivel: 1, emoji: '🌿', titulo: 'No meu tempo', desc: 'Conversa de rotina e acolhimento' },
     { nivel: 2, emoji: '🌤️', titulo: 'Ainda esta semana', desc: 'Preciso de apoio em breve' },
     { nivel: 3, emoji: '🤍', titulo: 'Prioritário', desc: 'Estou passando por um momento difícil' },
   ];
 
-  ListaAgenda = signal<AgendaModule[]>([]);
-  consulta: ConsultaModule = new ConsultaModule();
-  agendaSelecionada: AgendaModule | null = null;
-
   constructor(
-    private servico: ConsultaService,
-    private servicoAgenda: AgendaService
+    private consultaService: ConsultaService,
+    private agendaService: AgendaService
   ) {}
 
-  ngOnInit(): void {
-    // Inicializa os sub-objetos exigidos pelo ConsultaModule
-    const alunoLogado = new AlunoModule();
-    alunoLogado.IdAluno = Number(localStorage.getItem('cct_idPerfil')) || 0;
-    alunoLogado.Nome = localStorage.getItem('cct_nome') || '';
+  ngOnInit() {
+    this.idAluno = Number(localStorage.getItem('cct_idPerfil')) || 0;
+    this.nomeAluno = localStorage.getItem('cct_nome') || '';
 
-    this.consulta.IdAluno = alunoLogado;
-    this.consulta.NivelUrgencia = 1; // Valor padrão para não começar vazio
-    this.consulta.Status = 'Agendada';
-
-    this.agendamento.nome = alunoLogado.Nome;
+    if (this.idAluno <= 0) {
+      this.mensagemErro = 'Faça login novamente para agendar uma consulta.';
+      return;
+    }
 
     this.carregarAgendasDisponiveis();
   }
 
-  carregarAgendasDisponiveis(): void {
-    this.servicoAgenda.listarAgendas().subscribe({
+  carregarAgendasDisponiveis() {
+    this.agendaService.listarAgendas().subscribe({
       next: (dados: any[]) => {
-        // Normaliza camelCase da API .NET para o formato do AgendaModule
-        const normalizadas: AgendaModule[] = dados
+        const disponiveis = dados
           .map((item) => {
             const ag = new AgendaModule();
             ag.IdAgenda = item.idAgenda ?? item.IdAgenda ?? 0;
             ag.IdPsicologo = item.idPsicologo ?? item.IdPsicologo ?? 0;
-            ag.Dia = item.dia ?? item.Dia ?? '';
+            ag.Dia = String(item.dia ?? item.Dia ?? '');
             ag.Hora = item.hora ?? item.Hora ?? '';
-            ag.LocalUnidade = item.localUnidade ?? item.LocalUnidade ?? 'SENAI • Sala Psicossocial 01';
-            ag.StatusAgenda = item.statusAgenda ?? item.StatusAgenda ?? '';
+            ag.LocalUnidade = item.local ?? item.localUnidade ?? item.LocalUnidade ?? 'SENAI • Sala Psicossocial 01';
+            ag.StatusAgenda = item.status ?? item.statusAgenda ?? item.StatusAgenda ?? '';
             return ag;
           })
-          .filter((a) => a.StatusAgenda === 'Disponível')
-          .sort((a, b) => `${a.Dia} ${a.Hora}`.localeCompare(`${b.Dia} ${b.Hora}`));
+          .filter((a) => a.StatusAgenda.toUpperCase().startsWith('DISPON'));
 
-        this.ListaAgenda.set(normalizadas);
+        this.listaAgenda.set(disponiveis);
       },
-      error: (msgErro) => {
-        console.error('Erro ao Listar Agenda:', msgErro);
-        this.mensagemErro = 'Não foi possível carregar os horários disponíveis no momento.';
+      error: (err) => {
+        console.log('Erro ao listar agenda:', err);
+        this.mensagemErro = 'Não foi possível carregar os horários disponíveis.';
       },
     });
   }
 
-  selecionarAgenda(agenda: AgendaModule): void {
+  selecionarAgenda(agenda: AgendaModule) {
     this.mensagemErro = '';
     this.agendaSelecionada = agenda;
-
-    // Preenche exatamente conforme o seu ConsultaModule
-    this.consulta.IdAgenda = agenda;
-    this.consulta.IdPsicologo = agenda.IdPsicologo;
-    this.consulta.DataHora = new Date(`${agenda.Dia}T${agenda.Hora}:00`);
   }
 
-  confirmarAgendamento(): void {
+  confirmarAgendamento() {
     this.mensagemErro = '';
 
     if (!this.agendaSelecionada) {
-      this.mensagemErro = 'Por favor, selecione um dia e horário disponível no Passo 3.';
+      this.mensagemErro = 'Selecione um horário disponível.';
       return;
     }
 
     if (!this.aceiteLgpd) {
-      this.mensagemErro = 'Você precisa concordar com o termo de sigilo e LGPD para agendar.';
+      this.mensagemErro = 'Concorde com o termo da LGPD para agendar.';
       return;
     }
 
-    this.carregandoEnvio = true;
-    this.consulta.Status = 'Agendada';
+    const aluno = new AlunoModule();
+    aluno.IdAluno = this.idAluno;
+    aluno.Nome = this.nomeAluno;
 
-    // 1. Grava a consulta no backend
-    this.servico.adicionarConsulta(this.consulta).subscribe({
+    const consulta = new ConsultaModule();
+    consulta.IdAluno = aluno;
+    consulta.IdAgenda = this.agendaSelecionada;
+    consulta.IdPsicologo = this.agendaSelecionada.IdPsicologo;
+    consulta.NivelUrgencia = this.nivelUrgencia;
+    consulta.Status = 'AGENDADA';
+    consulta.DataHora = new Date();
+    consulta.CheckinEmocional = this.emocaoSelecionada;
+    consulta.AutoDescricao = this.observacoes;
+
+    this.consultaService.adicionarConsulta(consulta).subscribe({
       next: () => {
-        // 2. Atualiza a Agenda selecionada para 'Ocupado'
-        const agendaAtualizada = new AgendaModule();
-        Object.assign(agendaAtualizada, this.agendaSelecionada);
-        agendaAtualizada.StatusAgenda = 'Ocupado';
+        const agendaOcupada: any = {
+          idAgenda: this.agendaSelecionada!.IdAgenda,
+          idPsicologo: this.agendaSelecionada!.IdPsicologo,
+          dia: Number(this.agendaSelecionada!.Dia),
+          hora: this.agendaSelecionada!.Hora,
+          local: this.agendaSelecionada!.LocalUnidade,
+          status: 'OCUPADO',
+        };
 
-        this.servicoAgenda.alterarAgenda(agendaAtualizada)
-        .subscribe({  next: () => {
-            this.carregandoEnvio = false;
+        this.agendaService.alterarAgenda(agendaOcupada).subscribe({
+          next: () => {
             this.enviado = true;
+            this.limpar();
             this.carregarAgendasDisponiveis();
           },
-          error: (err) => {
-            console.error('Consulta criada, mas erro ao atualizar agenda:', err);
-            this.carregandoEnvio = false;
+          error: () => {
             this.enviado = true;
           },
         });
       },
       error: (err) => {
-        console.error('Erro ao agendar consulta:', err);
-        this.carregandoEnvio = false;
-        this.mensagemErro = err.error?.mensagem || 'Erro ao confirmar o agendamento. Tente novamente.';
+        console.log('Erro ao confirmar agendamento:', err);
+        this.mensagemErro = 'Não foi possível confirmar o agendamento.';
       },
     });
   }
 
-  obterTituloUrgencia(nivel: number): string {
-    const item = this.opcoesUrgencia.find((u) => u.nivel === nivel);
-    return item ? `${item.emoji} ${item.titulo}` : '🌿 No meu tempo';
+  limpar() {
+    this.agendaSelecionada = null;
+    this.emocaoSelecionada = '';
+    this.nivelUrgencia = 1;
+    this.observacoes = '';
+    this.aceiteLgpd = false;
   }
 }

@@ -1,24 +1,31 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 
-export const perfilGuard: CanActivateFn = (route) => {
-  const router = inject(Router);
-  const token = localStorage.getItem('cct_token');
-  const perfilUsuario = localStorage.getItem('cct_perfil');
+export const perfilGuard = (perfilEsperado: 'Aluno' | 'Psicologo'): CanActivateFn => {
+  return () => {
+    const router = inject(Router);
+    const token = localStorage.getItem('cct_token');
+    const perfilAtual = localStorage.getItem('cct_perfil');
+    const idPerfil = Number(localStorage.getItem('cct_idPerfil')) || 0;
 
-  // 1. Se não estiver logado, volta para a tela de login
-  if (!token) {
-    router.navigate(['/']);
+    // Se não estiver logado, manda para /CadastroLogin
+    if (!token || idPerfil <= 0) {
+      router.navigate(['/CadastroLogin']);
+      return false;
+    }
+
+    // Se estiver logado com o perfil certo, libera o acesso
+    if (perfilAtual === perfilEsperado) {
+      return true;
+    }
+
+    // Se tentar entrar na rota do outro perfil, redireciona para a home certa
+    if (perfilAtual === 'Psicologo') {
+      router.navigate(['/psicologa/homePsicologo']);
+    } else {
+      router.navigate(['/home']);
+    }
+
     return false;
-  }
-
-  // 2. Verifica se a rota exige um perfil específico (ex: 'Psicologo')
-  const perfilExigido = route.data?.['perfil'];
-  if (perfilExigido && perfilUsuario !== perfilExigido) {
-    // Se um Aluno tentar entrar na rota de Psicólogo, manda de volta para a área dele
-    router.navigate([perfilUsuario === 'Psicologo' ? '/painel-psicologo' : '/painel-aluno']);
-    return false;
-  }
-
-  return true;
+  };
 };

@@ -1,10 +1,8 @@
-import { DatePipe, isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { forkJoin, map } from 'rxjs';
+import { Component, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { AlunoModule } from '../../../models/aluno';
 import { ConsultaModule } from '../../../models/consulta';
-import { EncaminhamentosModule } from '../../../models/encaminhamento';
 import { AlunoService } from '../../../services/aluno';
 import { ConsultaService } from '../../../services/consulta';
 import { EncaminhamentoService } from '../../../services/encaminhamento';
@@ -18,59 +16,135 @@ interface ConsultaDashboard {
 
 @Component({
   selector: 'app-home-psicologo',
+  standalone: true,
   imports: [DatePipe, RouterLink, MenuPsicologo, Rodape],
   templateUrl: './home-psicologo.html',
   styleUrl: './home-psicologo.css',
 })
-export class HomePsicologo implements OnInit {
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly alunoService = inject(AlunoService);
-  private readonly consultaService = inject(ConsultaService);
-  private readonly encaminhamentoService = inject(EncaminhamentoService);
+export class HomePsicologo {
+  idPsicologo = 0;
+  nomePsicologo = 'Psicólogo(a)';
 
-  readonly nomePsicologo = signal('Psicólogo(a)');
-  readonly consultas = signal<ConsultaDashboard[]>([]);
-  readonly consultasDoDia = signal<ConsultaDashboard[]>([]);
-  readonly carregando = signal(false);
-  readonly mensagemErro = signal('');
+  consultas = signal<ConsultaDashboard[]>([]);
+  consultasDoDia = signal<ConsultaDashboard[]>([]);
 
-  readonly totalHoje = computed(() => this.consultasDoDia().length);
-  readonly pendentesConfirmacao = computed(
-    () => this.consultasDoDia().filter(({ consulta }) => this.isAgendada(consulta.Status)).length,
-  );
-  readonly concluidasSemana = computed(() => {
-    const limite = Date.now() - 7 * 24 * 60 * 60 * 1000;
-    return this.consultas().filter(
-      ({ consulta }) =>
-        this.isRealizada(consulta.Status) && consulta.DataHora.getTime() >= limite,
-    ).length;
-  });
-  readonly encaminhamentosAtivos = signal(0);
+  totalHoje = 0;
+  pendentesConfirmacao = 0;
+  concluidasSemana = 0;
+  encaminhamentosAtivos = 0;
 
-  ngOnInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
+  carregando = false;
+  mensagemErro = '';
 
-    this.nomePsicologo.set(localStorage.getItem('cct_nome') || 'Psicólogo(a)');
-    const idPsicologo = Number(localStorage.getItem('cct_idPerfil'));
-    if (!Number.isSafeInteger(idPsicologo) || idPsicologo <= 0) {
-      this.mensagemErro.set('Entre novamente como psicólogo(a) para ver seu painel.');
+  constructor(
+    private alunoService: AlunoService,
+    private consultaService: ConsultaService,
+    private encaminhamentoService: EncaminhamentoService,
+    private router: Router
+  ) {}
+
+  ngOnInit() {
+    const perfil = localStorage.getItem('cct_perfil');
+    this.idPsicologo = Number(localStorage.getItem('cct_idPerfil')) || 0;
+    this.nomePsicologo = localStorage.getItem('cct_nome') || 'Psicólogo(a)';
+
+    if (this.idPsicologo <= 0 || perfil !== 'Psicologo') {
+      this.router.navigate(['/CadastroLogin']);
       return;
     }
 
-    this.carregarPainel(idPsicologo);
+    this.carregarPainel();
+  }
+
+  carregarPainel() {
+    this.carregando = true;
+    this.mensagemErro = '';
+    this.consultas.set([]);
+    this.consultasDoDia.set([]);
+    this.encaminhamentosAtivos = 0;
+
+    this.alunoService.listarAlunos().subscribe({
+      next: (alunos) => {
+        if (alunos.length === 0) {
+          this.carregando = false;
+          return;
+        }
+
+        let pendentes = alunos.length;
+
+        for (const aluno of alunos) {
+          // Busca consultas do aluno
+          this.consultaService.listarConsultas(aluno.IdAluno).subscribe({
+            next: (listaConsultas) => {
+              const minhas = listaConsultas
+                .filter((c) => c.IdPsicologo === this.idPsicologo)
+                .map((consulta) => ({ consulta, aluno }));
+
+              if (minhas.length > 0) {
+                this.consultas.update((atual) =>
+                  [...atual, ...minhas].sort(
+                    (a, b) => a.consulta.DataHora.getTime() - b.consulta.DataHora.getTime()
+                  )
+                );
+                this.atualizarMetricas();
+              }
+
+              pendentes--;
+              if (pendentes <= 0) this.carregando = false;
+            },
+            error: () => {
+              pendentes--;
+              if (pendentes <= 0) this.carregando = false;
+            },
+          });
+
+          // Busca encaminhamentos do aluno
+          this.encaminhamentoService.listarEncaminhamentos(aluno.IdAluno).subscribe({
+            next: (listaEnc) => {
+              this.encaminhamentosAtivos += listaEnc.length;
+            },
+          });
+        }
+      },
+      error: (err) => {
+        console.log('Erro ao carregar painel:', err);
+        this.mensagemErro = 'Não foi possível carregar o painel agora. Tente novamente.';
+        this.carregando = false;
+      },
+    });
+  }
+
+  atualizarMetricas() {
+    const todas = this.consultas();
+    const hojeLista = todas.filter((item) => this.isHoje(item.consulta.DataHora));
+    this.consultasDoDia.set(hojeLista);
+
+    this.totalHoje = hojeLista.length;
+    this.pendentesConfirmacao = hojeLista.filter((item) =>
+      item.consulta.Status.toUpperCase().startsWith('AGEND')
+    ).length;
+
+    const limiteSemana = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    this.concluidasSemana = todas.filter(
+      (item) =>
+        item.consulta.Status.toUpperCase().startsWith('REALIZ') &&
+        item.consulta.DataHora.getTime() >= limiteSemana
+    ).length;
   }
 
   classeStatus(status: string): string {
-    if (this.isRealizada(status)) return 'status-pill realizada';
-    if (this.isCancelada(status)) return 'status-pill cancelada';
-    if (this.isAgendada(status)) return 'status-pill pendente';
+    const st = (status || '').toUpperCase();
+    if (st.startsWith('REALIZ')) return 'status-pill realizada';
+    if (st.startsWith('CANCEL')) return 'status-pill cancelada';
+    if (st.startsWith('AGEND')) return 'status-pill pendente';
     return 'status-pill';
   }
 
   rotuloStatus(status: string): string {
-    if (this.isRealizada(status)) return 'Realizada';
-    if (this.isCancelada(status)) return 'Cancelada';
-    if (this.isAgendada(status)) return 'Agendada';
+    const st = (status || '').toUpperCase();
+    if (st.startsWith('REALIZ')) return 'Realizada';
+    if (st.startsWith('CANCEL')) return 'Cancelada';
+    if (st.startsWith('AGEND')) return 'Agendada';
     return status || 'Sem status';
   }
 
@@ -78,80 +152,13 @@ export class HomePsicologo implements OnInit {
     return aluno.NomeSocial?.trim() || aluno.Nome || 'Aluno';
   }
 
-  private carregarPainel(idPsicologo: number): void {
-    this.carregando.set(true);
-    this.mensagemErro.set('');
-
-    this.alunoService.listarAlunos().subscribe({
-      next: (alunos) => {
-        if (alunos.length === 0) {
-          this.carregando.set(false);
-          return;
-        }
-
-        forkJoin({
-          consultas: forkJoin(
-            alunos.map((aluno) =>
-              this.consultaService.listarConsultas(aluno.IdAluno).pipe(
-                map((consultas) =>
-                  consultas
-                    .filter((consulta) => consulta.IdPsicologo === idPsicologo)
-                    .map((consulta) => ({ consulta, aluno })),
-                ),
-              ),
-            ),
-          ),
-          encaminhamentos: forkJoin(
-            alunos.map((aluno) =>
-              this.encaminhamentoService.listarEncaminhamentos(aluno.IdAluno),
-            ),
-          ),
-        }).subscribe({
-          next: ({ consultas, encaminhamentos }) => {
-            const agenda = consultas.flat().sort(
-              (a, b) => a.consulta.DataHora.getTime() - b.consulta.DataHora.getTime(),
-            );
-            this.consultas.set(agenda);
-            this.consultasDoDia.set(agenda.filter(({ consulta }) => this.isHoje(consulta.DataHora)));
-            this.encaminhamentosAtivos.set(encaminhamentos.flat().length);
-            this.carregando.set(false);
-          },
-          error: (error: unknown) => this.falhaAoCarregar(error),
-        });
-      },
-      error: (error: unknown) => this.falhaAoCarregar(error),
-    });
-  }
-
-  private falhaAoCarregar(error: unknown): void {
-    console.error('Erro ao carregar painel da psicóloga:', error);
-    this.mensagemErro.set('Não foi possível carregar o painel agora. Tente novamente.');
-    this.carregando.set(false);
-  }
-
   private isHoje(data: Date): boolean {
-    if (Number.isNaN(data.getTime())) return false;
+    if (!data || Number.isNaN(data.getTime())) return false;
     const hoje = new Date();
     return (
       data.getFullYear() === hoje.getFullYear() &&
       data.getMonth() === hoje.getMonth() &&
       data.getDate() === hoje.getDate()
     );
-  }
-
-  private isAgendada(status: string): boolean {
-    return this.normalizarStatus(status).startsWith('AGEND');
-  }
-
-  private isRealizada(status: string): boolean {
-    return this.normalizarStatus(status).startsWith('REALIZ');
-  }
-
-  private isCancelada(status: string): boolean {
-    return this.normalizarStatus(status).startsWith('CANCEL');
-  }
-
-  private normalizarStatus(status: string): string {
-    return status.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toUpperCase();
   }
 }

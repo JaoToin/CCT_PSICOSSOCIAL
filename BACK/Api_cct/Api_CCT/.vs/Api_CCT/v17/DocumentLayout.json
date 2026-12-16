@@ -1,5 +1,6 @@
 {
   "Version": 1,
+<<<<<<< HEAD
   "WorkspaceRootPath": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\",
   "Documents": [
     {
@@ -9,6 +10,13 @@
     {
       "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\models\\agendum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:models\\agendum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+=======
+  "WorkspaceRootPath": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210-002\\cct_psicossocial\\back\\api_cct\\api_cct\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +26,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
+<<<<<<< HEAD
           "SelectedChildIndex": 2,
+=======
+          "SelectedChildIndex": 1,
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,6 +38,7 @@
             },
             {
               "$type": "Document",
+<<<<<<< HEAD
               "DocumentIndex": 1,
               "Title": "Agendum.cs",
               "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\Agendum.cs",
@@ -48,6 +61,17 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-14T22:28:40.823Z",
+=======
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAACEAAAAAAAAAAAAmwF0AAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T23:45:37.315Z",
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
               "EditorCaption": ""
             }
           ]

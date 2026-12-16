@@ -1,14 +1,12 @@
 <app-menu-psicologo></app-menu-psicologo>
 
-<!-- HERO DA PÁGINA -->
 <section class="disp-hero" id="disponibilidade">
   <div class="container hero-flex">
     <div>
       <span class="badge-sigilo">📅 Gestão de Horários • Agenda Psicossocial</span>
       <h1>Configurar <span>Disponibilidade</span></h1>
       <p>
-        Selecione os dias da semana e marque os blocos de atendimento com um clique
-        para liberar horários automaticamente aos estudantes.
+        Selecione o dia da semana e o horário de atendimento para liberar vagas aos estudantes.
       </p>
     </div>
 
@@ -18,159 +16,88 @@
   </div>
 </section>
 
-<!-- CONTEÚDO PRINCIPAL -->
 <section class="disp-conteudo">
   <div class="container disp-grid">
 
-    <!-- COLUNA ESQUERDA: GRADE SEMANAL INTERATIVA -->
+    <!-- COLUNA ESQUERDA: HORÁRIOS CADASTRADOS -->
     <div class="bloco-card" id="horarios-cadastrados">
       <div class="topo-card">
         <div>
-          <h2>Grade Semanal Ativa</h2>
+          <h2>Horários Cadastrados</h2>
           <p class="sub-card">Horários disponíveis para agendamento na sua agenda.</p>
         </div>
       </div>
       <div class="linha-decorativa"></div>
 
-      @if (carregando()) {
-        <p class="slot-vazio" role="status">Carregando horários...</p>
-      }
-      @if (mensagem() && !sucesso()) {
-        <p class="msg-form erro" role="alert">{{ mensagem() }}</p>
+      @if (mensagemErro) {
+        <p class="msg-form erro" role="alert">{{ mensagemErro }}</p>
       }
 
       <div class="dias-lista">
-        @for (d of dias(); track d.dia) {
+        @for (item of listaAgendas(); track item.IdAgenda) {
           <article class="dia-item">
             <div class="dia-cabecalho">
               <div>
-                <h3>{{ d.nome }}</h3>
-                <span>{{ d.local || 'Nenhum horário configurado para este dia' }}</span>
+                <h3>{{ nomeDia(item.Dia) }} — {{ item.Hora }}</h3>
+                <span>{{ item.LocalUnidade }}</span>
               </div>
-              @if (d.slots.length) {
-                <span class="badge-ativo">{{ d.slots.length }} horário(s)</span>
-              }
-            </div>
-
-            <div class="slots-grid">
-              @for (s of d.slots; track s.id) {
-                <span class="slot-chip livre">
-                  <span>{{ s.inicio }} - {{ s.fim }}</span>
-                </span>
-              } @empty {
-                <span class="slot-vazio">Sem horários cadastrados</span>
-              }
+              <span class="badge-ativo">{{ item.StatusAgenda }}</span>
+              <button type="button" class="link-atalho" (click)="excluirHorario(item)">
+                Excluir
+              </button>
             </div>
           </article>
+        } @empty {
+          <p class="slot-vazio">Nenhum horário cadastrado na agenda ainda.</p>
         }
       </div>
     </div>
 
-    <!-- COLUNA DIREITA: SELETOR RÁPIDO EM LOTE -->
+    <!-- COLUNA DIREITA: CADASTRAR NOVO HORÁRIO -->
     <aside class="coluna-lateral" id="novo-bloco">
       <div class="bloco-card">
-        <h2>Seleção Rápida de Horários</h2>
+        <h2>Novo Horário</h2>
         <div class="linha-decorativa"></div>
 
-        <form class="form-disp" (ngSubmit)="aplicarEmLote()">
-
-          <!-- 1. SELETOR DE DIAS DA SEMANA -->
+        <form class="form-disp" (ngSubmit)="salvarHorario()">
           <div class="campo">
-            <div class="label-flex">
-              <label>1. Escolha os Dias *</label>
-              <button type="button" class="link-atalho" (click)="toggleTodosDias()">
-                {{ diasSelecionados().length === 5 ? 'Limpar dias' : 'Seg a Sex' }}
-              </button>
-            </div>
-
-            <div class="dias-pills">
-              @for (dia of opcoesDias; track dia.valor) {
-                <button
-                  type="button"
-                  class="pill-dia"
-                  [class.selecionado]="diasSelecionados().includes(dia.valor)"
-                  (click)="toggleDia(dia.valor)"
-                >
-                  {{ dia.sigla }}
-                </button>
-              }
-            </div>
+            <label for="dia">1. Dia da Semana *</label>
+            <select id="dia" name="dia" [(ngModel)]="dia" required>
+              <option [value]="2">Segunda-feira</option>
+              <option [value]="3">Terça-feira</option>
+              <option [value]="4">Quarta-feira</option>
+              <option [value]="5">Quinta-feira</option>
+              <option [value]="6">Sexta-feira</option>
+            </select>
           </div>
 
-          <!-- 2. SELETOR DE HORÁRIOS - MANHÃ -->
           <div class="campo">
-            <div class="label-flex">
-              <label>2. Turno da Manhã</label>
-              <button type="button" class="link-atalho" (click)="toggleTurno(slotsManha)">
-                Marcar / Desmarcar Manhã
-              </button>
-            </div>
-
-            <div class="horas-pills">
-              @for (slot of slotsManha; track slot.inicio) {
-                <button
-                  type="button"
-                  class="pill-hora"
-                  [class.selecionado]="horariosSelecionados().includes(slot.inicio)"
-                  (click)="toggleHorario(slot.inicio)"
-                >
-                  {{ slot.inicio }}
-                </button>
-              }
-            </div>
+            <label for="hora">2. Horário *</label>
+            <input type="time" id="hora" name="hora" [(ngModel)]="hora" required>
           </div>
 
-          <!-- 3. SELETOR DE HORÁRIOS - TARDE -->
           <div class="campo">
-            <div class="label-flex">
-              <label>3. Turno da Tarde</label>
-              <button type="button" class="link-atalho" (click)="toggleTurno(slotsTarde)">
-                Marcar / Desmarcar Tarde
-              </button>
-            </div>
-
-            <div class="horas-pills">
-              @for (slot of slotsTarde; track slot.inicio) {
-                <button
-                  type="button"
-                  class="pill-hora"
-                  [class.selecionado]="horariosSelecionados().includes(slot.inicio)"
-                  (click)="toggleHorario(slot.inicio)"
-                >
-                  {{ slot.inicio }}
-                </button>
-              }
-            </div>
-          </div>
-
-          <!-- 4. LOCAL E STATUS -->
-          <div class="campo">
-            <label for="unidade">4. Local / Sala *</label>
+            <label for="unidade">3. Local / Sala *</label>
             <input
               type="text"
               id="unidade"
-              name="local"
-              [ngModel]="local()"
-              (ngModelChange)="local.set($event)"
+              name="localUnidade"
+              [(ngModel)]="localUnidade"
               placeholder="Ex: SENAI • Sala Psicossocial 01"
               required
             >
           </div>
 
-          @if (mensagem() && sucesso()) {
-            <p class="msg-form" [class.ok]="sucesso()" [class.erro]="!sucesso()">
-              {{ mensagem() }}
-            </p>
+          @if (mensagemSucesso) {
+            <p class="msg-form ok">{{ mensagemSucesso }}</p>
           }
 
-          <button type="submit" class="btn-principal btn-full" [disabled]="salvando()">
-            {{ salvando() ? 'Salvando horários...' : '✓ Adicionar horários à agenda' }}
+          <button type="submit" class="btn-principal btn-full">
+            ✓ Adicionar horário à agenda
           </button>
-
         </form>
       </div>
 
-      <!-- CARD DE RESUMO -->
       <div class="aviso-card">
         <span class="aviso-icone">♡</span>
         <h4>Duração Padrão</h4>

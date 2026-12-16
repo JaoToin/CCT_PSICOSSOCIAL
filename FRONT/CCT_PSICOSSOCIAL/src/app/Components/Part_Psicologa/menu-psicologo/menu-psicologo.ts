@@ -1,36 +1,37 @@
-import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
-import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
+  standalone: true,
   imports: [NgOptimizedImage, RouterLink, RouterLinkActive],
   selector: 'app-menu-psicologo',
   styleUrl: './menu-psicologo.css',
   templateUrl: './menu-psicologo.html',
 })
-export class MenuPsicologo implements OnInit {
-  private readonly router = inject(Router);
-  private readonly platformId = inject(PLATFORM_ID);
-  readonly menuAberto = signal(false);
-  readonly nomePsicologo = signal('Psicólogo(a)');
+export class MenuPsicologo {
+  menuAberto = false;
+  nomePsicologo = 'Psicólogo(a)';
 
-  toggleMenu(): void {
-    this.menuAberto.update((aberto) => !aberto);
+  constructor(private router: Router) {}
+
+  ngOnInit() {
+    this.nomePsicologo = localStorage.getItem('cct_nome') || 'Psicólogo(a)';
   }
 
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.nomePsicologo.set(localStorage.getItem('cct_nome') || 'Psicólogo(a)');
-    }
+  toggleMenu() {
+    this.menuAberto = !this.menuAberto;
   }
 
-  sair(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.removeItem('cct_token');
-      localStorage.removeItem('cct_perfil');
-      localStorage.removeItem('cct_idPerfil');
-      localStorage.removeItem('cct_nome');
-    }
-    this.router.navigate(['/']);
+  fecharMenu() {
+    this.menuAberto = false;
+  }
+
+  sair() {
+    localStorage.removeItem('cct_token');
+    localStorage.removeItem('cct_perfil');
+    localStorage.removeItem('cct_idPerfil');
+    localStorage.removeItem('cct_nome');
+    this.router.navigate(['/CadastroLogin']);
   }
 }

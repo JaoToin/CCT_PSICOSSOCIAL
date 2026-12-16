@@ -1,8 +1,14 @@
 {
   "version": 2,
+<<<<<<< HEAD
   "dgSpecHash": "7pqNxIqWuQA=",
   "success": true,
   "projectFilePath": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
+=======
+  "dgSpecHash": "N6XQNzjYHOiGb3Zd3PoRDw6+IfWyIwhg5xvXRIPCqiqayy1GcM7y41+qF6TF8f9guGXdxttSOcS4j4YnrfOB2Q==",
+  "success": true,
+  "projectFilePath": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
   "expectedPackageFiles": [
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\noite.cetafaju\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",

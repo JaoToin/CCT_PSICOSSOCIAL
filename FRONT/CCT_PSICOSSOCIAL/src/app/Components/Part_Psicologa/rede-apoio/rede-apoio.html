@@ -1,254 +1,233 @@
 <app-menu-psicologo></app-menu-psicologo>
-  <!-- =========================================
-       HERO DA REDE DE APOIO
-  ========================================= -->
-  <section class="rede-hero">
-    <div class="container hero-flex">
+
+<section class="rede-hero">
+  <div class="container hero-flex">
+    <div>
+      <span class="badge-sigilo">🤝 Articulação Intersetorial • RAPS / SUS &amp; SUAS</span>
+      <h1>Rede de Apoio &amp; <span>Parceiros</span></h1>
+      <p>
+        Consulte os serviços especializados de saúde mental, assistência social
+        e canais de emergência 24h, além de cadastrar novas instituições parceiras no catálogo da unidade.
+      </p>
+    </div>
+
+    <div class="hero-acoes">
+      <a routerLink="/psicologa/rede-apoio" fragment="cadastrar-rede" class="btn-principal">
+        + Cadastrar Rede de Apoio
+      </a>
+      <a routerLink="/psicologa/rede-apoio" fragment="servicos-rede" class="btn-secundario">
+        📍 Serviços Parceiros
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="emergencia-secao">
+  <div class="container emergencia-grid">
+    <article class="emergencia-card cvv">
+      <div class="em-icone">☎</div>
       <div>
-        <span class="badge-sigilo">🤝 Articulação Intersetorial • RAPS / SUS &amp; SUAS</span>
-        <h1>Rede de Apoio &amp; <span>Parceiros</span></h1>
-        <p>
-          Consulte os serviços especializados de saúde mental, assistência social
-          e canais de emergência 24h, além de cadastrar novas instituições parceiras no catálogo da unidade.
-        </p>
+        <strong>CVV — Ligue 188</strong>
+        <span>Apoio emocional e prevenção do suicídio • Gratuito e 24h (telefone e chat).</span>
       </div>
+    </article>
 
-      <div class="hero-acoes">
-        <a routerLink="/psicologa/rede-apoio" fragment="cadastrar-rede" class="btn-principal">
-          + Cadastrar Rede de Apoio
-        </a>
-        <a routerLink="/psicologa/rede-apoio" fragment="servicos-rede" class="btn-secundario">
-          📍 Serviços Parceiros
-        </a>
+    <article class="emergencia-card samu">
+      <div class="em-icone">✚</div>
+      <div>
+        <strong>SAMU 192 / UPA 24h</strong>
+        <span>Atendimento médico de urgência e emergência em crises agudas.</span>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- =========================================
-       CANAIS DE EMERGÊNCIA 24H
-  ========================================= -->
-  <section class="emergencia-secao">
-    <div class="container emergencia-grid">
-      <article class="emergencia-card cvv">
-        <div class="em-icone">☎</div>
-        <div>
-          <strong>CVV — Ligue 188</strong>
-          <span>Apoio emocional e prevenção do suicídio • Gratuito e 24h (telefone e chat).</span>
-        </div>
-      </article>
+    <article class="emergencia-card disque">
+      <div class="em-icone">🛡️</div>
+      <div>
+        <strong>Disque 100 / Conselho Tutelar</strong>
+        <span>Proteção integral de crianças e adolescentes (ECA) em vulnerabilidade.</span>
+      </div>
+    </article>
+  </div>
+</section>
 
-      <article class="emergencia-card samu">
-        <div class="em-icone">✚</div>
-        <div>
-          <strong>SAMU 192 / UPA 24h</strong>
-          <span>Atendimento médico de urgência e emergência em crises agudas.</span>
-        </div>
-      </article>
-
-      <article class="emergencia-card disque">
-        <div class="em-icone">🛡️</div>
-        <div>
-          <strong>Disque 100 / Conselho Tutelar</strong>
-          <span>Proteção integral de crianças e adolescentes (ECA) em vulnerabilidade.</span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- =========================================
-       CONTEÚDO PRINCIPAL (CATÁLOGO + CADASTRO)
-  ========================================= -->
-  <section class="rede-conteudo" id="servicos-rede">
-    <div class="container rede-grid">
-      <!-- COLUNA ESQUERDA: LISTA VINDA DA API -->
-      <div class="coluna-principal">
-        <div class="bloco-card">
-          <div class="bloco-topo">
-            <div>
-              <h2>Serviços da Rede Pública &amp; Comunitária</h2>
-              <div class="linha-decorativa"></div>
-            </div>
-            <span class="contador-rede">{{ totalRedes() }} serviços cadastrados</span>
+<section class="rede-conteudo" id="servicos-rede">
+  <div class="container rede-grid">
+    <!-- COLUNA ESQUERDA: LISTA VINDA DA API -->
+    <div class="coluna-principal">
+      <div class="bloco-card">
+        <div class="bloco-topo">
+          <div>
+            <h2>Serviços da Rede Pública &amp; Comunitária</h2>
+            <div class="linha-decorativa"></div>
           </div>
+          <span class="contador-rede">{{ listaRedes().length }} serviços cadastrados</span>
+        </div>
 
-          @if (carregando()) {
-          <div class="estado-vazio" role="status">
-            Carregando serviços da Rede de Apoio...
-          </div>
-          }
+        @if (mensagemErro) {
+          <div class="alerta-erro" role="alert">{{ mensagemErro }}</div>
+        }
 
-          @if (mensagemErro()) {
-            <div class="alerta-erro" role="alert">{{ mensagemErro() }}</div>
-          }
-
-          @if (!carregando() && listaRedes().length === 0 && !mensagemErro()) {
+        @if (listaRedes().length === 0 && !mensagemErro) {
           <div class="estado-vazio">
             Nenhuma instituição cadastrada ainda. Use o formulário ao lado para adicionar.
           </div>
-          }
+        }
 
-          @if (!carregando() && listaRedes().length > 0) {
+        @if (listaRedes().length > 0) {
           <div class="servicos-lista">
             @for (rede of listaRedes(); track rede.IdRedeApoio) {
-            <article class="servico-item">
-              <div class="servico-topo">
-                <span
-                  class="servico-tag"
-                  [class.roxo]="obterCorTag(rede.TipoServico) === 'roxo'"
-                  [class.rosa]="obterCorTag(rede.TipoServico) === 'rosa'"
-                  [class.verde]="obterCorTag(rede.TipoServico) === 'verde'"
-                  [class.amarelo]="obterCorTag(rede.TipoServico) === 'amarelo'"
-                >
-                  {{ rede.TipoServico }}
-                </span>
-
-                <div class="acoes-item">
-                  <span class="badge-porta">
-                    {{ rede.AtendimentoGratuito ? 'Atendimento gratuito' : 'Verificar custos com o serviço' }}
+              <article class="servico-item">
+                <div class="servico-topo">
+                  <span
+                    class="servico-tag"
+                    [class.roxo]="obterCorTag(rede.TipoServico) === 'roxo'"
+                    [class.rosa]="obterCorTag(rede.TipoServico) === 'rosa'"
+                    [class.verde]="obterCorTag(rede.TipoServico) === 'verde'"
+                    [class.amarelo]="obterCorTag(rede.TipoServico) === 'amarelo'"
+                  >
+                    {{ rede.TipoServico }}
                   </span>
+
+                  <div class="acoes-item">
+                    <span class="badge-porta">
+                      {{ rede.AtendimentoGratuito ? 'Atendimento gratuito' : 'Verificar custos com o serviço' }}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <h3>#{{ rede.IdRedeApoio }} • {{ rede.NomeInstituicao }}</h3>
-              <p>{{ rede.Especialidade }}</p>
+                <h3>#{{ rede.IdRedeApoio }} • {{ rede.NomeInstituicao }}</h3>
+                <p>{{ rede.Especialidade }}</p>
 
-              <div class="servico-meta">
-                <span>📍 {{ rede.Endereco }}</span>
-                <span>📞 {{ rede.Telefone }}</span>
-              </div>
-            </article>
+                <div class="servico-meta">
+                  <span>📍 {{ rede.Endereco }}</span>
+                  <span>📞 {{ rede.Telefone }}</span>
+                </div>
+              </article>
             }
           </div>
-          }
-        </div>
-
-        <!-- HISTÓRICO RECENTE -->
-        <div class="bloco-card">
-          <h2>Encaminhamentos</h2>
-          <div class="linha-decorativa"></div>
-          <p>Os registros emitidos podem ser consultados na tela de encaminhamentos.</p>
-          <a routerLink="/psicologa/encaminhamentos" class="btn-secundario">Consultar encaminhamentos</a>
-        </div>
+        }
       </div>
 
-      <!-- COLUNA DIREITA: CADASTRAR / EDITAR REDE DE APOIO + AVISO -->
-      <aside class="coluna-lateral">
-        <div class="bloco-card destaque-cadastro" id="cadastrar-rede">
-          <span class="tag-novo">Novo Serviço Parceiro</span>
-          <h2>Cadastrar Rede de Apoio</h2>
-          <div class="linha-decorativa"></div>
-
-          @if (mensagemSucesso()) {
-            <div class="alerta-sucesso" role="status">✓ {{ mensagemSucesso() }}</div>
-          }
-          @if (mensagemErro()) {
-            <div class="alerta-erro" role="alert">⚠ {{ mensagemErro() }}</div>
-          }
-
-          <form class="form-rede" (ngSubmit)="salvarRede()">
-            <div class="campo">
-              <label for="nome-instituicao">Nome da Instituição / Serviço *</label>
-              <input
-                type="text"
-                id="nome-instituicao"
-                name="NomeInstituicao"
-                [ngModel]="nomeInstituicao()"
-                (ngModelChange)="nomeInstituicao.set($event)"
-                placeholder="Ex: Clínica Escola de Psicologia / Núcleo Acolher"
-                required
-              />
-            </div>
-
-            <div class="campo-duplo">
-              <div class="campo">
-                <label for="tipo-servico">Eixo / Tipo de Serviço *</label>
-                <select
-                  id="tipo-servico"
-                  name="TipoServico"
-                  [ngModel]="tipoServico()"
-                  (ngModelChange)="tipoServico.set($event)"
-                  required
-                >
-                  <option value="">Selecione...</option>
-                  <option value="Saúde Mental • SUS">Saúde Mental • SUS</option>
-                  <option value="Atenção Psicossocial">Atenção Psicossocial (CAPS)</option>
-                  <option value="Assistência Social • SUAS">Assistência Social • SUAS</option>
-                  <option value="Atenção Primária">Atenção Primária (UBS)</option>
-                  <option value="Clínica Escola / ONG">Clínica Escola / ONG</option>
-                  <option value="Proteção de Direitos">Proteção de Direitos</option>
-                </select>
-              </div>
-
-              <div class="campo">
-                <label for="atendimento-tipo">Atendimento gratuito *</label>
-                <select
-                  id="atendimento-tipo"
-                  name="AtendimentoTipo"
-                  [ngModel]="atendimentoGratuito()"
-                  (ngModelChange)="atendimentoGratuito.set($event)"
-                >
-                  <option [ngValue]="true">Sim</option>
-                  <option [ngValue]="false">Não informado como gratuito</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="campo">
-              <label for="endereco-rede">Endereço &amp; Horário de Funcionamento *</label>
-              <input
-                type="text"
-                id="endereco-rede"
-                name="Endereco"
-                [ngModel]="endereco()"
-                (ngModelChange)="endereco.set($event)"
-                placeholder="Ex: Rua Exemplo, 120 - Centro (Seg a Sex • 08h às 17h)"
-                required
-              />
-            </div>
-
-            <div class="campo">
-              <label for="telefone-rede">Telefone / Contato *</label>
-              <input
-                type="tel"
-                id="telefone-rede"
-                name="Telefone"
-                [ngModel]="telefone()"
-                (ngModelChange)="telefone.set($event)"
-                placeholder="Ex: (79) 3200-0000"
-                required
-              />
-            </div>
-
-            <div class="campo">
-              <label for="especialidade-rede">Especialidade &amp; Serviços Ofertados *</label>
-              <textarea
-                id="especialidade-rede"
-                name="Especialidade"
-                rows="3"
-                [ngModel]="especialidade()"
-                (ngModelChange)="especialidade.set($event)"
-                placeholder="Informe a faixa etária atendida, especialidades disponíveis e documentos necessários..."
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" class="btn-principal btn-full" [disabled]="salvando()">
-              {{ salvando() ? 'Cadastrando...' : '+ Adicionar Serviço ao Catálogo' }}
-            </button>
-          </form>
-        </div>
-
-        <!-- AVISO DE SIGILO ÉTICO -->
-        <div class="aviso-card">
-          <span class="aviso-icone">🔒</span>
-          <h4>Compartilhamento Ético</h4>
-          <p>
-            A articulação com a rede externa preserva o sigilo do prontuário escolar,
-            compartilhando apenas dados essenciais à continuidade do cuidado
-            (<strong>CFP</strong>, <strong>LGPD</strong> e <strong>ECA</strong>).
-          </p>
-        </div>
-      </aside>
+      <div class="bloco-card">
+        <h2>Encaminhamentos</h2>
+        <div class="linha-decorativa"></div>
+        <p>Os registros emitidos podem ser consultados na tela de encaminhamentos.</p>
+        <a routerLink="/psicologa/encaminhamentos" class="btn-secundario">Consultar encaminhamentos</a>
+      </div>
     </div>
-  </section>
+
+    <!-- COLUNA DIREITA: CADASTRAR REDE DE APOIO -->
+    <aside class="coluna-lateral">
+      <div class="bloco-card destaque-cadastro" id="cadastrar-rede">
+        <span class="tag-novo">Novo Serviço Parceiro</span>
+        <h2>Cadastrar Rede de Apoio</h2>
+        <div class="linha-decorativa"></div>
+
+        @if (mensagemSucesso) {
+          <div class="alerta-sucesso" role="status">✓ {{ mensagemSucesso }}</div>
+        }
+        @if (mensagemErro) {
+          <div class="alerta-erro" role="alert">⚠ {{ mensagemErro }}</div>
+        }
+
+        <form class="form-rede" (ngSubmit)="salvarRede()">
+          <div class="campo">
+            <label for="nome-instituicao">Nome da Instituição / Serviço *</label>
+            <input
+              type="text"
+              id="nome-instituicao"
+              name="nomeInstituicao"
+              [(ngModel)]="nomeInstituicao"
+              placeholder="Ex: Clínica Escola de Psicologia / Núcleo Acolher"
+              required
+            />
+          </div>
+
+          <div class="campo-duplo">
+            <div class="campo">
+              <label for="tipo-servico">Eixo / Tipo de Serviço *</label>
+              <select
+                id="tipo-servico"
+                name="tipoServico"
+                [(ngModel)]="tipoServico"
+                required
+              >
+                <option value="">Selecione...</option>
+                <option value="Saúde Mental • SUS">Saúde Mental • SUS</option>
+                <option value="Atenção Psicossocial">Atenção Psicossocial (CAPS)</option>
+                <option value="Assistência Social • SUAS">Assistência Social • SUAS</option>
+                <option value="Atenção Primária">Atenção Primária (UBS)</option>
+                <option value="Clínica Escola / ONG">Clínica Escola / ONG</option>
+                <option value="Proteção de Direitos">Proteção de Direitos</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="atendimento-tipo">Atendimento gratuito *</label>
+              <select
+                id="atendimento-tipo"
+                name="atendimentoGratuito"
+                [(ngModel)]="atendimentoGratuito"
+              >
+                <option [ngValue]="true">Sim</option>
+                <option [ngValue]="false">Não informado como gratuito</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="endereco-rede">Endereço &amp; Horário de Funcionamento *</label>
+            <input
+              type="text"
+              id="endereco-rede"
+              name="endereco"
+              [(ngModel)]="endereco"
+              placeholder="Ex: Rua Exemplo, 120 - Centro (Seg a Sex • 08h às 17h)"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="telefone-rede">Telefone / Contato *</label>
+            <input
+              type="tel"
+              id="telefone-rede"
+              name="telefone"
+              [(ngModel)]="telefone"
+              placeholder="Ex: (79) 3200-0000"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="especialidade-rede">Especialidade &amp; Serviços Ofertados *</label>
+            <textarea
+              id="especialidade-rede"
+              name="especialidade"
+              rows="3"
+              [(ngModel)]="especialidade"
+              placeholder="Informe a faixa etária atendida, especialidades disponíveis e documentos necessários..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-principal btn-full">
+            + Adicionar Serviço ao Catálogo
+          </button>
+        </form>
+      </div>
+
+      <div class="aviso-card">
+        <span class="aviso-icone">🔒</span>
+        <h4>Compartilhamento Ético</h4>
+        <p>
+          A articulação com a rede externa preserva o sigilo do prontuário escolar,
+          compartilhando apenas dados essenciais à continuidade do cuidado
+          (<strong>CFP</strong>, <strong>LGPD</strong> e <strong>ECA</strong>).
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <app-rodape></app-rodape>

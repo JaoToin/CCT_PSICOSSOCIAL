@@ -10,20 +10,20 @@
 
 <section class="pagina-secao">
   <div class="container pagina-grid">
-    <form class="form-card" (ngSubmit)="salvar()">
+    <form class="form-card" (ngSubmit)="salvarProntuario()">
       <h2 class="titulo-secao">Nova sessão</h2>
 
       <div class="ficha-aluno">
-        <div class="avatar" aria-hidden="true">{{ inicial() }}</div>
+        <div class="avatar" aria-hidden="true">📋</div>
         <div class="ficha-aluno-campos">
           <div class="campo-linha">
             <label for="aluno">Aluno</label>
             <select
               id="aluno"
-              name="aluno"
+              name="idAluno"
               required
-              [ngModel]="idAluno()"
-              (ngModelChange)="selecionarAluno($event)"
+              [(ngModel)]="idAluno"
+              (ngModelChange)="selecionarAluno()"
             >
               <option [ngValue]="0">Selecione o aluno</option>
               @for (aluno of alunos(); track aluno.IdAluno) {
@@ -36,11 +36,10 @@
             <label for="consulta">Atendimento realizado</label>
             <select
               id="consulta"
-              name="consulta"
+              name="idConsulta"
               required
-              [disabled]="!idAluno() || carregando()"
-              [ngModel]="idConsulta()"
-              (ngModelChange)="idConsulta.set($event)"
+              [disabled]="idAluno <= 0"
+              [(ngModel)]="idConsulta"
             >
               <option [ngValue]="0">Selecione o atendimento</option>
               @for (consulta of consultas(); track consulta.IdConsulta) {
@@ -53,12 +52,14 @@
         </div>
       </div>
 
-      @if (mensagem()) {
-        <p class="form-mensagem" [class.erro]="!sucesso()" [class.sucesso]="sucesso()"
-           [attr.role]="sucesso() ? 'status' : 'alert'">{{ mensagem() }}</p>
+      @if (mensagemErro) {
+        <p class="form-mensagem erro" role="alert">{{ mensagemErro }}</p>
+      }
+      @if (mensagemSucesso) {
+        <p class="form-mensagem sucesso" role="status">{{ mensagemSucesso }}</p>
       }
 
-      @if (idAluno() && !carregando() && consultas().length === 0) {
+      @if (idAluno > 0 && consultas().length === 0) {
         <p class="historico-vazio">Não há atendimentos realizados disponíveis para registro.</p>
       }
 
@@ -66,12 +67,11 @@
         <div class="bloco-titulo"><span class="bloco-num">1</span><label for="evolucao">Registro de evolução</label></div>
         <textarea
           id="evolucao"
-          name="evolucao"
+          name="registroEvolucao"
           maxlength="1000"
           placeholder="Como foi a sessão? O que o aluno trouxe?"
           required
-          [ngModel]="evolucao()"
-          (ngModelChange)="evolucao.set($event)"
+          [(ngModel)]="registroEvolucao"
         ></textarea>
         <small>Até 1000 caracteres</small>
       </section>
@@ -83,8 +83,7 @@
           name="hipotese"
           maxlength="1000"
           placeholder="Hipótese clínica, se houver"
-          [ngModel]="hipotese()"
-          (ngModelChange)="hipotese.set($event)"
+          [(ngModel)]="hipotese"
         ></textarea>
         <small>Até 1000 caracteres</small>
       </section>
@@ -93,11 +92,10 @@
         <div class="bloco-titulo"><span class="bloco-num">3</span><label for="plano">Plano de ação</label></div>
         <textarea
           id="plano"
-          name="plano"
+          name="planoAcao"
           maxlength="1000"
           placeholder="Próximos passos e combinados"
-          [ngModel]="plano()"
-          (ngModelChange)="plano.set($event)"
+          [(ngModel)]="planoAcao"
         ></textarea>
         <small>Até 1000 caracteres</small>
       </section>
@@ -107,9 +105,9 @@
         <button
           type="submit"
           class="btn-principal"
-          [disabled]="salvando() || carregando() || !idAluno() || !idConsulta()"
+          [disabled]="idAluno <= 0 || idConsulta <= 0"
         >
-          {{ salvando() ? 'Salvando...' : 'Salvar registro' }}
+          Salvar registro
         </button>
       </div>
     </form>
@@ -117,12 +115,10 @@
     <aside class="lado">
       <div class="historico-card">
         <h2 class="titulo-secao">Histórico de sessões</h2>
-        @if (carregando()) {
-          <p class="historico-vazio" role="status">Carregando histórico...</p>
-        } @else if (!idAluno()) {
+        @if (idAluno <= 0) {
           <p class="historico-vazio">Selecione um aluno para consultar o histórico.</p>
         } @else if (historico().length === 0) {
-          <p class="historico-vazio">Nenhum registro de sessão encontrado para {{ nomeAluno() }}.</p>
+          <p class="historico-vazio">Nenhum registro de sessão encontrado para {{ nomeAlunoSelecionado() }}.</p>
         } @else {
           <ol class="linha-tempo">
             @for (registro of historico(); track registro.IdProntuario) {

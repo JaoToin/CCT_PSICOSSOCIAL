@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Api_CCT")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4f6043d792bb8507fc64ac05d64752cb8692a45b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Api_CCT")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Api_CCT")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

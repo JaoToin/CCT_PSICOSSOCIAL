@@ -1,7 +1,12 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "E:\\CCT\\Api_CCT\\Api_CCT\\",
-  "Documents": [],
+  "WorkspaceRootPath": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210-002\\cct_psicossocial\\back\\api_cct\\api_cct\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +14,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAACEAAAAAAAAAAAAmwF0AAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T23:45:37.315Z",
+              "EditorCaption": ""
             }
           ]
         }

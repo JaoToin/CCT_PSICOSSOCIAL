@@ -1,38 +1,39 @@
-import { ResponsavelModule } from './../models/responsavel';
-import {Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-
 export class ResponsavelService {
-  private apiUrl = 'https://localhost:7297/api/Responsaveis'; // Substitua pela URL da sua API
+  private apiUrl = 'https://localhost:7297/api/Responsaveis';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  listarResponsaveis(): Observable<ResponsavelModule[]> {
-    return this.http.get<ResponsavelModule[]>(this.apiUrl);
+  listarResponsaveis(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
   }
 
-  adicionarResponsavel(responsavel: ResponsavelModule): Observable<ResponsavelModule> {
-    return this.http.post<ResponsavelModule>(this.apiUrl, responsavel);
+  adicionarResponsavel(responsavel: any): Observable<any> {
+    const payload = {
+      idAluno: Number(
+        responsavel.idAluno?.IdAluno ?? responsavel.IdAluno?.IdAluno ?? responsavel.idAluno ?? responsavel.IdAluno ?? 0
+      ),
+      nome: responsavel.nome ?? responsavel.NomeResponsavel ?? '',
+      email: responsavel.email ?? responsavel.EmailResponsavel ?? '',
+      telefone: responsavel.telefone ?? responsavel.TelefoneResponsavel ?? '',
+      cpf: responsavel.cpf ?? responsavel.CpfResponsavel ?? '',
+    };
+
+    return this.http.post<any>(this.apiUrl, payload);
   }
 
-  listarResponsavelPorId(id: number): Observable<ResponsavelModule> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.get<ResponsavelModule>(url);
+  alterarResponsavel(responsavel: any): Observable<any> {
+    const id = responsavel.idResponsavel ?? responsavel.IdResponsavel ?? 0;
+    return this.http.put<any>(`${this.apiUrl}/${id}`, responsavel);
   }
 
-  alterarResponsavel(responsavel: ResponsavelModule): Observable<ResponsavelModule> {
-    const url = `${this.apiUrl}/${responsavel.IdResponsavel}`;
-    return this.http.put<ResponsavelModule>(url, responsavel);
+  excluirResponsavel(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-
-  excluirResponsavel (id: number): Observable<void> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.delete<void>(url);
-  }
-} 
+}

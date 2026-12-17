@@ -1,17 +1,5 @@
 :host {
   display: block;
-
-  --roxo: #4b176f;
-  --roxo-claro: #7b45a5;
-  --lilas: #f3eaf7;
-  --rosa: #f65b9b;
-  --branco: #ffffff;
-}
-
-.container {
-  width: 90%;
-  max-width: 1400px;
-  margin: 0 auto;
 }
 
 .cabecalho {
@@ -20,7 +8,6 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  font-family: 'Poppins', 'Segoe UI', sans-serif;
   box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);
 }
 
@@ -39,10 +26,9 @@
 
 .logo img {
   width: 230px;
-  max-height: 150px;
+  max-height: 75px;
   height: auto;
   object-fit: contain;
-  display: block;
 }
 
 nav {
@@ -52,7 +38,6 @@ nav {
 }
 
 nav a {
-  text-decoration: none;
   padding: 11px 16px;
   border-radius: 30px;
   color: var(--roxo);

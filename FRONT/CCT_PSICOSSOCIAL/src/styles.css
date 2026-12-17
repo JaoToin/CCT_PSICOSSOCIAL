@@ -77,3 +77,63 @@ html, body {
   border-color: #4b176f;
   background: #f1e4fa;
 }
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --roxo: #4b176f;
+  --roxo-escuro: #591e83;
+  --roxo-claro: #7b45a5;
+  --lilas: #f3eaf7;
+  --lilas-suave: #faf6fc;
+  --rosa: #f65b9b;
+  --verde: #a8df52;
+  --amarelo: #ffd44f;
+  --texto: #30233b;
+  --cinza: #76677f;
+  --linha: #e2d5ea;
+  --branco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background-color: var(--lilas-suave);
+}
+
+/* Alertas padronizados em todas as telas */
+.alerta-erro,
+.msg-form.erro,
+.mensagem-erro,
+.pg-erro {
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  background: #ffe8f1;
+  color: #a61b52;
+  border: 1px solid #ffb8d4;
+}
+
+.alerta-sucesso,
+.msg-form.ok,
+.mensagem-sucesso,
+.pg-sucesso {
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  background: #eaf9d7;
+  color: #274a03;
+  border: 1px solid #bfe68c;
+}

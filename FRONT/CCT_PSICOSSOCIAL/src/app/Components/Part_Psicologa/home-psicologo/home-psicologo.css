@@ -1,147 +1,11 @@
-/* =========================================
-   CORES E CONFIGURAÇÕES GERAIS (PADRÃO CCT)
-========================================= */
-
 :host {
   display: block;
-
-  --roxo: #4b176f;
-  --roxo-escuro: #591e83;
-  --roxo-claro: #7b45a5;
-  --lilas: #f3eaf7;
-  --lilas-suave: #faf6fc;
-  --rosa: #f65b9b;
-  --verde: #a8df52;
-  --amarelo: #ffd44f;
-  --texto: #30233b;
-  --branco: #ffffff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 .pagina-psicologo {
-  font-family: 'Poppins', 'Segoe UI', sans-serif;
   color: var(--texto);
   background: var(--branco);
 }
-
-.container {
-  width: 90%;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* =========================================
-   CABEÇALHO
-========================================= */
-
-.cabecalho {
-  width: 100%;
-  background: var(--branco);
-  position: relative;
-  z-index: 100;
-  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);
-}
-
-.cabecalho-conteudo {
-  min-height: 105px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo img {
-  width: 250px;
-  max-height: 75px;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.cabecalho nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cabecalho nav a {
-  padding: 12px 20px;
-  border-radius: 30px;
-  color: var(--roxo);
-  font-size: 15px;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-.cabecalho nav a:hover {
-  background: var(--lilas);
-  color: var(--roxo-claro);
-}
-
-.cabecalho nav a.ativo {
-  background: var(--roxo);
-  color: var(--branco);
-}
-
-.area-usuario {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.badge-perfil {
-  padding: 10px 18px;
-  border-radius: 30px;
-  background: var(--lilas);
-  color: var(--roxo);
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.btn-sair {
-  border: 1.5px solid var(--roxo);
-  background: transparent;
-  color: var(--roxo);
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.btn-sair:hover {
-  background: var(--rosa);
-  border-color: var(--rosa);
-  color: var(--branco);
-}
-
-.menu-mobile {
-  display: none;
-  border: none;
-  background: var(--lilas);
-  color: var(--roxo);
-  font-size: 26px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-/* =========================================
-   BANNER CLÍNICO + RESUMO DO DIA
-========================================= */
 
 .banner {
   background: linear-gradient(110deg, #fbf7fc 0%, #f4eaf8 52%, #ffffff 100%);
@@ -209,7 +73,6 @@ a {
   gap: 14px;
 }
 
-/* Painel de Métricas à Direita */
 .painel-resumo-dia {
   background: var(--branco);
   border-radius: 30px;
@@ -254,7 +117,6 @@ a {
   font-weight: 600;
 }
 
-/* Botões Padrão */
 .btn-principal {
   display: inline-flex;
   align-items: center;
@@ -297,10 +159,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* =========================================
-   CARDS DE MÓDULOS CLÍNICOS
-========================================= */
-
 .servicos {
   padding: 40px 0;
   background: var(--branco);
@@ -340,21 +198,10 @@ a {
   font-size: 28px;
 }
 
-.servico-icone.roxo {
-  background: #c7a5e5;
-}
-
-.servico-icone.rosa {
-  background: #ffb2ce;
-}
-
-.servico-icone.verde {
-  background: #b9ed75;
-}
-
-.servico-icone.amarelo {
-  background: #ffdb64;
-}
+.servico-icone.roxo { background: #c7a5e5; }
+.servico-icone.rosa { background: #ffb2ce; }
+.servico-icone.verde { background: #b9ed75; }
+.servico-icone.amarelo { background: #ffdb64; }
 
 .servico-card h3 {
   color: var(--roxo);
@@ -367,10 +214,6 @@ a {
   font-size: 13.5px;
   line-height: 1.5;
 }
-
-/* =========================================
-   ATENDIMENTOS PROGRAMADOS
-========================================= */
 
 .atendimentos-secao {
   padding: 50px 0 70px;
@@ -454,16 +297,6 @@ a {
 .consulta-meta {
   font-size: 13.5px;
   color: #5c4b6b;
-  margin-bottom: 8px;
-}
-
-.auto-descricao {
-  background: var(--lilas-suave);
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  color: var(--texto);
-  border-left: 3px solid var(--rosa);
 }
 
 .consulta-acoes {
@@ -483,143 +316,18 @@ a {
   color: var(--roxo);
 }
 
-.status-pill.agendada,
-.status-pill.confirmada {
-  background: #e6f9cc;
-  color: #2f5c06;
-}
-
-.status-pill.pendente {
-  background: #fff2c6;
-  color: #7a5800;
-}
-
-.status-pill.realizada {
-  background: #e6f9cc;
-  color: #2f5c06;
-}
-
-.status-pill.cancelada {
-  background: #fff0f0;
-  color: #a52a2a;
-}
-
-/* =========================================
-   RODAPÉ
-========================================= */
-
-.rodape {
-  background: var(--roxo-escuro);
-  color: var(--branco);
-  padding: 32px 0;
-}
-
-.rodape-conteudo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.rodape-logo p {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.rodape-logo span {
-  font-size: 13px;
-  opacity: 0.85;
-}
-
-.rodape-frase {
-  font-size: 12.5px;
-  letter-spacing: 2.5px;
-  text-align: right;
-  border-left: 1px solid rgba(255, 255, 255, 0.4);
-  padding-left: 30px;
-}
-
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
+.status-pill.realizada { background: #e6f9cc; color: #2f5c06; }
+.status-pill.pendente { background: #fff2c6; color: #7a5800; }
+.status-pill.cancelada { background: #fff0f0; color: #a52a2a; }
 
 @media (max-width: 1100px) {
-  .banner-conteudo {
-    grid-template-columns: 1fr;
-  }
-
-  .servicos-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .banner-conteudo { grid-template-columns: 1fr; }
+  .servicos-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
-  .cabecalho-conteudo {
-    flex-wrap: wrap;
-    min-height: 85px;
-    padding: 14px 0;
-  }
-
-  .logo img {
-    width: 195px;
-  }
-
-  .menu-mobile {
-    display: block;
-    margin-left: auto;
-  }
-
-  .cabecalho nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 0;
-  }
-
-  .cabecalho nav.aberto {
-    display: flex;
-  }
-
-  .cabecalho nav a {
-    text-align: center;
-  }
-
-  .area-usuario {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .servicos-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cabecalho-secao {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .consulta-item {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .consulta-acoes {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .rodape-conteudo {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .rodape-frase {
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.4);
-    padding: 20px 0 0;
-    text-align: center;
-  }
+  .servicos-grid { grid-template-columns: 1fr; }
+  .cabecalho-secao { flex-direction: column; align-items: flex-start; }
+  .consulta-item { grid-template-columns: 1fr; gap: 14px; }
+  .consulta-acoes { flex-direction: row; justify-content: space-between; align-items: center; }
 }

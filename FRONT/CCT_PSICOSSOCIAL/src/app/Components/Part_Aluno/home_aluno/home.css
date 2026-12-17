@@ -1,148 +1,12 @@
-
-/* =========================================
-   CORES E CONFIGURAÇÕES GERAIS
-========================================= */
-
 :host {
   display: block;
-
-  --roxo: #4b176f;
-  --roxo-escuro: #591e83;
-  --roxo-claro: #7b45a5;
-  --lilas: #f3eaf7;
-  --lilas-suave: #faf6fc;
-  --rosa: #f65b9b;
-  --verde: #a8df52;
-  --amarelo: #ffd44f;
-  --texto: #30233b;
-  --branco: #ffffff;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Poppins', 'Segoe UI', sans-serif;
-}
-
-.container {
-  width: 90%;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-
-/* =========================================
-   CABEÇALHO
-========================================= */
-
-.cabecalho {
-  width: 100%;
-  background: var(--branco);
-  position: relative;
-  z-index: 100;
-  box-shadow: 0 3px 20px rgba(75, 23, 111, 0.05);
-}
-
-.cabecalho-conteudo {
-  min-height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo img {
-  width: 280px;
-  height: auto;
-  object-fit: contain;
-}
-
-.cabecalho nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cabecalho nav a {
-  padding: 13px 20px;
-  border-radius: 30px;
-  color: var(--roxo);
-  font-size: 15px;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-.cabecalho nav a:hover {
-  background: var(--lilas);
-  color: var(--roxo-claro);
-}
-
-.cabecalho nav a:first-child {
-  background: var(--roxo);
-  color: var(--branco);
-}
-
-.btn-area {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 24px;
-  border-radius: 35px;
-  background: var(--lilas);
-  color: var(--roxo);
-  font-weight: 600;
-  white-space: nowrap;
-  transition: 0.3s;
-}
-
-.btn-area:hover {
-  background: #e8d8f0;
-  transform: translateY(-2px);
-}
-
-.menu-mobile {
-  display: none;
-  border: none;
-  background: var(--lilas);
-  color: var(--roxo);
-  font-size: 28px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-
-/* =========================================
-   BANNER PRINCIPAL
-========================================= */
-
+/* BANNER PRINCIPAL */
 .banner {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    110deg,
-    #fbf7fc 0%,
-    #f4eaf8 48%,
-    #ffffff 100%
-  );
+  background: linear-gradient(110deg, #fbf7fc 0%, #f4eaf8 48%, #ffffff 100%);
 }
 
 .banner-conteudo {
@@ -207,11 +71,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(
-    135deg,
-    var(--roxo),
-    var(--roxo-claro)
-  );
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-claro));
   color: var(--branco);
   padding: 15px 28px;
   border-radius: 35px;
@@ -257,11 +117,7 @@ img {
   object-position: center;
 }
 
-
-/* =========================================
-   CARDS DE SERVIÇOS
-========================================= */
-
+/* CARDS DE SERVIÇOS */
 .servicos {
   padding: 35px 0;
   background: var(--branco);
@@ -279,11 +135,7 @@ img {
   gap: 18px;
   padding: 25px;
   border-radius: 28px;
-  background: linear-gradient(
-    145deg,
-    #faf6fc,
-    #f5edf8
-  );
+  background: linear-gradient(145deg, #faf6fc, #f5edf8);
   border: 1px solid #eee4f3;
   transition: 0.3s;
 }
@@ -306,21 +158,10 @@ img {
   color: var(--roxo);
 }
 
-.servico-icone.roxo {
-  background: #c7a5e5;
-}
-
-.servico-icone.rosa {
-  background: #ffb2ce;
-}
-
-.servico-icone.verde {
-  background: #b9ed75;
-}
-
-.servico-icone.amarelo {
-  background: #ffdb64;
-}
+.servico-icone.roxo { background: #c7a5e5; }
+.servico-icone.rosa { background: #ffb2ce; }
+.servico-icone.verde { background: #b9ed75; }
+.servico-icone.amarelo { background: #ffdb64; }
 
 .servico-card h3 {
   color: var(--roxo);
@@ -334,11 +175,7 @@ img {
   line-height: 1.6;
 }
 
-
-/* =========================================
-   SOBRE O PROJETO
-========================================= */
-
+/* SOBRE O PROJETO */
 .sobre {
   padding: 40px 0 60px;
   background: var(--lilas-suave);
@@ -391,11 +228,7 @@ img {
 .mensagem {
   padding: 35px;
   border-radius: 35px;
-  background: linear-gradient(
-    135deg,
-    #eee0f4,
-    #e7d5ef
-  );
+  background: linear-gradient(135deg, #eee0f4, #e7d5ef);
   text-align: center;
 }
 
@@ -419,11 +252,7 @@ img {
   margin: 0 auto;
 }
 
-
-/* =========================================
-   PROJETOS
-========================================= */
-
+/* PROJETOS */
 .projetos {
   padding: 75px 0;
   background: var(--branco);
@@ -477,18 +306,10 @@ img {
   line-height: 1.8;
 }
 
-
-/* =========================================
-   CONTATO
-========================================= */
-
+/* CONTATO */
 .contato {
   padding: 70px 0;
-  background: linear-gradient(
-    135deg,
-    var(--roxo),
-    #67328b
-  );
+  background: linear-gradient(135deg, var(--roxo), #67328b);
 }
 
 .contato-conteudo {
@@ -513,324 +334,23 @@ img {
   box-shadow: none;
 }
 
-
-/* =========================================
-   RODAPÉ
-========================================= */
-
-.rodape {
-  background: var(--roxo-escuro);
-  color: var(--branco);
-  padding: 35px 0;
-}
-
-.rodape-conteudo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-}
-
-.rodape-logo img {
-  width: 220px;
-  margin-bottom: 10px;
-}
-
-.rodape-logo p {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.rodape-logo span {
-  font-size: 13px;
-  opacity: 0.8;
-}
-
-.rodape-redes {
-  display: flex;
-  gap: 15px;
-}
-
-.rodape-redes a {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  font-size: 20px;
-  transition: 0.3s;
-}
-
-.rodape-redes a:hover {
-  background: var(--branco);
-  color: var(--roxo);
-}
-
-.rodape-frase {
-  font-size: 13px;
-  letter-spacing: 3px;
-  line-height: 2;
-  text-align: center;
-  border-left: 1px solid rgba(255, 255, 255, 0.5);
-  padding-left: 35px;
-}
-
-
-/* =========================================
-   RESPONSIVIDADE - TABLETS
-========================================= */
-
 @media (max-width: 1100px) {
-
-  .logo img {
-    width: 220px;
-  }
-
-  .cabecalho nav a {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  .btn-area {
-    padding: 12px 16px;
-    font-size: 13px;
-  }
-
-  .servicos-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .sobre-conteudo {
-    grid-template-columns: 1fr 1.5fr;
-  }
-
-  .mensagem {
-    grid-column: 1 / -1;
-  }
-
-  .banner-conteudo {
-    gap: 20px;
-  }
-
-  .banner-texto h1 {
-    font-size: 48px;
-  }
-
+  .servicos-grid { grid-template-columns: repeat(2, 1fr); }
+  .sobre-conteudo { grid-template-columns: 1fr 1.5fr; }
+  .mensagem { grid-column: 1 / -1; }
+  .banner-texto h1 { font-size: 48px; }
 }
-
-
-/* =========================================
-   RESPONSIVIDADE - CELULARES
-========================================= */
 
 @media (max-width: 768px) {
-
-  .container {
-    width: 92%;
-  }
-
-  .cabecalho-conteudo {
-    min-height: 85px;
-    flex-wrap: wrap;
-    padding: 15px 0;
-  }
-
-  .logo img {
-    width: 190px;
-  }
-
-  .menu-mobile {
-    display: block;
-    margin-left: auto;
-  }
-
-  .cabecalho nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 5px;
-    padding: 15px 0;
-  }
-
-  .cabecalho nav.aberto {
-    display: flex;
-  }
-
-  .cabecalho nav a {
-    text-align: center;
-    padding: 14px;
-    font-size: 15px;
-  }
-
-  .btn-area {
-    display: none;
-  }
-
-  .banner-conteudo {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .banner-texto {
-    padding: 45px 0 30px;
-  }
-
-  .banner-texto h1 {
-    font-size: 42px;
-    letter-spacing: -1px;
-  }
-
-  .banner-texto h2 {
-    font-size: 20px;
-    gap: 10px;
-  }
-
-  .banner-texto h2 span {
-    width: 30px;
-  }
-
-  .banner-texto p {
-    font-size: 16px;
-  }
-
-  .banner-botoes {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .btn-principal,
-  .btn-secundario {
-    width: 100%;
-    text-align: center;
-  }
-
-  .banner-imagem {
-    height: 260px;
-    border-radius: 25px;
-    margin-bottom: 30px;
-  }
-
-  .servicos {
-    padding: 25px 0;
-  }
-
-  .servicos-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .servico-card {
-    padding: 20px;
-  }
-
-  .servico-icone {
-    width: 65px;
-    min-width: 65px;
-    height: 65px;
-    font-size: 28px;
-  }
-
-  .sobre {
-    padding: 35px 0;
-  }
-
-  .sobre-conteudo {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .sobre-imagem {
-    height: 230px;
-  }
-
-  .sobre-texto h2 {
-    font-size: 27px;
-  }
-
-  .mensagem {
-    grid-column: auto;
-    padding: 30px 20px;
-  }
-
-  .mensagem h3 {
-    font-size: 21px;
-  }
-
-  .projetos {
-    padding: 50px 0;
-  }
-
-  .titulo-secao h2 {
-    font-size: 30px;
-  }
-
-  .projetos-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .projeto-card {
-    padding: 28px;
-  }
-
-  .contato {
-    padding: 50px 0;
-  }
-
-  .contato h2 {
-    font-size: 28px;
-  }
-
-  .contato p {
-    font-size: 16px;
-  }
-
-  .rodape-conteudo {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .rodape-logo img {
-    width: 200px;
-    margin: 0 auto 10px;
-  }
-
-  .rodape-frase {
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.4);
-    padding: 25px 0 0;
-  }
-
-}
-
-
-/* =========================================
-   CELULARES PEQUENOS
-========================================= */
-
-@media (max-width: 400px) {
-
-  .banner-texto h1 {
-    font-size: 35px;
-  }
-
-  .banner-texto h2 {
-    font-size: 17px;
-  }
-
-  .servico-card {
-    gap: 12px;
-    padding: 15px;
-  }
-
-  .servico-card h3 {
-    font-size: 15px;
-  }
-
-  .servico-card p {
-    font-size: 13px;
-  }
-
+  .banner-conteudo { grid-template-columns: 1fr; gap: 0; }
+  .banner-texto { padding: 45px 0 30px; }
+  .banner-texto h1 { font-size: 42px; letter-spacing: -1px; }
+  .banner-texto h2 { font-size: 20px; gap: 10px; }
+  .banner-texto h2 span { width: 30px; }
+  .banner-texto p { font-size: 16px; }
+  .banner-botoes { flex-direction: column; align-items: flex-start; }
+  .btn-principal, .btn-secundario { width: 100%; text-align: center; }
+  .banner-imagem { height: 260px; border-radius: 25px; margin-bottom: 30px; }
+  .servicos-grid, .sobre-conteudo, .projetos-grid { grid-template-columns: 1fr; }
+  .mensagem { grid-column: auto; padding: 30px 20px; }
 }

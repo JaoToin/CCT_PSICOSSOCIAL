@@ -1220,7 +1220,7 @@
           },
           "hora": {
             "type": "string",
-            "format": "time"
+            "nullable": true
           },
           "local": {
             "type": "string",

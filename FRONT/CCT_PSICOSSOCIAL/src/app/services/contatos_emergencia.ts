@@ -1,38 +1,38 @@
-import { ContatoEmergenciaModule } from './../models/contato_emergencia';
-import {Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-
 export class ContatoEmergenciaService {
-  private apiUrl = 'https://localhost:7297/api/ContatosEmergencia'; // Substitua pela URL da sua API
+  private apiUrl = 'https://localhost:7297/api/ContatosEmergencia';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  listarContatosEmergencia(): Observable<ContatoEmergenciaModule[]> {
-    return this.http.get<ContatoEmergenciaModule[]>(this.apiUrl);
+  listarContatosEmergencia(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
   }
 
-  adicionarContatoEmergencia(contato: ContatoEmergenciaModule): Observable<ContatoEmergenciaModule> {
-    return this.http.post<ContatoEmergenciaModule>(this.apiUrl, contato);
+  adicionarContatoEmergencia(contato: any): Observable<any> {
+    const payload = {
+      idAluno: Number(
+        contato.idAluno?.IdAluno ?? contato.IdAluno?.IdAluno ?? contato.idAluno ?? contato.IdAluno ?? 0
+      ),
+      nome: contato.nome ?? contato.NomeEmergencia ?? '',
+      telefone: contato.telefone ?? contato.TelefoneEmergencia ?? '',
+      relacao: contato.relacao ?? contato.ParentescoEmergencia ?? '',
+    };
+
+    return this.http.post<any>(this.apiUrl, payload);
   }
 
-  listarContatoEmergenciaPorId(id: number): Observable<ContatoEmergenciaModule> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.get<ContatoEmergenciaModule>(url);
+  alterarContatoEmergencia(contato: any): Observable<any> {
+    const id = contato.idContatoEmergencia ?? contato.IdContatoEmergencia ?? 0;
+    return this.http.put<any>(`${this.apiUrl}/${id}`, contato);
   }
 
-  alterarContatoEmergencia(contato: ContatoEmergenciaModule): Observable<ContatoEmergenciaModule> {
-    const url = `${this.apiUrl}/${contato.IdContatoEmergencia}`;
-    return this.http.put<ContatoEmergenciaModule>(url, contato);
+  excluirContatoEmergencia(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-
-  excluirContatoEmergencia (id: number): Observable<void> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.delete<void>(url);
-  }
-} 
+}

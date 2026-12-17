@@ -218,7 +218,8 @@ cadastrarFluxoAluno(idUsuarioCriado: number) {
       crpUf: this.CrpUf.trim().toUpperCase(),
     };
 
-    this.psicologoService.adicionarPsicologo(psicologoPayload).subscribe({
+    this.psicologoService.adicionarPsicologo(psicologoPayload)
+    .subscribe({
       next: () => {
         this.enviando = false;
         this.mensagemSucesso = 'Psicólogo cadastrado com sucesso! Faça login para entrar.';

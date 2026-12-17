@@ -1,78 +1,44 @@
-import { AlunoModule } from '../models/aluno';
 import { Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-
-interface AlunoApiDto {
-  idalunos?: number;
-  Idalunos?: number;
-  idAluno?: number;
-  IdAluno?: number;
-  idusuario?: number;
-  Idusuario?: number;
-  idUsuario?: number;
-  IdUsuario?: number;
-  nome?: string;
-  Nome?: string;
-  nomeSocial?: string | null;
-  NomeSocial?: string | null;
-  dataNascimento?: string;
-  DataNascimento?: string;
-  matricula?: string;
-  Matricula?: string;
-  serieCurso?: string;
-  SerieCurso?: string;
-  turno?: string;
-  Turno?: string;
-  telefone?: string;
-  Telefone?: string;
-}
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
-
 export class AlunoService {
-  private apiUrl = 'https://localhost:7297/api/Alunos'; // Substitua pela URL da sua API
+  private apiUrl = 'https://localhost:7297/api/Alunos';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  listarAlunos(): Observable<AlunoModule[]> {
-    return this.http.get<AlunoApiDto[]>(this.apiUrl).pipe(
-      map((alunos) => alunos.map((aluno) => this.mapearAluno(aluno))),
-    );
+  listarAlunos(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
   }
 
-  adicionarAluno(aluno: AlunoModule): Observable<AlunoModule> {
-    return this.http.post<AlunoModule>(this.apiUrl, aluno);
+  listarAlunoPorId(id: number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
 
-  listarAlunoPorId(id: number): Observable<AlunoModule> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.get<AlunoApiDto>(url).pipe(map((aluno) => this.mapearAluno(aluno)));
+  adicionarAluno(aluno: any): Observable<any> {
+    const payload = {
+      idusuario: aluno.idUsuario ?? aluno.IdUsuario ?? aluno.idusuario ?? 0,
+      nome: aluno.nome ?? aluno.Nome ?? '',
+      nomeSocial: aluno.nomeSocial ?? aluno.NomeSocial ?? null,
+      dataNascimento: aluno.dataNascimento ?? aluno.DataNascimento ?? '',
+      matricula: aluno.matricula ?? aluno.Matricula ?? '',
+      serieCurso: aluno.serieCurso ?? aluno.Serie ?? aluno.serie ?? '',
+      turno: aluno.turno ?? aluno.Turno ?? '',
+      telefone: aluno.telefone ?? aluno.Telefone ?? '',
+    };
+
+    return this.http.post<any>(this.apiUrl, payload);
   }
 
-  alterarAluno(aluno: AlunoModule): Observable<AlunoModule> {
-    const url = `${this.apiUrl}/${aluno.IdAluno}`;
-    return this.http.put<AlunoModule>(url, aluno);
+  alterarAluno(aluno: any): Observable<any> {
+    const id = aluno.idalunos ?? aluno.IdAluno ?? aluno.idAluno ?? 0;
+    return this.http.put<any>(`${this.apiUrl}/${id}`, aluno);
   }
 
   excluirAluno(id: number): Observable<void> {
-    const url = `${this.apiUrl}/${id}`;
-    return this.http.delete<void>(url);
-  }
-
-  private mapearAluno(dto: AlunoApiDto): AlunoModule {
-    const aluno = new AlunoModule();
-    aluno.IdAluno = dto.idAluno ?? dto.IdAluno ?? dto.idalunos ?? dto.Idalunos ?? 0;
-    aluno.IdUsuario = dto.idUsuario ?? dto.IdUsuario ?? dto.idusuario ?? dto.Idusuario ?? 0;
-    aluno.Nome = dto.nome ?? dto.Nome ?? '';
-    aluno.NomeSocial = dto.nomeSocial ?? dto.NomeSocial ?? '';
-    aluno.DataNascimento = dto.dataNascimento ?? dto.DataNascimento ?? '';
-    aluno.Matricula = dto.matricula ?? dto.Matricula ?? '';
-    aluno.Serie = dto.serieCurso ?? dto.SerieCurso ?? '';
-    aluno.Turno = dto.turno ?? dto.Turno ?? '';
-    aluno.Telefone = dto.telefone ?? dto.Telefone ?? '';
-    return aluno;
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

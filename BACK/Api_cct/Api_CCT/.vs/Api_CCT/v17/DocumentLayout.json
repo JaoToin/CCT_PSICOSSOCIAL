@@ -1,7 +1,24 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "E:\\CCT\\Api_CCT\\Api_CCT\\",
-  "Documents": [],
+<<<<<<< HEAD
+  "WorkspaceRootPath": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\agendadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\agendadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\models\\agendum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:models\\agendum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+=======
+  "WorkspaceRootPath": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210-002\\cct_psicossocial\\back\\api_cct\\api_cct\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +26,53 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+<<<<<<< HEAD
+          "SelectedChildIndex": 2,
+=======
+          "SelectedChildIndex": 1,
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+<<<<<<< HEAD
+              "DocumentIndex": 1,
+              "Title": "Agendum.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\Agendum.cs",
+              "RelativeDocumentMoniker": "Models\\Agendum.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\Agendum.cs",
+              "RelativeToolTip": "Models\\Agendum.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwA0AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T22:29:08.237Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AgendaDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\AgendaDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\AgendaDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\AgendaDTO.cs",
+              "RelativeToolTip": "DTO\\AgendaDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T22:28:40.823Z",
+=======
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAACEAAAAAAAAAAAAmwF0AAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T23:45:37.315Z",
+>>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
+              "EditorCaption": ""
             }
           ]
         }

@@ -11,7 +11,7 @@ public partial class Agendum
 
     public int DiaSemana { get; set; }
 
-    public TimeOnly Hora { get; set; }
+    public string Hora { get; set; }
 
     public string LocalUnidade { get; set; } = null!;
 

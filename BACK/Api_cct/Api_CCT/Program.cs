@@ -17,14 +17,15 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<BdCctContext>(options =>
     options.UseMySql(connectionString, ServerVersion.Parse("10.4.32-mariadb")));
 
-// 3. Configurar CORS para o Angular
+// 3. Configurar CORS para o Angular (aceita qualquer porta localhost)
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AngularPolicy", policy =>
+    options.AddPolicy("PermitirAngular", policy =>
     {
-        policy.WithOrigins("http://localhost:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy
+            .SetIsOriginAllowed(origin => new Uri(origin).Host == "localhost")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
     });
 });
 
@@ -81,10 +82,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+// Ordem obrigatória: CORS -> HTTPS -> Authentication -> Authorization
+app.UseCors("PermitirAngular");
 app.UseHttpsRedirection();
 
-// Ordem obrigatória: CORS -> Authentication -> Authorization
-app.UseCors("AngularPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -38,17 +38,22 @@ public class UsuariosController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<UsuarioDTO>> PostUsuario([FromBody] UsuarioDTO dto)
+    public async Task<ActionResult<UsuarioDTO>> PostUsuario([FromBody] UsuarioDTO? dto)
     {
-        if (string.IsNullOrWhiteSpace(dto.Senha))
-            return BadRequest(new { mensagem = "A senha é obrigatória." });
+        if (dto == null)
+            return BadRequest(new { mensagem = "Dados do usuário não enviados." });
 
-        if (await _context.Usuarios.AnyAsync(u => u.Email == dto.Email))
+        if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Senha))
+            return BadRequest(new { mensagem = "E-mail e senha são obrigatórios." });
+
+        var emailNormalizado = dto.Email.Trim();
+
+        if (await _context.Usuarios.AnyAsync(u => u.Email == emailNormalizado))
             return Conflict(new { mensagem = "E-mail já cadastrado." });
 
         var usuario = new Usuario
         {
-            Email = dto.Email,
+            Email = emailNormalizado,
             SenhaUsuario = _senhaService.GerarHash(dto.Senha),
             Perfil = dto.Perfil,
             Ativo = 1,

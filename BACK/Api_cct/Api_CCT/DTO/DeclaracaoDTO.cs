@@ -1,11 +1,10 @@
-﻿namespace Api_CCT.DTO
+﻿namespace Api_CCT.DTO;
+
+public class DeclaracaoDTO
 {
-    public class DeclaracaoDTO
-    {
-        public int IdDeclaracao { get; set; }
-        public int IdAgendamento { get; set; } // Faltava a FK da consulta/agendamento
-        public DateTime Data { get; set; }
-        public DateTime Emitido { get; set; }
-        public string Codigo { get; set; } = string.Empty;
-    }
+    public int IdDeclaracao { get; set; }
+    public int IdAgendamento { get; set; }
+    public string? CodigoValidacao { get; set; }
+    public DateTime DataAtendimento { get; set; }
+    public DateTime? Emitido { get; set; }
 }

@@ -1,73 +1,76 @@
-﻿using System;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
-using Microsoft.Extensions.Configuration;
 
 namespace Api_CCT.Service;
 
 public class CriptografiaService
 {
-    private readonly byte[] _chaveAes;
-    private readonly byte[] _chaveHmac;
+    private readonly byte[] _key;
 
-    public CriptografiaService(IConfiguration config)
+    public CriptografiaService(IConfiguration configuration)
     {
-        var aesKeyBase64 = config["Security:AesKey"]
-            ?? throw new InvalidOperationException("Chave 'Security:AesKey' não encontrada no appsettings.");
-        var hmacKeyBase64 = config["Security:HmacKey"]
-            ?? throw new InvalidOperationException("Chave 'Security:HmacKey' não encontrada no appsettings.");
+        var keyString = configuration["Security:AesKey"]
+            ?? configuration["Encryption:Key"]
+            ?? throw new InvalidOperationException("Security:AesKey não configurada no appsettings.json.");
 
-        _chaveAes = Convert.FromBase64String(aesKeyBase64);
-        _chaveHmac = Convert.FromBase64String(hmacKeyBase64);
-
-        if (_chaveAes.Length != 32)
-            throw new ArgumentException("A chave Security:AesKey deve ter exatamente 32 bytes em Base64.");
+        try
+        {
+            var rawBytes = Convert.FromBase64String(keyString);
+            _key = rawBytes.Length == 32
+                ? rawBytes
+                : Encoding.UTF8.GetBytes(keyString.PadRight(32)[..32]);
+        }
+        catch
+        {
+            _key = Encoding.UTF8.GetBytes(keyString.PadRight(32)[..32]);
+        }
     }
 
-    public string Criptografar(string textoPuro)
+    public string Criptografar(string textoPlano)
     {
-        if (string.IsNullOrEmpty(textoPuro)) return textoPuro;
+        if (string.IsNullOrEmpty(textoPlano))
+            return textoPlano;
 
-        byte[] dados = Encoding.UTF8.GetBytes(textoPuro);
-        byte[] nonce = new byte[12];
-        byte[] tag = new byte[16];
-        byte[] cifrado = new byte[dados.Length];
+        using var aes = Aes.Create();
+        aes.Key = _key;
+        aes.GenerateIV();
 
-        RandomNumberGenerator.Fill(nonce);
+        using var encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+        var bytesTexto = Encoding.UTF8.GetBytes(textoPlano);
+        var bytesCifrados = encryptor.TransformFinalBlock(bytesTexto, 0, bytesTexto.Length);
 
-        using var aes = new AesGcm(_chaveAes, 16);
-        aes.Encrypt(nonce, dados, cifrado, tag);
+        var resultado = new byte[aes.IV.Length + bytesCifrados.Length];
+        Buffer.BlockCopy(aes.IV, 0, resultado, 0, aes.IV.Length);
+        Buffer.BlockCopy(bytesCifrados, 0, resultado, aes.IV.Length, bytesCifrados.Length);
 
-        byte[] pacote = new byte[28 + cifrado.Length];
-        Buffer.BlockCopy(nonce, 0, pacote, 0, 12);
-        Buffer.BlockCopy(tag, 0, pacote, 12, 16);
-        Buffer.BlockCopy(cifrado, 0, pacote, 28, cifrado.Length);
-
-        return Convert.ToBase64String(pacote);
+        return Convert.ToBase64String(resultado);
     }
 
-    public string Descriptografar(string textoBase64)
+    public string Descriptografar(string textoCifrado)
     {
-        if (string.IsNullOrEmpty(textoBase64)) return textoBase64;
+        if (string.IsNullOrEmpty(textoCifrado))
+            return textoCifrado;
 
-        byte[] pacote = Convert.FromBase64String(textoBase64);
-        byte[] nonce = pacote[..12];
-        byte[] tag = pacote[12..28];
-        byte[] cifrado = pacote[28..];
-        byte[] textoPuro = new byte[cifrado.Length];
+        try
+        {
+            var dadosCompletos = Convert.FromBase64String(textoCifrado);
+            using var aes = Aes.Create();
+            aes.Key = _key;
 
-        using var aes = new AesGcm(_chaveAes, 16);
-        aes.Decrypt(nonce, cifrado, tag, textoPuro);
+            var iv = new byte[16];
+            Buffer.BlockCopy(dadosCompletos, 0, iv, 0, iv.Length);
+            aes.IV = iv;
 
-        return Encoding.UTF8.GetString(textoPuro);
-    }
+            using var decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+            var bytesCifrados = new byte[dadosCompletos.Length - iv.Length];
+            Buffer.BlockCopy(dadosCompletos, iv.Length, bytesCifrados, 0, bytesCifrados.Length);
 
-    public string GerarIndiceBusca(string valor)
-    {
-        if (string.IsNullOrEmpty(valor)) return valor;
-
-        string limpo = valor.Trim().ToLowerInvariant();
-        using var hmac = new HMACSHA256(_chaveHmac);
-        return Convert.ToHexString(hmac.ComputeHash(Encoding.UTF8.GetBytes(limpo)));
+            var bytesTexto = decryptor.TransformFinalBlock(bytesCifrados, 0, bytesCifrados.Length);
+            return Encoding.UTF8.GetString(bytesTexto);
+        }
+        catch
+        {
+            return textoCifrado;
+        }
     }
 }

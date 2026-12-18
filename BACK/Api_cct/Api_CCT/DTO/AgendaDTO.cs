@@ -1,12 +1,11 @@
-﻿namespace Api_CCT.DTO
+﻿namespace Api_CCT.DTO;
+
+public class AgendaDTO
 {
-    public class AgendaDTO
-    {
-        public int IdAgenda { get; set; }
-        public int IdPsicologo { get; set; } // Faltava a FK do psicólogo
-        public int Dia { get; set; }
-        public string Hora { get; set; }
-        public string Local { get; set; } = string.Empty;
-        public string Status { get; set; } = "DISPONIVEL";
-    }
+    public int IdAgenda { get; set; }
+    public int IdPsicologos { get; set; }
+    public int DiaSemana { get; set; }
+    public string Hora { get; set; } = string.Empty;
+    public string? LocalUnidade { get; set; }
+    public string? StatusAgenda { get; set; }
 }

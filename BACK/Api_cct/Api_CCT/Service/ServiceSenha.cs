@@ -1,16 +1,14 @@
-﻿using BCrypt.Net;
-
-namespace Api_CCT.Service;
+﻿namespace Api_CCT.Service;
 
 public class SenhaService
 {
-    public string GerarHash(string senhaPura)
+    public string GerarHash(string senha)
     {
-        return BCrypt.Net.BCrypt.EnhancedHashPassword(senhaPura, workFactor: 12);
+        return BCrypt.Net.BCrypt.HashPassword(senha);
     }
 
-    public bool ValidarSenha(string senhaDigitada, string hashDoBanco)
+    public bool VerificarSenha(string senha, string hashSalvo)
     {
-        return BCrypt.Net.BCrypt.EnhancedVerify(senhaDigitada, hashDoBanco);
+        return BCrypt.Net.BCrypt.Verify(senha, hashSalvo);
     }
 }

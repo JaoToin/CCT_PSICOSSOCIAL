@@ -1,11 +1,10 @@
-﻿namespace Api_CCT.DTO
+﻿namespace Api_CCT.DTO;
+
+public class ContatoEmergenciaDTO
 {
-    public class ContatoEmergenciaDTO
-    {
-        public int IdContatoEmergencia { get; set; }
-        public int IdAluno { get; set; } // Faltava a FK do aluno
-        public string Nome { get; set; } = string.Empty;
-        public string Telefone { get; set; } = string.Empty;
-        public string Relacao { get; set; } = string.Empty;
-    }
+    public int IdContatosEmergencia { get; set; }
+    public int IdAlunos { get; set; }
+    public string? NomeEmergencia { get; set; }
+    public string? ParentescoEmergencia { get; set; }
+    public string? TelefoneEmergencia { get; set; }
 }

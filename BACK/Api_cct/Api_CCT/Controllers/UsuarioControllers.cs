@@ -27,7 +27,7 @@ public class UsuariosController : ControllerBase
             .Select(u => new UsuarioDTO
             {
                 IdUsuario = u.Idusuario,
-                Email = u.Email,
+                Email = u.Email ?? string.Empty,
                 Perfil = u.Perfil,
                 Ativo = u.Ativo == 1,
                 AceitoLGPD = u.AceitoLgpd
@@ -37,12 +37,31 @@ public class UsuariosController : ControllerBase
         return Ok(usuarios);
     }
 
-    [HttpPost]
-    public async Task<ActionResult<UsuarioDTO>> PostUsuario([FromBody] UsuarioDTO? dto)
+    [HttpGet("{id}")]
+    public async Task<ActionResult<UsuarioDTO>> GetUsuario(int id)
     {
-        if (dto == null)
-            return BadRequest(new { mensagem = "Dados do usuário não enviados." });
+        var usuario = await _context.Usuarios
+            .AsNoTracking()
+            .Where(u => u.Idusuario == id)
+            .Select(u => new UsuarioDTO
+            {
+                IdUsuario = u.Idusuario,
+                Email = u.Email ?? string.Empty,
+                Perfil = u.Perfil,
+                Ativo = u.Ativo == 1,
+                AceitoLGPD = u.AceitoLgpd
+            })
+            .FirstOrDefaultAsync();
 
+        if (usuario == null)
+            return NotFound(new { mensagem = "Usuário não localizado." });
+
+        return Ok(usuario);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<UsuarioDTO>> PostUsuario([FromBody] UsuarioDTO dto)
+    {
         if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Senha))
             return BadRequest(new { mensagem = "E-mail e senha são obrigatórios." });
 
@@ -55,7 +74,7 @@ public class UsuariosController : ControllerBase
         {
             Email = emailNormalizado,
             SenhaUsuario = _senhaService.GerarHash(dto.Senha),
-            Perfil = dto.Perfil,
+            Perfil = string.IsNullOrWhiteSpace(dto.Perfil) ? "Aluno" : dto.Perfil,
             Ativo = 1,
             AceitoLgpd = DateTime.Now
         };
@@ -68,6 +87,18 @@ public class UsuariosController : ControllerBase
         dto.Ativo = true;
         dto.AceitoLGPD = usuario.AceitoLgpd;
 
-        return CreatedAtAction(nameof(GetUsuarios), new { id = usuario.Idusuario }, dto);
+        return CreatedAtAction(nameof(GetUsuario), new { id = usuario.Idusuario }, dto);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteUsuario(int id)
+    {
+        var usuario = await _context.Usuarios.FindAsync(id);
+        if (usuario == null)
+            return NotFound(new { mensagem = "Usuário não localizado." });
+
+        _context.Usuarios.Remove(usuario);
+        await _context.SaveChangesAsync();
+        return NoContent();
     }
 }

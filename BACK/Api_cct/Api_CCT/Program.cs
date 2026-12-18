@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Serialization;
 using Api_CCT.Models;
 using Api_CCT.Service;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -10,10 +11,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // 1. Registrar serviços de segurança
 builder.Services.AddSingleton<CriptografiaService>();
-builder.Services.AddSingleton<SenhaService>();
+builder.Services.AddScoped<SenhaService>();
+builder.Services.AddScoped<TokenService>();
 
-// 2. Registrar o DbContext com MySQL
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+// 2. Registrar o DbContext com MySQL / MariaDB
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' não encontrada no appsettings.json.");
+
 builder.Services.AddDbContext<BdCctContext>(options =>
     options.UseMySql(connectionString, ServerVersion.Parse("10.4.32-mariadb")));
 
@@ -30,7 +34,9 @@ builder.Services.AddCors(options =>
 });
 
 // 4. Configurar Autenticação JWT
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"]
+    ?? throw new InvalidOperationException("Chave 'Jwt:Key' não configurada no appsettings.json.");
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -47,20 +53,28 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
-builder.Services.AddControllers();
+
+// 5. Controllers com proteção contra ciclos de referência JSON
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
+
 builder.Services.AddEndpointsApiExplorer();
 
-// 5. Configurar Swagger com suporte a Bearer Token (JWT)
+// 6. Configurar Swagger com suporte a Bearer Token (JWT)
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api_CCT - Cuidar, Conviver e Transformar", Version = "v1" });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
-        Description = "Insira o token JWT desta forma: Bearer {seu_token}",
+        Description = "Cole apenas o token JWT gerado no /api/Auth/login.",
         Name = "Authorization",
         In = ParameterLocation.Header,
-        Type = SecuritySchemeType.ApiKey,
-        Scheme = "Bearer"
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT"
     });
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
     {

@@ -16,42 +16,95 @@ public class AgendaController : ControllerBase
         _context = context;
     }
 
-    [HttpGet("disponiveis")]
-    public async Task<ActionResult<IEnumerable<AgendaDTO>>> GetDisponiveis()
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<AgendaDTO>>> GetAll()
     {
-        var horarios = await _context.Agenda
-            .Where(a => a.StatusAgenda == "DISPONIVEL")
+        var lista = await _context.Agenda
+            .AsNoTracking()
             .Select(a => new AgendaDTO
             {
                 IdAgenda = a.Idagenda,
-                IdPsicologo = a.Idpsicologos,
-                Dia = a.DiaSemana,
+                IdPsicologos = a.Idpsicologos,
+                DiaSemana = a.DiaSemana,
                 Hora = a.Hora,
-                Local = a.LocalUnidade,
-                Status = a.StatusAgenda
+                LocalUnidade = a.LocalUnidade,
+                StatusAgenda = a.StatusAgenda
             })
             .ToListAsync();
 
-        return Ok(horarios);
+        return Ok(lista);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<AgendaDTO>> GetById(int id)
+    {
+        var a = await _context.Agenda
+            .AsNoTracking()
+            .Where(x => x.Idagenda == id)
+            .Select(x => new AgendaDTO
+            {
+                IdAgenda = x.Idagenda,
+                IdPsicologos = x.Idpsicologos,
+                DiaSemana = x.DiaSemana,
+                Hora = x.Hora,
+                LocalUnidade = x.LocalUnidade,
+                StatusAgenda = x.StatusAgenda
+            })
+            .FirstOrDefaultAsync();
+
+        if (a == null)
+            return NotFound(new { mensagem = "Horário de agenda não localizado." });
+
+        return Ok(a);
     }
 
     [HttpPost]
-    public async Task<ActionResult<AgendaDTO>> PostAgenda([FromBody] AgendaDTO dto)
+    public async Task<ActionResult<AgendaDTO>> Post([FromBody] AgendaDTO dto)
     {
+        if (!await _context.Psicologos.AnyAsync(p => p.Idpsicologos == dto.IdPsicologos))
+            return BadRequest(new { mensagem = "Psicólogo informado não existe." });
+
         var agenda = new Agendum
         {
-            Idpsicologos = dto.IdPsicologo,
-            DiaSemana = dto.Dia,
+            Idpsicologos = dto.IdPsicologos,
+            DiaSemana = dto.DiaSemana,
             Hora = dto.Hora,
-            LocalUnidade = dto.Local,
-            StatusAgenda = string.IsNullOrWhiteSpace(dto.Status) ? "DISPONIVEL" : dto.Status
+            LocalUnidade = dto.LocalUnidade,
+            StatusAgenda = dto.StatusAgenda ?? "Disponível"
         };
 
         _context.Agenda.Add(agenda);
         await _context.SaveChangesAsync();
 
         dto.IdAgenda = agenda.Idagenda;
-        dto.Status = agenda.StatusAgenda;
-        return Ok(dto);
+        return CreatedAtAction(nameof(GetById), new { id = agenda.Idagenda }, dto);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Put(int id, [FromBody] AgendaDTO dto)
+    {
+        var agenda = await _context.Agenda.FindAsync(id);
+        if (agenda == null)
+            return NotFound(new { mensagem = "Horário de agenda não localizado." });
+
+        agenda.DiaSemana = dto.DiaSemana;
+        agenda.Hora = dto.Hora;
+        agenda.LocalUnidade = dto.LocalUnidade;
+        agenda.StatusAgenda = dto.StatusAgenda;
+
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var agenda = await _context.Agenda.FindAsync(id);
+        if (agenda == null)
+            return NotFound(new { mensagem = "Horário de agenda não localizado." });
+
+        _context.Agenda.Remove(agenda);
+        await _context.SaveChangesAsync();
+        return NoContent();
     }
 }

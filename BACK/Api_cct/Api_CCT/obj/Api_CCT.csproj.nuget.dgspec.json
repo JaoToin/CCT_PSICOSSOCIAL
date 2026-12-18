@@ -1,20 +1,6 @@
 {
   "format": 1,
   "restore": {
-<<<<<<< HEAD
-    "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj": {}
-  },
-  "projects": {
-    "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj": {
-      "version": "1.0.0",
-      "restore": {
-        "projectUniqueName": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
-        "projectName": "Api_CCT",
-        "projectPath": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
-        "packagesPath": "C:\\Users\\João\\.nuget\\packages\\",
-        "outputPath": "C:\\projeto_web\\CCT\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\obj\\",
-=======
-<<<<<<< HEAD
     "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj": {}
   },
   "projects": {
@@ -26,26 +12,12 @@
         "projectPath": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
         "packagesPath": "C:\\Users\\noite.cetafaju\\.nuget\\packages\\",
         "outputPath": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\obj\\",
-=======
-    "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj": {}
-  },
-  "projects": {
-    "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj": {
-      "version": "1.0.0",
-      "restore": {
-        "projectUniqueName": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
-        "projectName": "Api_CCT",
-        "projectPath": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
-        "packagesPath": "C:\\Users\\noite.cetafaju\\.nuget\\packages\\",
-        "outputPath": "E:\\QPR210-002\\CCT_PSICOSSOCIAL\\BACK\\Api_cct\\Api_CCT\\obj\\",
->>>>>>> 0159b376bb5ef28f1368852ee2b94d55c0275a26
->>>>>>> 560edfa40ca9706482751247c714d414945c0d10
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\João\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\noite.cetafaju\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -54,12 +26,10 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -74,15 +44,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-<<<<<<< HEAD
-        "SdkAnalysisLevel": "10.0.400"
-=======
         "SdkAnalysisLevel": "10.0.100"
->>>>>>> 560edfa40ca9706482751247c714d414945c0d10
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "BCrypt.Net-Next": {
@@ -91,27 +56,27 @@
             },
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
-              "version": "[8.0.34, )"
+              "version": "[8.0.13, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
-              "version": "[8.0.34, )"
+              "version": "[8.0.13, )"
             },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[8.0.34, )"
+              "version": "[8.0.13, )"
+            },
+            "Microsoft.EntityFrameworkCore.Relational": {
+              "target": "Package",
+              "version": "[8.0.13, )"
             },
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[8.0.34, )"
-            },
-            "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
-              "target": "Package",
-              "version": "[8.0.24, )"
+              "version": "[8.0.13, )"
             },
             "Pomelo.EntityFrameworkCore.MySql": {
               "target": "Package",
@@ -159,11 +124,7 @@
               "privateAssets": "all"
             }
           },
-<<<<<<< HEAD
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json"
-=======
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json"
->>>>>>> 560edfa40ca9706482751247c714d414945c0d10
         }
       }
     }

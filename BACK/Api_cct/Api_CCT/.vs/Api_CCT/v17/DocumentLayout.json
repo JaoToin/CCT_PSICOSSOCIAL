@@ -7,20 +7,120 @@
       "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\usuariocontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\models\\bdcctcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:models\\bdcctcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\api_cct.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:api_cct.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\models\\redeapoio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:models\\redeapoio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\service\\criptografiaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:service\\criptografiaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\prontuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\prontuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\consultacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\consultacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\alunoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\alunoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\agendacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\agendacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\agendadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\agendadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\prontuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\prontuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\consultadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\consultadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\alunodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\alunodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\encaminhamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\encaminhamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\declaracaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\declaracaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\redeapoiocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\redeapoiocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\contatosemergenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\contatosemergenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\responsavelcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\responsavelcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\psicologoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\psicologoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\encaminhamentodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\encaminhamentodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\declaracaodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\declaracaodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\redeapoiodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\redeapoiodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\contatoemergenciadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\contatoemergenciadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\responsaveldto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\responsaveldto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\psicologodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\psicologodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\usuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\usuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\dto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:dto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\service\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:service\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|e:\\qpr210.002\\cct\\back\\api_cct\\api_cct\\service\\servicesenha.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EBB7364C-E71A-4D86-9FFC-79B6F44E618B}|Api_CCT.csproj|solutionrelative:service\\servicesenha.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,11 +130,115 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProntuarioController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ProntuarioController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProntuarioController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ProntuarioController.cs",
+              "RelativeToolTip": "Controllers\\ProntuarioController.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAYwHkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:40:21.957Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DeclaracaoController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\DeclaracaoController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DeclaracaoController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\DeclaracaoController.cs",
+              "RelativeToolTip": "Controllers\\DeclaracaoController.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAADwv2AAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:40:31.69Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "RedeApoioController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\RedeApoioController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RedeApoioController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\RedeApoioController.cs",
+              "RelativeToolTip": "Controllers\\RedeApoioController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAADwv28AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:39:48.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:28:27.228Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-17T22:26:49.118Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AgendaDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\AgendaDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\AgendaDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\AgendaDTO.cs",
+              "RelativeToolTip": "DTO\\AgendaDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:37:20.765Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AgendaController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\AgendaController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AgendaController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\AgendaController.cs",
+              "RelativeToolTip": "Controllers\\AgendaController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAkwG0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:39:59.107Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CriptografiaService.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Service\\CriptografiaService.cs",
+              "RelativeDocumentMoniker": "Service\\CriptografiaService.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Service\\CriptografiaService.cs",
+              "RelativeToolTip": "Service\\CriptografiaService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:34:20.712Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -44,59 +248,283 @@
               "RelativeDocumentMoniker": "Controllers\\UsuarioControllers.cs",
               "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\UsuarioControllers.cs",
               "RelativeToolTip": "Controllers\\UsuarioControllers.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAABoAAAAAAAAAAAAAwBgAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T00:11:23.252Z",
+              "WhenOpened": "2026-12-17T22:38:58.143Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Redeapoio.cs",
-              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\Redeapoio.cs",
-              "RelativeDocumentMoniker": "Models\\Redeapoio.cs",
-              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\Redeapoio.cs",
-              "RelativeToolTip": "Models\\Redeapoio.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAowAkAAAAwAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "ConsultaController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ConsultaController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ConsultaController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ConsultaController.cs",
+              "RelativeToolTip": "Controllers\\ConsultaController.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAADwv30AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T00:07:56.879Z"
+              "WhenOpened": "2026-12-17T22:40:07.86Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AlunosController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\AlunosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AlunosController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\AlunosController.cs",
+              "RelativeToolTip": "Controllers\\AlunosController.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAADwv3YAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:39:06.69Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "BdCctContext.cs",
-              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\BdCctContext.cs",
-              "RelativeDocumentMoniker": "Models\\BdCctContext.cs",
-              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Models\\BdCctContext.cs",
-              "RelativeToolTip": "Models\\BdCctContext.cs",
-              "ViewState": "AgIAAA4BAAAAAAAAAADwvxUBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T00:07:37.04Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "RedeApoioDTO.cs",
-              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\RedeApoioDTO.cs",
-              "RelativeDocumentMoniker": "DTO\\RedeApoioDTO.cs",
-              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\RedeApoioDTO.cs",
-              "RelativeToolTip": "DTO\\RedeApoioDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T00:05:24.942Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "Api_CCT.csproj",
               "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
               "RelativeDocumentMoniker": "Api_CCT.csproj",
               "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Api_CCT.csproj",
               "RelativeToolTip": "Api_CCT.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAKAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-16T23:57:27.361Z"
+              "WhenOpened": "2026-12-16T23:57:27.361Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProntuarioDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ProntuarioDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\ProntuarioDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ProntuarioDTO.cs",
+              "RelativeToolTip": "DTO\\ProntuarioDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:37:42.508Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ConsultaDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ConsultaDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\ConsultaDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ConsultaDTO.cs",
+              "RelativeToolTip": "DTO\\ConsultaDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:37:33.889Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AlunoDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\AlunoDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\AlunoDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\AlunoDTO.cs",
+              "RelativeToolTip": "DTO\\AlunoDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:36:20.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "EncaminhamentoController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\EncaminhamentoController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EncaminhamentoController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\EncaminhamentoController.cs",
+              "RelativeToolTip": "Controllers\\EncaminhamentoController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:40:39.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ContatosEmergenciaController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ContatosEmergenciaController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ContatosEmergenciaController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ContatosEmergenciaController.cs",
+              "RelativeToolTip": "Controllers\\ContatosEmergenciaController.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAADwv2YAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:39:39.131Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ResponsavelController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ResponsavelController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ResponsavelController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\ResponsavelController.cs",
+              "RelativeToolTip": "Controllers\\ResponsavelController.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAADwv2oAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:39:28.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PsicologosController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\PsicologosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PsicologosController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\PsicologosController.cs",
+              "RelativeToolTip": "Controllers\\PsicologosController.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAADwv2oAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:39:18.579Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:38:11.334Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "EncaminhamentoDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\EncaminhamentoDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\EncaminhamentoDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\EncaminhamentoDTO.cs",
+              "RelativeToolTip": "DTO\\EncaminhamentoDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:37:58.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DeclaracaoDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\DeclaracaoDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\DeclaracaoDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\DeclaracaoDTO.cs",
+              "RelativeToolTip": "DTO\\DeclaracaoDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:37:50.136Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "RedeApoioDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\RedeApoioDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\RedeApoioDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\RedeApoioDTO.cs",
+              "RelativeToolTip": "DTO\\RedeApoioDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:37:09.134Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ContatoEmergenciaDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ContatoEmergenciaDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\ContatoEmergenciaDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ContatoEmergenciaDTO.cs",
+              "RelativeToolTip": "DTO\\ContatoEmergenciaDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:36:58.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ResponsavelDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ResponsavelDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\ResponsavelDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\ResponsavelDTO.cs",
+              "RelativeToolTip": "DTO\\ResponsavelDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:36:51.332Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "PsicologoDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\PsicologoDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\PsicologoDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\PsicologoDTO.cs",
+              "RelativeToolTip": "DTO\\PsicologoDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:36:29.601Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "UsuarioDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\UsuarioDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\UsuarioDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\UsuarioDTO.cs",
+              "RelativeToolTip": "DTO\\UsuarioDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:36:13.886Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "LoginDTO.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\LoginDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\LoginDTO.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\DTO\\LoginDTO.cs",
+              "RelativeToolTip": "DTO\\LoginDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:35:55.906Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "TokenService.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Service\\TokenService.cs",
+              "RelativeDocumentMoniker": "Service\\TokenService.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Service\\TokenService.cs",
+              "RelativeToolTip": "Service\\TokenService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:34:47.696Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ServiceSenha.cs",
+              "DocumentMoniker": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Service\\ServiceSenha.cs",
+              "RelativeDocumentMoniker": "Service\\ServiceSenha.cs",
+              "ToolTip": "E:\\QPR210.002\\CCT\\BACK\\Api_cct\\Api_CCT\\Service\\ServiceSenha.cs",
+              "RelativeToolTip": "Service\\ServiceSenha.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T22:34:10.48Z",
+              "EditorCaption": ""
             }
           ]
         }

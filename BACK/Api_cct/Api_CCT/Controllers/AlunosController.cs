@@ -1,5 +1,6 @@
 ﻿using Api_CCT.DTO;
 using Api_CCT.Models;
+using Api_CCT.Service;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,88 +11,108 @@ namespace Api_CCT.Controllers;
 public class AlunosController : ControllerBase
 {
     private readonly BdCctContext _context;
+    private readonly CriptografiaService _crypto;
 
-    public AlunosController(BdCctContext context)
+    public AlunosController(BdCctContext context, CriptografiaService crypto)
     {
         _context = context;
+        _crypto = crypto;
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<AlunoDTO>>> GetAlunos()
+    public async Task<ActionResult<IEnumerable<AlunoDTO>>> GetAll()
     {
-        var alunos = await _context.Alunos
-            .AsNoTracking()
-            .Select(a => new AlunoDTO
-            {
-                Idalunos = a.Idalunos,
-                Idusuario = a.Idusuario,
-                Nome = a.Nome,
-                NomeSocial = a.NomeSocial,
-                DataNascimento = a.DataNascimento,
-                Matricula = a.Matricula,
-                SerieCurso = a.SerieCurso,
-                Turno = a.Turno,
-                Telefone = a.Telefone
-            })
-            .ToListAsync();
+        var lista = await _context.Alunos.AsNoTracking().ToListAsync();
 
-        return Ok(alunos);
-    }
-
-    [HttpGet("{id}")]
-    public async Task<ActionResult<AlunoDTO>> GetAluno(int id)
-    {
-        var a = await _context.Alunos.FindAsync(id);
-        if (a == null) return NotFound();
-
-        return Ok(new AlunoDTO
+        var resultado = lista.Select(a => new AlunoDTO
         {
-            Idalunos = a.Idalunos,
-            Idusuario = a.Idusuario,
+            IdAlunos = a.Idalunos,
+            IdUsuario = a.Idusuario,
+            Matricula = a.Matricula != null ? _crypto.Descriptografar(a.Matricula) : null,
             Nome = a.Nome,
             NomeSocial = a.NomeSocial,
             DataNascimento = a.DataNascimento,
-            Matricula = a.Matricula,
             SerieCurso = a.SerieCurso,
             Turno = a.Turno,
-            Telefone = a.Telefone
+            Telefone = a.Telefone != null ? _crypto.Descriptografar(a.Telefone) : null
+        }).ToList();
+
+        return Ok(resultado);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<AlunoDTO>> GetById(int id)
+    {
+        var a = await _context.Alunos.AsNoTracking().FirstOrDefaultAsync(x => x.Idalunos == id);
+        if (a == null)
+            return NotFound(new { mensagem = "Aluno não localizado." });
+
+        return Ok(new AlunoDTO
+        {
+            IdAlunos = a.Idalunos,
+            IdUsuario = a.Idusuario,
+            Matricula = a.Matricula != null ? _crypto.Descriptografar(a.Matricula) : null,
+            Nome = a.Nome,
+            NomeSocial = a.NomeSocial,
+            DataNascimento = a.DataNascimento,
+            SerieCurso = a.SerieCurso,
+            Turno = a.Turno,
+            Telefone = a.Telefone != null ? _crypto.Descriptografar(a.Telefone) : null
         });
     }
 
     [HttpPost]
-    public async Task<ActionResult<AlunoDTO>> PostAluno([FromBody] AlunoDTO dto)
+    public async Task<ActionResult<AlunoDTO>> Post([FromBody] AlunoDTO dto)
     {
+        if (!await _context.Usuarios.AnyAsync(u => u.Idusuario == dto.IdUsuario))
+            return BadRequest(new { mensagem = "Usuário informado não existe." });
+
         var aluno = new Aluno
         {
-            Idusuario = dto.Idusuario,
+            Idusuario = dto.IdUsuario,
+            Matricula = !string.IsNullOrEmpty(dto.Matricula) ? _crypto.Criptografar(dto.Matricula) : null,
             Nome = dto.Nome,
             NomeSocial = dto.NomeSocial,
             DataNascimento = dto.DataNascimento,
-            Matricula = dto.Matricula,
             SerieCurso = dto.SerieCurso,
             Turno = dto.Turno,
-            Telefone = dto.Telefone
+            Telefone = !string.IsNullOrEmpty(dto.Telefone) ? _crypto.Criptografar(dto.Telefone) : null
         };
 
         _context.Alunos.Add(aluno);
         await _context.SaveChangesAsync();
 
-        dto.Idalunos = aluno.Idalunos;
-        return CreatedAtAction(nameof(GetAluno), new { id = aluno.Idalunos }, dto);
+        dto.IdAlunos = aluno.Idalunos;
+        return CreatedAtAction(nameof(GetById), new { id = aluno.Idalunos }, dto);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> PutAluno(int id, [FromBody] AlunoDTO dto)
+    public async Task<IActionResult> Put(int id, [FromBody] AlunoDTO dto)
     {
         var aluno = await _context.Alunos.FindAsync(id);
-        if (aluno == null) return NotFound();
+        if (aluno == null)
+            return NotFound(new { mensagem = "Aluno não localizado." });
 
+        aluno.Matricula = !string.IsNullOrEmpty(dto.Matricula) ? _crypto.Criptografar(dto.Matricula) : null;
         aluno.Nome = dto.Nome;
         aluno.NomeSocial = dto.NomeSocial;
+        aluno.DataNascimento = dto.DataNascimento;
         aluno.SerieCurso = dto.SerieCurso;
         aluno.Turno = dto.Turno;
-        aluno.Telefone = dto.Telefone;
+        aluno.Telefone = !string.IsNullOrEmpty(dto.Telefone) ? _crypto.Criptografar(dto.Telefone) : null;
 
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var aluno = await _context.Alunos.FindAsync(id);
+        if (aluno == null)
+            return NotFound(new { mensagem = "Aluno não localizado." });
+
+        _context.Alunos.Remove(aluno);
         await _context.SaveChangesAsync();
         return NoContent();
     }
